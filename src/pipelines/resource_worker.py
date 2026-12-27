@@ -100,8 +100,9 @@ def _run_naive_workload(workload: str) -> None:
         _ = len(acc)
 
     elif workload == "T37_linear_scan":
-        # Real unindexed NumPy linear scan with deterministic executed-element budget
-        # (machine-speed independent; exits 124 after 250,000,000 real elements scanned)
+        # Real unindexed NumPy linear scan with a chosen 250,000,000-element cutoff
+        # so the naive version fails deterministically (exit 124; repeatable cutoff,
+        # NOT a natural OS crash, replacing the machine-speed-sensitive 2.0s timeout).
         budget = 250_000_000
         scanned = 0
         out = []

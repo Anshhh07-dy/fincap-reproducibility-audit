@@ -150,8 +150,8 @@ PIPELINES: List[PipelineSpec] = [
                  "Real repeated untyped string-object DataFrame concatenation (OS RLIMIT_AS 384 MB cap)",
                  "In-memory text concatenation overhead; deterministic memory-cap stress test"),
     PipelineSpec("T37", "extended_38", "H4", "Compute / Memory", False,
-                 "Real unindexed NumPy linear scan per client trade (250M-element deterministic budget, exit 124 at L0-L2)",
-                 "O(N*M) lookup without sorted index; machine-speed-independent executed work cap"),
+                 "Real unindexed NumPy linear scan with chosen 250M-element cutoff (exit 124 at L0-L2; repeatable cutoff, not a natural crash)",
+                 "O(N*M) lookup without sorted index; chosen machine-speed-independent cutoff"),
 
     # Data / Schema & Licensing (6 new -> 9 total)
     PipelineSpec("T38", "extended_38", "H1", "Data / Schema", False,
