@@ -1,84 +1,51 @@
-# Where Workflow Engineering Stops: Mathematical Audit & Reproducibility-Engineering Study
+# Where Workflow Engineering Stops: Arithmetic Audit & Blind-Context Reproducibility Prototype (v3.0)
 
-This repository houses **two distinct, complementary projects**—strictly separated in research questions, evidence bases, and methodological status—plus a **formal, unexecuted Preregistration v1.0** for the next confirmatory experiment.
+This repository houses **two distinct, complementary projects**—strictly separated in research questions, evidence bases, and methodological status—plus a **formal, unexecuted Preregistration v1.0** (`git tag prereg-v1.0`).
 
-> **Core Thesis:** Conventional workflow engineering (Layers L1–L3: parameterized DAGs, pinned environments/deterministic execution, schema contracts, and partitioned columnar streaming) reliably resolves accidental mechanical failures—**while semantic coding errors and data-access restrictions require fundamentally different interventions** (adversarial domain-aware code review/testing and institutional/enclave/pseudo-data/cryptographic access protocols, respectively).
+> **Core Thesis:** Conventional mechanical workflow engineering (Layers `L1`–`L3`: parameterized DAGs, pinned environments/deterministic sorting, schema contracts, and typed columnar streaming) resolves accidental fragility—**while semantic coding errors and data-access restrictions remain fundamentally untouched and require qualitatively different interventions.**
 
 ## Two Distinct Projects
 
-| Project | Charter | Research Question | Status |
+| Project | Charter | Accurate Scope | Status |
 |---|---|---|---|
-| **Project A** | [PROJECT_A_MATHEMATICAL_AUDIT.md](docs/PROJECT_A_MATHEMATICAL_AUDIT.md) | Are published aggregates, patching funnel counts, overconfidence tests, regression interpretations, and external denominators in Pérignon et al. (2024) internally consistent, uniquely identified, and properly interpreted? | Complete arithmetic audit (**awaiting independent human verification** via [INDEPENDENT_VERIFICATION_PROTOCOL.md](docs/INDEPENDENT_VERIFICATION_PROTOCOL.md)) |
-| **Project B** | [PROJECT_B_REPRODUCIBILITY_ENGINEERING.md](docs/PROJECT_B_REPRODUCIBILITY_ENGINEERING.md) | Which classes of computational failures are resolved by layered mechanical engineering (L1–L3) vs. resisting it inside a schema-matched synthetic SX5E benchmark (`192k` rows, `50` pipelines, `250` runs)? | **Exploratory / Pilot** (not preregistered; oracle-L4 `47/50` is **not** a headline discovery!) |
-| **Next Phase** | [PREREGISTRATION_v1.0.md](preregistration/PREREGISTRATION_v1.0.md) | Confirmatory blinded multi-fault benchmark (`N = 120` pipelines, `1.2M` rows, OS RSS + `tracemalloc`, Cochran's Q / Holm–Bonferroni McNemar, prevalence-reweighted Monte Carlo) | **PREREGISTERED — NOT YET EXECUTED** (SHA-256 sealed in `preregistration/preregistration_hash.sha256`, Git tag `prereg-v1.0`) |
+| **Project A** | [PROJECT_A_MATHEMATICAL_AUDIT.md](docs/PROJECT_A_MATHEMATICAL_AUDIT.md) | **Arithmetic & statistical consistency audit of published aggregate results** in Pérignon et al. (2024) (*not* a reconstruction from raw microdata) | Complete arithmetic check; awaiting independent human source verification ([INDEPENDENT_VERIFICATION_PROTOCOL.md](docs/INDEPENDENT_VERIFICATION_PROTOCOL.md)) |
+| **Project B** | [PROJECT_B_REPRODUCIBILITY_ENGINEERING.md](docs/PROJECT_B_REPRODUCIBILITY_ENGINEERING.md) | **Exploratory prototype** running 50 *constructed* scenarios (`Set A`: 12 baseline constructed scenarios `T01`–`T12`—*not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`) through a **blind uniform `ExecutionContext`** (**zero `resolved_at_layer` dispatch**) | **Retrospective / Exploratory** (not preregistered; oracle-L4 `46/50` is **not** a headline discovery) |
+| **Next Phase** | [PREREGISTRATION_v1.0.md](preregistration/PREREGISTRATION_v1.0.md) | Confirmatory blinded multi-fault benchmark (`N = 120` scenarios, `1.2M` rows, OS RSS + `tracemalloc`, Cochran's Q / Holm–Bonferroni McNemar, prevalence-reweighted Monte Carlo) | **PREREGISTERED — NOT YET EXECUTED** (SHA-256 sealed in `preregistration/preregistration_hash.sha256`) |
 
-## Summary of Key Findings
+## What v3.0 Changed After Code Review
 
-1. **Project A — Mathematical Audit (`src/audit_1008_statistics.py`, 47 checks):**
-   - Verifies core funnel arithmetic (`407/1,008 = 40.4%` untouched exact, `+11.6 pp` manual-patching subsidy, `137/544 = 25.2%` crash-free silent drift, uncorrected Pearson `χ² = 2.7179, p = 0.0992`), score moments (`mean = 62.996`, sample `SD = 44.2975`), 14 software language counts (`sum = 221`, mean `1.3155`), and McNemar overconfidence (`c = 12`, `χ² = 52.1277`, Hasselblad–Hedges OR-based `d = 1.060`, exact Clopper–Pearson 95% CI `[0.723, 1.446]`).
-   - Flags identification and judgement items requiring independent human audit: **8 integer vectors** satisfy the rounded headline moments alone; naive χ² tests ignore team-level clustering; Models 3–4 (`n = 906`) condition on runnable code; software contrasts are observational and multi-label; and *AEJ: Applied Economics* `122/274 = 44.5%` combines confidential, *no*, and *incomplete* data.
+- **Zero predetermined `resolved_at_layer` dispatch:** Every scenario runs its own Python code through a blind uniform `ExecutionContext` (`src/pipelines/remediation_engine.py`), enforced by an anti-cheating `pytest` assertion.
+- **Real OS-capped subprocesses (`src/pipelines/resource_worker.py`):** `T07`, `T32`–`T37` execute actual naive workloads under real `RLIMIT_AS` and timeouts on 192k synthetic rows. `T07` (`1.91 GiB`), `T33`, and `T35` (`488 MiB`) hit real OS `MemoryError`; `T34`/`T36` hit real `TimeoutError`; `T32`/`T37` completed within timeout on single-year 16k-row slices. At `L3`, `T07` literally executes **indexed partitioned SQLite streaming** (`sqlite_indexed_stream`).
+- **Fixed isolated defect code (`T45`, `T49`, `T50`):** `T45` is now a pure `0.5×` half-spread (no `+1.0` offset) exposing **`0.00%` error in annualized `%` change vs. `-50.0%` error in raw spread level**; `T49` isolates unweighted unit trade size (`TRADE_SIZE = 1`); `T50` isolates buyer-leg-only truncation (`buyer_only=True`).
+- **Caught a real unintended contract-roll filter bug in `T41`:** Even after L3 whitespace/dtype cleaning, `EXPIRATION == y*100 + 12` drops post-roll December trades (next March contract), producing `0.48%` β drift at `L3` and `L4*`.
+- **Dual memory benchmarks (6 randomized isolated child subprocesses per mode + 2,000-draw bootstrap 95% CIs):** Real **OS peak RSS (`ru_maxrss`)** overturns naive `tracemalloc` claims for Parquet—Parquet OS RSS drops only `1.3% [-0.3%, +2.8%]` on H1 and **rises `3.6%`** on H4 (native C++ Arrow buffers sit outside `tracemalloc`), whereas typed `.npz` cuts OS peak RSS by **`24.9%–28.0%`** (delta `+1.22–3.25 MB` vs. `+44.8–51.3 MB`) and runs **`29.6×–80.1×` faster**.
+- **65/65 passing `pytest` tests** across 4 modules: closed-form hand-derived checks, `statsmodels.api.OLS` cross-validation, invalid-input edge cases (`NaN`/`inf`/`n<3`/zero-mean/constant/negative-mean), malformed CSV corruption tests, `pandas 3.1.2 datetime64[ns]` regression tests, anti-cheating invariants, and determinism checks.
 
-2. **Project B — Exploratory 50-Pipeline Pilot (`T01`–`T50`, 250 real executions):**
-   - **Original 12 (`T01`–`T12`):** L0 `1/12 (8.3%)` → L3 `9/12 (75.0%)` (oracle L4 check: `11/12`).
-   - **All 50 (`T01`–`T50`):** L0 `6/50 (12.0%)` → L1 `16/50 (32.0%)` → L2 `25/50 (50.0%)` → L3 `38/50 (76.0%)` (oracle L4 check: `47/50`).
-   - **Substantive boundary finding:** L1–L3 clears `100%` of injected mechanical failures (`10/10` docs, `9/9` software/version, `7/7` compute/memory, `6/6` schema), **yet all 9 semantic coding bugs pass L1–L3 cleanly with exit code `0`** and all **3 NDA/external-data blockers remain blocked across all layers**.
-   - **Storage & streaming benchmarks (192,000 rows, 3 trials, `0.00e+00` drift):** `.npz` / Parquet cut traced Python RAM by `88.5%–99.2%` and latency by `4.7×–55.2×`; unpartitioned SQLite full scan uses `2.47×` *more* Python RAM than gzip CSV. Disk: `.npz` `-46.4%`, Parquet (`zstd`) `-26.0%`, indexed SQLite `+1,179.6%`.
+## Key Numbers (Verified JSON Outputs)
 
-## Repository Structure
+- **Project A (`src/audit_1008_statistics.py`, 47 checks):** `407/1,008 = 40.4%` untouched exact, `+11.6 pp` patching subsidy, `137/544 = 25.2%` crash-free silent drift, `χ² = 2.7179 (p = 0.0992, uncorrected Pearson — ignores team clustering)`, McNemar `c = 12`, `χ² = 52.1277`, Hasselblad–Hedges `d_OR = 1.060` (exact Clopper–Pearson `[0.723, 1.446]`). **8 integer vectors** fit the rounded headline moments alone.
+- **Project B (`results/experiment_summary.json`, 50 constructed scenarios × 5 layers):**
+  - `L0`: `9/50` exact (`%` metric) | `18` silent drift | `23` crashes
+  - `L1`: `19/50` exact | `16` silent drift | `15` crashes (`10/10` docs resolved)
+  - `L2`: `27/50` exact | `11` silent drift | `12` crashes (`9/9` software/version resolved)
+  - `L3`: `38/50` exact | `9` silent drift (`10` raw-level drift incl. `T45`!) | `3` crashes (`7/7` compute/memory, `5/6` schema, `1/9` `%` metric coding bug — `0/9` raw-level!)
+  - `L4*` *(non-blind oracle diagnostic)*: `46/50` exact (`T41` post-roll filter + 3 NDA blockers remain)
 
-```text
-fincap-reproducibility-audit/
-├── run_all.py                          # Single-entry DAG reproducing all 7 stages
-├── docs/
-│   ├── PROJECT_A_MATHEMATICAL_AUDIT.md
-│   ├── PROJECT_B_REPRODUCIBILITY_ENGINEERING.md
-│   └── INDEPENDENT_VERIFICATION_PROTOCOL.md
-├── preregistration/
-│   ├── PREREGISTRATION_v1.0.md         # Formal unexecuted confirmatory protocol
-│   └── preregistration_hash.sha256     # SHA-256 seal prior to execution
-├── requirements.txt / environment.yml / pyproject.toml / Dockerfile / LICENSE
-├── src/                                # Audit, generator, 50 pipelines, benchmarks, figures, PDF
-├── data/                               # Synthetic SX5E (192k rows) + SHA-256 manifest
-├── results/ & logs/ & figures/         # Full preserved outputs, execution logs, and PNG charts
-├── manuscript/
-│   ├── revised_manuscript.md           # Reframed v2.1 manuscript
-│   └── revised_manuscript.pdf          # Compiled PDF with embedded figures & tables
-└── tests/test_reproducibility.py       # Automated pytest verification suite (7 tests)
-```
+## Reproduction
 
-## Reproduction Instructions
-
-### Option A: Local Python Environment
 ```bash
 pip install -r requirements.txt
-python3 run_all.py
+pytest -v                               # 65 automated tests (~22s)
+python3 src/audit_1008_statistics.py    # Project A arithmetic audit
+python3 src/generate_synthetic_sx5e.py  # 192k synthetic rows (seed=20241101)
+python3 src/estimators.py               # Reference estimates
+python3 src/run_all_experiments.py      # 50 constructed scenarios x 5 layers
+python3 src/benchmark_storage.py        # 6 isolated randomized RSS trials/mode
+python3 src/generate_figures.py         # 4 publication-quality PNG figures
+python3 src/generate_manuscript.py && python3 src/build_manuscript_pdf.py
 ```
 
-To inspect a single pipeline at a specific layer (e.g., `T06` silent whitespace bug at `L0`):
-```bash
-python3 src/run_all_experiments.py --pipeline T06 --layer L0
-```
-
-To rebuild the revised manuscript from the JSON/CSV outputs:
-```bash
-python3 src/generate_manuscript.py
-python3 src/build_manuscript_pdf.py
-```
-
-### Option B: Docker (Fully Encapsulated)
-```bash
-docker build -t fincap-repro-audit .
-docker run --rm fincap-repro-audit
-```
-
-## Expected Runtime & Hardware
-- Tested on Linux x86_64/arm64, Python 3.12.16, single-threaded BLAS.
-- Full 7-stage `python3 run_all.py`: **~4–5 minutes** total, `< 100 MB` peak RAM, `< 30 MB` disk.
-
-## Data Availability & Provenance
-- Raw Deutsche Börse EuroStoxx 50 tick data (720M rows) and the 168 private `#fincap` team scripts are NDA-restricted / anonymized and are **not** included in this repository.
-- All data inside `data/` are **100% synthetic** (`MASTER_SEED = 20241101`), generated deterministically by `src/generate_synthetic_sx5e.py` to match the public schema published on `https://fincap.academy/data_analysis.html`. SHA-256 checksums for every `.csv.gz` file are recorded in `data/processed/dataset_manifest.json`.
+Or via Docker: `docker build -t fincap-repro-audit . && docker run --rm fincap-repro-audit`
 
 ## License & AI Assistance Disclosure
-- Licensed under the **MIT License** (`LICENSE`).
-- An AI coding assistant (Antigravity / Gemini) assisted in writing, testing, executing, and documenting the scripts and revised manuscript; see Section 4.3 of `manuscript/revised_manuscript.md` for full disclosure.
+MIT License (`LICENSE`). An AI coding assistant (Antigravity / Gemini) assisted in writing, testing, executing, and documenting the scripts and revised manuscript; see Section 4.3 of `manuscript/revised_manuscript.md`.

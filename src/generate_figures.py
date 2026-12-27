@@ -105,19 +105,19 @@ def fig1_reconciliation_funnel(audit: dict) -> None:
 
 
 def fig2_layered_remediation(summary: dict) -> None:
-    """Figure 2: Exact match rate L0->L4 for Original 12, Extended 38, and All 50."""
+    """Figure 2: Exact match rate L0->L4 for Baseline 12, Extended 38, and All 50."""
     layers = ["L0", "L1", "L2", "L3", "L4"]
     x = np.arange(len(layers))
-    orig = [summary["original_12_summary"][l]["exact_match_pct"] for l in layers]
+    orig = [summary["baseline_12_summary"][l]["exact_match_pct"] for l in layers]
     ext = [summary["extended_38_summary"][l]["exact_match_pct"] for l in layers]
     all50 = [summary["all_50_summary"][l]["exact_match_pct"] for l in layers]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.0), gridspec_kw={"width_ratios": [1.2, 1.0]})
 
     w = 0.25
-    b1 = ax1.bar(x - w, orig, width=w, color=PALETTE["slate"], label="Original 12 (T01–T12)")
-    b2 = ax1.bar(x, ext, width=w, color=PALETTE["light_blue"], label="Extended 38 (T13–T50)")
-    b3 = ax1.bar(x + w, all50, width=w, color=PALETTE["navy"], label="All 50 (T01–T50)")
+    b1 = ax1.bar(x - w, orig, width=w, color=PALETTE["slate"], label="Baseline Set A (12)")
+    b2 = ax1.bar(x, ext, width=w, color=PALETTE["light_blue"], label="Extended Set B (38)")
+    b3 = ax1.bar(x + w, all50, width=w, color=PALETTE["navy"], label="All 50 Scenarios")
 
     for bars in [b1, b2, b3]:
         for bar in bars:
@@ -125,20 +125,19 @@ def fig2_layered_remediation(summary: dict) -> None:
             ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
 
     ax1.axvline(2.5, color=PALETTE["crimson"], linestyle="--", linewidth=1.2, alpha=0.8)
-    ax1.text(2.55, 98, "Boundary:\nL1–L3 Tooling\nvs. L4 Audit", fontsize=7.2, color=PALETTE["crimson"], va="top")
+    ax1.text(2.55, 98, "Boundary:\nBlind L1–L3\nvs. Oracle L4", fontsize=7.0, color=PALETTE["crimson"], va="top")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(["L0\nFrozen", "L1\nDAG/Docs", "L2\nEnv/Sort", "L3\nSchema/Col", "L4\nSemantic"])
+    ax1.set_xticklabels(["L0\nRaw", "L1\nDAG/Docs", "L2\nEnv/Sort", "L3\nSchema/Col", "L4\nOracle*"])
     ax1.set_ylim(0, 108)
-    ax1.set_ylabel("Exact Match Rate (Score 100, %)")
-    ax1.set_title("A. Layered Exact-Match Progression (L0 → L4)")
+    ax1.set_ylabel("Exact Match Rate (%, pct-change metric)")
+    ax1.set_title("A. Blind-Context Progression (L0 → L3) & Oracle L4")
     ax1.legend(loc="upper left", frameon=False, fontsize=7.8)
 
-    # Right: Stacked outcome counts across all 50 pipelines at L0..L4
     exact_c = [summary["all_50_summary"][l]["exact_match_count"] for l in layers]
     silent_c = [summary["all_50_summary"][l]["partial_discrepancy_count"] for l in layers]
     crash_c = [summary["all_50_summary"][l]["crash_count"] for l in layers]
 
-    ax2.bar(x, exact_c, color=PALETTE["teal"], label="Exact Match (Score 100)")
+    ax2.bar(x, exact_c, color=PALETTE["teal"], label="Exact Match (pct-change ≤1e-6)")
     ax2.bar(x, silent_c, bottom=exact_c, color=PALETTE["amber"], label="Silent Drift (Exit 0, Score 25–75)")
     ax2.bar(x, crash_c, bottom=np.array(exact_c) + np.array(silent_c), color=PALETTE["crimson"], label="Execution Failure (Exit 1, Score 0)")
 
@@ -151,10 +150,10 @@ def fig2_layered_remediation(summary: dict) -> None:
             ax2.text(i, exact_c[i] + silent_c[i] + crash_c[i] / 2, str(crash_c[i]), ha="center", va="center", color="white", fontweight="bold", fontsize=8.5)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels(["L0", "L1", "L2", "L3", "L4"])
+    ax2.set_xticklabels(["L0", "L1", "L2", "L3", "L4*"])
     ax2.set_ylim(0, 54)
-    ax2.set_ylabel("Pipeline Count (n = 50)")
-    ax2.set_title("B. Outcome Decomposition Across All 50 Pipelines")
+    ax2.set_ylabel("Scenario Count (n = 50)")
+    ax2.set_title("B. Outcome Decomposition (T45 Scale-Invariant)")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False, fontsize=7.8)
 
     plt.tight_layout()
@@ -163,7 +162,7 @@ def fig2_layered_remediation(summary: dict) -> None:
 
 
 def fig3_storage_benchmarks(bench: dict) -> None:
-    """Figure 3: Measured latency, peak RAM, and disk footprint across storage modes."""
+    """Figure 3: Isolated 10-trial median latency, OS peak RSS, and disk footprint."""
     rows = bench["benchmarks"]
     by_key = {(r["hypothesis"], r["mode"]): r for r in rows}
 
@@ -183,22 +182,22 @@ def fig3_storage_benchmarks(bench: dict) -> None:
     ax1.set_xticks(x)
     ax1.set_xticklabels(hyps)
     ax1.set_ylim(0, max(gz_ms) * 1.18)
-    ax1.set_ylabel("Median Runtime (ms, 3 trials)")
+    ax1.set_ylabel("Median Runtime (ms, 6 isolated trials)")
     ax1.set_title("A. Execution Latency", pad=16)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, 1.03), ncol=3, frameon=False, fontsize=6.5, columnspacing=0.8, handletextpad=0.3)
 
-    gz_ram = [by_key[(h, "gzip_csv_full")]["median_peak_ram_mb"] for h in hyps]
-    npz_ram = [by_key[(h, "npz_partitioned_stream")]["median_peak_ram_mb"] for h in hyps]
-    pq_ram = [by_key[(h, "parquet_partitioned_stream")]["median_peak_ram_mb"] for h in hyps]
+    gz_rss = [by_key[(h, "gzip_csv_full")]["median_os_rss_peak_mb"] for h in hyps]
+    npz_rss = [by_key[(h, "npz_partitioned_stream")]["median_os_rss_peak_mb"] for h in hyps]
+    pq_rss = [by_key[(h, "parquet_partitioned_stream")]["median_os_rss_peak_mb"] for h in hyps]
 
-    ax2.bar(x - w, gz_ram, width=w, color=PALETTE["crimson"], label="Gzip CSV (full)")
-    ax2.bar(x, pq_ram, width=w, color=PALETTE["light_blue"], label="Parquet (stream)")
-    ax2.bar(x + w, npz_ram, width=w, color=PALETTE["teal"], label=".npz (stream)")
+    ax2.bar(x - w, gz_rss, width=w, color=PALETTE["crimson"], label="Gzip CSV (full)")
+    ax2.bar(x, pq_rss, width=w, color=PALETTE["light_blue"], label="Parquet (stream)")
+    ax2.bar(x + w, npz_rss, width=w, color=PALETTE["teal"], label=".npz (stream)")
     ax2.set_xticks(x)
     ax2.set_xticklabels(hyps)
-    ax2.set_ylim(0, max(gz_ram) * 1.18)
-    ax2.set_ylabel("Peak Traced Python RAM (MB)")
-    ax2.set_title("B. Peak Memory Footprint", pad=16)
+    ax2.set_ylim(0, max(max(gz_rss), max(pq_rss), max(npz_rss)) * 1.18)
+    ax2.set_ylabel("Median OS Peak RSS (MB, isolated)")
+    ax2.set_title("B. Process-Level OS Peak RSS", pad=16)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, 1.03), ncol=3, frameon=False, fontsize=6.5, columnspacing=0.8, handletextpad=0.3)
 
     sb = bench["storage_bytes"]

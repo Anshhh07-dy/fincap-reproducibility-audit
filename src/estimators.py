@@ -1,19 +1,24 @@
-"""Gold-standard deterministic estimators for all 6 #fincap hypotheses (H1-H6).
+"""Deterministic estimators for the six #fincap-inspired hypotheses (H1-H6).
 
 Provides:
   - Explicit schema-contract loader for raw gzipped semicolon-delimited SX5E CSVs
-  - Fast partitioned typed columnar loaders (.npz and Hive-partitioned Parquet)
-  - Indexed SQLite streaming loader
-  - Deterministic OLS annualized percentage-change regression (beta, SE, t-stat)
-    for H1 (plus bootstrap SE variant), H2, H3, H4, H5, and H6.
+  - Partitioned typed columnar loaders (.npz and Hive-partitioned Parquet)
+  - Indexed partitioned SQLite streaming loader (used literally by T07 at L3)
+  - Input-validated OLS annualized percentage-change regression (beta, SE, t-stat)
+    cross-validated against statsmodels.api.OLS in tests/test_estimators_independent.py
   - Pérignon et al. (2024) 0-100 scoring rubric with strict <=1e-6 relative
     tolerance on both beta and SE for Score 100 (RRR).
+
+Important methodological caveat on tie-breaking:
+  On duplicate 10 ms timestamps, `deterministic_sort=True` enforces a canonical
+  composite key (timestamp, side_code) purely for run-to-run repeatability. It
+  does NOT prove recovery of true chronological matching-engine order.
 """
 
 from __future__ import annotations
 
-import gzip
 import json
+import sqlite3
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -49,7 +54,7 @@ YEARS = list(range(2007, 2019))
 
 
 def load_raw_year_strict(year: int, raw_dir: Path = RAW_DIR) -> pd.DataFrame:
-    """Load one annual raw .csv.gz enforcing schema contracts and whitespace stripping."""
+    """Load one annual raw .csv.gz enforcing schema contracts, domains, and dtypes."""
     path = raw_dir / f"SX5E_{year}12.csv.gz"
     df = pd.read_csv(
         path,
@@ -64,28 +69,35 @@ def load_raw_year_strict(year: int, raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     for col in df.columns:
         df[col] = df[col].str.strip()
 
-    # Validate categorical domains
-    bad_roles = set(df["ACCOUNT_ROLE"].unique()) - ALLOWED_ROLES
-    if bad_roles:
-        raise ValueError(f"Invalid ACCOUNT_ROLE values: {bad_roles}")
-    bad_sides = set(df["BUY_SELL_ID"].unique()) - ALLOWED_SIDES
-    if bad_sides:
-        raise ValueError(f"Invalid BUY_SELL_ID values: {bad_sides}")
-    bad_exec = set(df["EXEC_TYPE_ID"].unique()) - ALLOWED_EXEC
-    if bad_exec:
-        raise ValueError(f"Invalid EXEC_TYPE_ID values: {bad_exec}")
-    bad_agg = set(df["AGGRESSOR_FLAG"].unique()) - ALLOWED_AGG
-    if bad_agg:
-        raise ValueError(f"Invalid AGGRESSOR_FLAG values: {bad_agg}")
+    # Validate categorical domains strictly
+    for col, allowed in [
+        ("ACCOUNT_ROLE", ALLOWED_ROLES),
+        ("BUY_SELL_ID", ALLOWED_SIDES),
+        ("EXEC_TYPE_ID", ALLOWED_EXEC),
+        ("AGGRESSOR_FLAG", ALLOWED_AGG),
+    ]:
+        bad = set(df[col].unique()) - allowed
+        if bad:
+            raise ValueError(f"Invalid {col} values in {path.name}: {sorted(bad)}")
+
     if year >= 2009 and (df["AGGRESSOR_FLAG"] == "").any():
         raise ValueError(f"Unexpected blank AGGRESSOR_FLAG in post-break year {year}")
 
-    df["DATETIME"] = pd.to_datetime(df["DATETIME"], format="%Y-%m-%d %H:%M:%S.%f")
-    df["TS_MS"] = (df["DATETIME"].astype("datetime64[ns]").astype("int64") // 1_000_000).astype("int64")
-    df["DAY_ID"] = df["DATETIME"].dt.day.astype("int8")
-    df["EXPIRATION"] = df["EXPIRATION"].astype("int32")
-    df["TRADE_SIZE"] = df["TRADE_SIZE"].astype("int32")
-    df["MATCH_PRICE"] = df["MATCH_PRICE"].astype("float64")
+    dt = pd.to_datetime(df["DATETIME"], format="%Y-%m-%d %H:%M:%S.%f", errors="raise")
+    if dt.isna().any():
+        raise ValueError(f"Unparseable DATETIME entries in {path.name}")
+    df["DATETIME"] = dt
+    # Explicit datetime64[ns] avoids pandas 3.x default datetime64[us] silent unit shift
+    df["TS_MS"] = (dt.astype("datetime64[ns]").astype("int64") // 1_000_000).astype("int64")
+    df["DAY_ID"] = dt.dt.day.astype("int8")
+
+    df["EXPIRATION"] = pd.to_numeric(df["EXPIRATION"], errors="raise").astype("int32")
+    df["TRADE_SIZE"] = pd.to_numeric(df["TRADE_SIZE"], errors="raise").astype("int32")
+    df["MATCH_PRICE"] = pd.to_numeric(df["MATCH_PRICE"], errors="raise").astype("float64")
+    if (df["TRADE_SIZE"] <= 0).any() or (df["MATCH_PRICE"] <= 0).any():
+        raise ValueError(f"Non-positive TRADE_SIZE or MATCH_PRICE in {path.name}")
+    if not np.all(np.isfinite(df["MATCH_PRICE"].to_numpy())):
+        raise ValueError(f"Non-finite MATCH_PRICE in {path.name}")
     df["YEAR"] = np.int32(year)
     return df
 
@@ -96,8 +108,8 @@ def load_raw_all_strict(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
 
 
 def load_npz_year(year: int) -> Dict[str, np.ndarray]:
-    data = np.load(NPZ_DIR / f"SX5E_{year}12.npz")
-    return {k: data[k] for k in data.files}
+    with np.load(NPZ_DIR / f"SX5E_{year}12.npz") as data:
+        return {k: data[k] for k in data.files}
 
 
 def load_parquet_year(year: int, columns: List[str] | None = None) -> pd.DataFrame:
@@ -105,47 +117,75 @@ def load_parquet_year(year: int, columns: List[str] | None = None) -> pd.DataFra
 
 
 def ols_annualized_pct_change(years: np.ndarray, values: np.ndarray) -> Tuple[float, float, float]:
-    """Annualized percentage change (%) relative to sample mean via OLS slope / mean * 100.
+    """Annualized percentage change (%) relative to |sample mean| via OLS slope.
 
-    Matches #fincap FAQ #6 scaling:
-      beta = (OLS slope on year) / mean(values) * 100
-      SE   = (OLS SE of slope) / |mean(values)| * 100
-      t    = beta / SE
-    Using sample residual variance with ddof=2 (n - k, k=2).
+    Convention (inspired by #fincap FAQ #6):
+      beta_pct = (OLS slope on year) / |mean(values)| * 100
+      se_pct   = (OLS SE of slope, ddof=2) / |mean(values)| * 100
+      t_stat   = beta_pct / se_pct
+
+    Note on negative means: dividing by |mean(values)| preserves direction of change
+    relative to baseline magnitude (e.g., -10 -> -8 yields +20%/yr).
+
+    Note on pure multiplicative scaling: multiplying all values by a positive constant
+    c > 0 cancels identically between slope and |mean(values)|.
     """
     x = np.asarray(years, dtype=np.float64)
     y = np.asarray(values, dtype=np.float64)
+    if x.ndim != 1 or y.ndim != 1 or len(x) != len(y):
+        raise ValueError("years and values must be 1-D arrays of equal length.")
     n = len(x)
-    x_bar = x.mean()
-    y_bar = y.mean()
+    if n < 3:
+        raise ValueError(f"At least 3 observations required for OLS SE (got {n}).")
+    if not (np.all(np.isfinite(x)) and np.all(np.isfinite(y))):
+        raise ValueError("years and values must contain only finite numbers (no NaN/inf).")
+
+    # Sort by x for strict input-order invariance
+    order = np.argsort(x, kind="mergesort")
+    x = x[order]
+    y = y[order]
+
+    x_bar = float(np.mean(x))
+    y_bar = float(np.mean(y))
+    if abs(y_bar) <= 1e-12:
+        raise ValueError(f"Mean of values is zero or near-zero ({y_bar}); percentage change undefined.")
+
     sxx = float(np.sum((x - x_bar) ** 2))
+    if sxx <= 1e-15:
+        raise ValueError("years has zero variance; OLS slope undefined.")
+
     slope = float(np.sum((x - x_bar) * (y - y_bar)) / sxx)
     resid = y - (y_bar + slope * (x - x_bar))
-    s2 = float(np.sum(resid ** 2) / (n - 2))
+    rss = float(np.sum(resid ** 2))
+    s2 = max(rss, 0.0) / (n - 2)
     se_slope = float(np.sqrt(s2 / sxx))
-    denom = float(abs(y_bar)) if abs(y_bar) > 1e-12 else 1e-12
-    # Preserve sign of slope relative to |mean| so positive trend in level -> positive %/yr
+
+    denom = abs(y_bar)
     beta_pct = (slope / denom) * 100.0
     se_pct = (se_slope / denom) * 100.0
-    t_stat = beta_pct / se_pct if se_pct > 0 else 0.0
-    return beta_pct, se_pct, t_stat
+    if se_pct == 0.0:
+        t_stat = 0.0 if beta_pct == 0.0 else float(np.sign(beta_pct) * np.inf)
+    else:
+        t_stat = beta_pct / se_pct
+    return float(beta_pct), float(se_pct), float(t_stat)
 
 
 def bootstrap_ols_se(
-    years: np.ndarray, values: np.ndarray, draws: int = 300, seed: int = 42
+    years: np.ndarray, values: np.ndarray, draws: int = 300, seed: int | None = 42
 ) -> Tuple[float, float, float]:
-    """Residual/pairs bootstrap SE for annualized percentage-change slope."""
+    """Pairs bootstrap SE for annualized percentage-change slope."""
     beta, _, _ = ols_annualized_pct_change(years, values)
+    x = np.asarray(years, dtype=np.float64)
+    y = np.asarray(values, dtype=np.float64)
     rng = np.random.default_rng(seed)
-    n = len(years)
+    n = len(x)
     betas = np.empty(draws, dtype=np.float64)
     for b in range(draws):
         idx = rng.integers(0, n, size=n)
-        # Guard against degenerate single-year draw
-        if np.ptp(years[idx]) == 0:
+        if np.ptp(x[idx]) == 0 or abs(float(np.mean(y[idx]))) <= 1e-12:
             betas[b] = beta
         else:
-            betas[b], _, _ = ols_annualized_pct_change(years[idx], values[idx])
+            betas[b], _, _ = ols_annualized_pct_change(x[idx], y[idx])
     se = float(np.std(betas, ddof=1))
     t_stat = beta / se if se > 0 else 0.0
     return beta, se, t_stat
@@ -169,9 +209,7 @@ def compute_h1_daily_efficiency(
         order = np.argsort(td, kind="mergesort")
         td = td[order]
         pd_arr = pd_arr[order]
-        # Bin into 1-minute (60,000 ms) buckets and take last price per bucket
         buckets = td // 60_000
-        # Indices of last observation in each bucket
         change = np.empty(len(buckets), dtype=bool)
         change[:-1] = buckets[:-1] != buckets[1:]
         change[-1] = True
@@ -198,8 +236,14 @@ def compute_h2_realized_spread(
     horizon_ms: int = 300_000,
     deterministic_sort: bool = True,
     rng_tie_seed: int | None = None,
+    spread_factor: float = 2.0,
 ) -> float:
-    """H2 / H4: 5-min forward realized spread (bps) on aggressive trades (optionally client-only)."""
+    """H2 / H4: Forward realized spread (bps) on aggressive trades (optionally client-only).
+
+    Default `spread_factor=2.0` gives full round-trip realized spread; `1.0` gives half-spread.
+    NOTE: On identical 10 ms timestamps, `deterministic_sort=True` guarantees repeatable
+    ordering (ts_ms, side_code) — NOT recovery of true chronological matching-engine order.
+    """
     spreads: List[float] = []
     for d in np.unique(day_id):
         dm = day_id == d
@@ -213,7 +257,6 @@ def compute_h2_realized_spread(
         if deterministic_sort:
             order = np.lexsort((1 - ib.astype(np.int8), td))
         else:
-            # Simulate unstable tie-breaking across identical 10ms timestamps
             rng = np.random.default_rng(rng_tie_seed)
             jitter = rng.random(len(td))
             order = np.lexsort((jitter, td))
@@ -224,22 +267,47 @@ def compute_h2_realized_spread(
         if rc is not None:
             rc = rc[order]
 
-        # 5-min forward price via O(N log N) searchsorted
         target_ts = td + horizon_ms
         idx_fwd = np.searchsorted(td, target_ts, side="left")
         idx_fwd = np.clip(idx_fwd, 0, len(td) - 1)
         px_fwd = px[idx_fwd]
 
-        # Keep aggressive trades with valid forward horizon
         valid = (ag == 1) & (td + horizon_ms <= td[-1])
         if client_only and rc is not None:
             valid = valid & (rc == 0)
         if not np.any(valid):
             continue
         direction = np.where(ib[valid], 1.0, -1.0)
-        rs_bps = 2.0 * direction * (px[valid] - px_fwd[valid]) / px[valid] * 10000.0
+        rs_bps = spread_factor * direction * (px[valid] - px_fwd[valid]) / px[valid] * 10000.0
         spreads.append(float(np.mean(rs_bps)))
     return float(np.mean(spreads)) if spreads else 0.0
+
+
+def compute_h4_sqlite_indexed_stream(sqlite_path: Path = SQLITE_PATH) -> Tuple[float, float, float]:
+    """Literal indexed partitioned SQLite streaming estimator for H4 (T07 L3 path)."""
+    yrs = [y for y in YEARS if y >= 2009]
+    conn = sqlite3.connect(sqlite_path)
+    vals: List[float] = []
+    try:
+        for y in yrs:
+            df = pd.read_sql_query(
+                "SELECT TS_MS, DATETIME, MATCH_PRICE, BUY_SELL_ID, AGGRESSOR_FLAG, ACCOUNT_ROLE "
+                "FROM trades WHERE YEAR = ? ORDER BY TS_MS",
+                conn,
+                params=(y,),
+            )
+            day_id = df["DATETIME"].str.slice(8, 10).astype(np.int8).to_numpy()
+            ib = (df["BUY_SELL_ID"] == "B").to_numpy(dtype=np.int8)
+            ag = df["AGGRESSOR_FLAG"].map({"": -1, "N": 0, "Y": 1}).to_numpy(dtype=np.int8)
+            rc = df["ACCOUNT_ROLE"].map({"A": 0, "M": 1, "P": 2}).to_numpy(dtype=np.int8)
+            vals.append(
+                compute_h2_realized_spread(
+                    df["TS_MS"].to_numpy(), day_id, df["MATCH_PRICE"].to_numpy(), ib, ag, True, rc
+                )
+            )
+    finally:
+        conn.close()
+    return ols_annualized_pct_change(np.array(yrs), np.array(vals))
 
 
 def compute_h3_client_volume_share(trade_size: np.ndarray, role_code: np.ndarray) -> float:
@@ -253,10 +321,7 @@ def compute_h3_client_volume_share(trade_size: np.ndarray, role_code: np.ndarray
 def compute_h5_client_mo_share(role_code: np.ndarray, agg_code: np.ndarray, filter_blank: bool = True) -> float:
     """H5: Share of client (A) trades with AGGRESSOR_FLAG == 'Y'."""
     client = role_code == 0
-    if filter_blank:
-        valid = client & (agg_code >= 0)
-    else:
-        valid = client
+    valid = client & (agg_code >= 0) if filter_blank else client
     denom = int(np.sum(valid))
     if denom == 0:
         return 0.0
@@ -272,7 +337,7 @@ def compute_h6_client_gtr(
     role_code: np.ndarray,
     sign_flip: bool = False,
     multiplier: float = CONTRACT_MULTIPLIER_EUR,
-    dedup_buyer_only: bool = False,
+    buyer_only: bool = False,
 ) -> float:
     """H6: Daily client mark-to-EOD relative Gross Trading Revenue (bps)."""
     gtrs: List[float] = []
@@ -284,7 +349,7 @@ def compute_h6_client_gtr(
         rc = role_code[dm]
         eod_px = float(px[-1])
         mask = rc == 0
-        if dedup_buyer_only:
+        if buyer_only:
             mask = mask & (ib == 1)
         if not np.any(mask):
             continue
@@ -297,19 +362,14 @@ def compute_h6_client_gtr(
     return float(np.mean(gtrs)) if gtrs else 0.0
 
 
-def compute_gold_standard_reference(save: bool = True) -> Dict[str, Dict[str, float]]:
-    """Compute exact deterministic reference estimates from clean .npz partitions."""
+def compute_gold_standard_reference(save: bool = True) -> Dict[str, Dict[str, object]]:
+    """Compute reference estimates from clean .npz partitions (levels + annualized %)."""
     h1_vals, h2_vals, h3_vals, h4_vals, h5_vals, h6_vals = [], [], [], [], [], []
     h2_yrs, h4_yrs, h5_yrs = [], [], []
-    h1_days_y, h1_days_v = [], []
 
     for y in YEARS:
         arr = load_npz_year(y)
-        h1_v = compute_h1_daily_efficiency(arr["ts_ms"], arr["day_id"], arr["match_price"], arr["buy_sell_code"])
-        h1_vals.append(h1_v)
-        h1_days_y.append(y)
-        h1_days_v.append(h1_v)
-
+        h1_vals.append(compute_h1_daily_efficiency(arr["ts_ms"], arr["day_id"], arr["match_price"], arr["buy_sell_code"]))
         h3_vals.append(compute_h3_client_volume_share(arr["trade_size"], arr["account_role_code"]))
         h6_vals.append(
             compute_h6_client_gtr(
@@ -345,13 +405,13 @@ def compute_gold_standard_reference(save: bool = True) -> Dict[str, Dict[str, fl
     b6, s6, t6 = ols_annualized_pct_change(np.array(YEARS), np.array(h6_vals))
 
     ref = {
-        "H1": {"beta": b1, "se": s1, "t_stat": t1, "annual_values": dict(zip(YEARS, h1_vals))},
-        "H1_BOOT": {"beta": b1b, "se": s1b, "t_stat": t1b},
-        "H2": {"beta": b2, "se": s2, "t_stat": t2, "annual_values": dict(zip(h2_yrs, h2_vals))},
-        "H3": {"beta": b3, "se": s3, "t_stat": t3, "annual_values": dict(zip(YEARS, h3_vals))},
-        "H4": {"beta": b4, "se": s4, "t_stat": t4, "annual_values": dict(zip(h4_yrs, h4_vals))},
-        "H5": {"beta": b5, "se": s5, "t_stat": t5, "annual_values": dict(zip(h5_yrs, h5_vals))},
-        "H6": {"beta": b6, "se": s6, "t_stat": t6, "annual_values": dict(zip(YEARS, h6_vals))},
+        "H1": {"beta": b1, "se": s1, "t_stat": t1, "mean_level": float(np.mean(h1_vals)), "annual_values": dict(zip(YEARS, h1_vals))},
+        "H1_BOOT": {"beta": b1b, "se": s1b, "t_stat": t1b, "mean_level": float(np.mean(h1_vals))},
+        "H2": {"beta": b2, "se": s2, "t_stat": t2, "mean_level": float(np.mean(h2_vals)), "annual_values": dict(zip(h2_yrs, h2_vals))},
+        "H3": {"beta": b3, "se": s3, "t_stat": t3, "mean_level": float(np.mean(h3_vals)), "annual_values": dict(zip(YEARS, h3_vals))},
+        "H4": {"beta": b4, "se": s4, "t_stat": t4, "mean_level": float(np.mean(h4_vals)), "annual_values": dict(zip(h4_yrs, h4_vals))},
+        "H5": {"beta": b5, "se": s5, "t_stat": t5, "mean_level": float(np.mean(h5_vals)), "annual_values": dict(zip(h5_yrs, h5_vals))},
+        "H6": {"beta": b6, "se": s6, "t_stat": t6, "mean_level": float(np.mean(h6_vals)), "annual_values": dict(zip(YEARS, h6_vals))},
     }
     if save:
         REF_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -380,7 +440,6 @@ def score_perignon(beta: float | None, se: float | None, ref_beta: float, ref_se
         return 100, rel_b, rel_s, False
     if rel_b <= 0.10 and rel_s <= 0.10:
         return 75, rel_b, rel_s, consequential
-    # One large diff (>10%) vs several large diffs (>10%)
     large_b = rel_b > 0.10
     large_s = rel_s > 0.10
     if large_b and large_s:
@@ -391,4 +450,4 @@ def score_perignon(beta: float | None, se: float | None, ref_beta: float, ref_se
 if __name__ == "__main__":
     ref = compute_gold_standard_reference(save=True)
     for k, v in ref.items():
-        print(f"{k:8s} | beta={v['beta']:+8.4f}%/yr | SE={v['se']:7.4f} | t={v['t_stat']:+7.2f}")
+        print(f"{k:8s} | beta={v['beta']:+8.4f}%/yr | SE={v['se']:7.4f} | t={v['t_stat']:+7.2f} | mean_lvl={v['mean_level']:+.4f}")
