@@ -23,18 +23,19 @@
 | **D11** | `Beta(k+1, n-k+1)` comment vs code in `analyze_confirmatory.py` | **Code uses Jeffreys prior `Beta(k+0.5, n-k+0.5)`** | Line 180 comment reads `Beta(k+1, n-k+1)` while lines 194 and 197 call `rng.beta(d["exact"] + 0.5, d["n"] - d["exact"] + 0.5, size=draws)`. | Minor code-vs-comment discrepancy; Jeffreys prior is standard and slightly less biased toward 50% than Laplace for small strata (`n=12`). |
 | **D12** | `PREREGISTRATION_v1.0.md` §5.7 says `preregistration/DEVIATIONS.md` | **Initially created at `confirmatory/PREREG_DEVIATIONS.md`; canonical copy now at `preregistration/DEVIATIONS.md`** | Preserving `preregistration/PREREGISTRATION_v1.0.md` untouched; adding `DEVIATIONS.md` alongside it does not change `preregistration_hash.sha256`. | Documentation organization only. |
 | **D13** | Independent / blind remediation mechanism (§3) | **`ExecutionContext` boolean capability flags (`l1_*`–`l3_*`) still determine which engineered adapter resolves each scenario class** | Replaces table-lookup `resolved_at_layer` dispatch with real runtime helpers/adapters, **not** with an autonomous external repair tool. | Mechanical resolution rates (`H-P1`) reflect designed capability coverage rather than blind automated repair. |
+| **D14** | Confirmatory study status (§1–§5) | **Reclassified as Second Exploratory Pilot (NOT confirmatory)** | Same author/session built both faults and adapters (D5), `L4-Blind` is unexecuted (D1), and capability flags decide which scenarios get fixed (D13). | `H-P1` (`8.3%→100%`) and `H-P4` (`0/18→16/18`) p-values reflect internal harness design, **not** confirmatory evidence about finance research. |
 
 ---
 
 ## Part 2 — Complete Inventory of Every Hardcoded Offset, Fallback, or Simulated Value in `confirmatory/`
 
-This inventory was produced by line-by-line inspection of all four Python scripts inside `confirmatory/` **prior** to running `analyze_confirmatory.py` and `benchmark_1p2m.py`. Per user instruction, **none of these lines were altered** and the existing `confirmatory/results/confirmatory_120_runs.csv` (480 rows) is preserved unchanged.
+*(Original audit recorded prior to `analyze_confirmatory.py` and `benchmark_1p2m.py`. Line 233 `unseeded_rng` has since been **FIXED** with a genuine 300-draw pairs bootstrap; the original run is preserved unmodified in `confirmatory/results/archive_v1_fake_se/` for side-by-side comparison.)*
 
 ### A. `confirmatory/run_confirmatory_120.py`
 
 | Line(s) | Symbol / Defect | Exact Value / Expression | Classification | Effect / Caveat |
 |---|---|---|---|---|
-| **230–233** | `unseeded_rng` (`_eval_hypothesis`) | `se = se * (1.0 + float(rng.uniform(0.015, 0.085)))` | **Simulated / hardcoded perturbation** | Multiplies analytical OLS `SE` by a synthetic `+1.5%` to `+8.5%` uniform factor when `ctx.l1_fixed_seed is None` (`L0`), instead of executing an actual unseeded bootstrap resampling loop. Affects 3 `S1` scenarios at `L0` only (`L1–L3` have `l1_fixed_seed=42`, so factor is skipped). |
+| **230–232** *(was 230–233)* | `unseeded_rng` (`_eval_hypothesis`) | **FIXED:** `bootstrap_ols_se(x_arr, y_arr, draws=300, seed=ctx.l1_fixed_seed)` *(was `se * (1.0 + rng.uniform(0.015, 0.085))`, archived in `archive_v1_fake_se/`)* | Real 300-draw pairs bootstrap | Genuine unseeded bootstrap at `L0` (`C103` `H6` score shifted `75 → 50`); deterministic `seed=42` at `L1–L3` matching `reference_1p2m_boot.json`. Aggregate `19/38/55/76` and `confirmatory_analysis.json` unchanged. |
 | **259–260** | `manual_round` | `kw["manual_round"] = 1` | Hardcoded defect parameter | Rounds exported `β` and `SE` to 1 decimal place at `L0` (`ctx.l1_auto_export_raw_floats == False`). |
 | **281** | `unstable_sort` | `kw["tie_seed"] = 777` | Hardcoded seed | Fixed tie-breaking jitter seed for `H4` `S2` scenario (`k=2`) at `L0–L1`. |
 | **283** | `ddof0` | `kw["ddof_req"] = 0` | Hardcoded defect parameter | Uses `n` instead of `n - 2` variance divisor at `L0–L1`. |

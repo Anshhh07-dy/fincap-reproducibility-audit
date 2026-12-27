@@ -28,6 +28,7 @@
 An external verifier should obtain the **full primary texts** (not secondary snippets or AI summaries) and check each cell below:
 
 1. **Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3593 (`doi:10.1093/rfs/hhae029`):**
+   - **Important source gap:** The attached PDF (`Pérignon_2024_Finance_Reproducibility_Audit-avqdhu.pdf`) is an *earlier draft manuscript*, **not** the published *RFS* PDF, and direct full-text PDF download of `perignon_etal_2024.pdf` was unavailable inside this environment. Only bibliographic metadata (`37(11), 3558–3593`, `doi:10.1093/rfs/hhae029`) and the *p. 3564* snippet summarizing Herbert et al. (`122/274` excluded, `44.7%` of `152`) and Fišar et al. (`30.5%` of `419`, finance `24%` of `124`) were directly confirmed. **All table checks below remain open for human verification against the full published PDF:**
    - [ ] Exact counts/percentages in **Tables 1–3** for `RRR`, `RR`, `R`, `D`, `DD` (especially `R = 25` vs. `D = 52`).
    - [ ] Exact wording and denominator for the `171` patched runs, `273` code-issue subsample, `117` patched exact matches, `102` unfixable code issues, and `18` sign/significance reversals.
    - [ ] Exact wording of the `#fincap` exit-survey table (`n = 166`, `82` overconfident, `37` accurately pessimistic, perceived difficulty `94.6% / 5.4% / 0.0%`).
@@ -36,10 +37,20 @@ An external verifier should obtain the **full primary texts** (not secondary sni
    - [ ] Check whether the **pre-analysis plan** (`osf.io/bn7wx/`) vs. published binary logit affects substantive conclusions.
 2. **Official `#fincap` Specification (`https://fincap.academy/data_analysis.html`):**
    - [x] Verified directly in this session: `BUY_SELL` prose vs. `BUY_SELL_ID` header, asymmetric leading spaces (`AGGRESSOR_FLAG;ACCOUNT_ROLE; EXEC_TYPE_ID`), 10 ms granularity, Nov 29, 2018 timestamp switch (FAQ #7), Nov 2009 `AGGRESSOR_FLAG` break, external-data ban (FAQ #2).
-3. **Menkveld et al. (2024), *The Journal of Finance* (Companion `#fincap` paper):**
-   - [ ] Confirm exact specification of the `25.0%` reduction in Nonstandard Errors per 1-SD increase in computational reproducibility.
-4. **2024–2026 External / Working Papers (metadata verified for `arXiv:2611.25184` only; others NOT retrieved in full text in this audit):**
-   - [ ] Retrieve and verify primary PDFs before citing any specific number from: Schwartz, Andrews & Shapiro (2026, NBER w35782); King et al. (2026, arXiv:2611.09214); Pérignon, Scheuch & Vilhuber et al. (2026, arXiv:2607.24372); Gao & Xiao (2026, arXiv:2611.25184, *An AI-Powered Multiverse Analysis of Empirical Finance Research: Evidence from Reused Natural Experiments* — previously misattributed to "Yu"); Miske et al. (2026, *Nature*); IZA DP 17645 (2025); Reiss et al. (2026, *Nature Human Behaviour*); Vilhuber (2025, *HDSR*); Colliard, Hurlin & Pérignon (2023/2024).
+3. **Menkveld et al. (2024), *The Journal of Finance*, 79(3), 2339–2390 (Companion `#fincap` paper):**
+   - [ ] Confirm exact specification of the `25.0%` reduction in Nonstandard Errors per 1-SD increase in computational reproducibility from the full PDF.
+4. **2024–2026 External / Working Papers (metadata & abstracts verified via official publisher/repository pages; full PDFs NOT audited line-by-line):**
+   - [x] Metadata/abstract verified (still check full PDF before quoting internal table figures):
+     - Schwartz, M., Andrews, I., & Shapiro, J. M. (2026). *An LLM Workflow That Reproduces, Improves, and Extends Published Economics Research.* NBER WP 35782 (`doi:10.3386/w35782`).
+     - King, G., Xu, Y., & Yang, L. Y. (2026). *Replication Certification at Publication: Checkable by Anyone, Anywhere, in Seconds, Forever.* `arXiv:2611.09214`.
+     - Coqueret, G., Llull, J., Oswald, F., Pérignon, C., Scheuch, C., & Vilhuber, L. (2026). *Randomness in Large Language Models: What Researchers Need to Know (and Report).* `arXiv:2607.24372` *(corrected author list)*.
+     - Gao, R., & Xiao, S. C. (2026). *An AI-Powered Multiverse Analysis of Empirical Finance Research: Evidence from Reused Natural Experiments.* `arXiv:2611.25184` *(previously misattributed to "Yu")*.
+     - Miske, O., et al. (2026). *Investigating the reproducibility of the social and behavioural sciences.* *Nature*, 652(8108), 126–134 (`doi:10.1038/s41586-026-10203-5`).
+     - Brodeur, A., Valenta, D., Marcoci, A., Aparicio, J. P., Mikola, D., Barbarioli, B., Alexander, R., Deer, L., & Stafford, T. (2025). *Comparing Human-Only, AI-Assisted, and AI-Led Teams on Assessing Research Reproducibility in Quantitative Social Science.* IZA Discussion Paper 17645.
+     - Reiss, M. V., et al. (2026). *Improving computational reproducibility in the social sciences.* *Nature Human Behaviour* (`doi:10.1038/s41562-026-02570-w`).
+     - Xu, Y., & Yang, L. Y. (2026). *An AI-Assisted Workflow for Large-Scale Replication and Reanalysis.* `arXiv:2602.16733`.
+     - Hurlin, C., Colliard, J.-E., & Pérignon, C. (2024). *The Economics of Computational Reproducibility.* HAL `hal-04759240` / HEC WP 1521 *(2023 WP cited in Pérignon et al., 2024)*.
+   - **Removed unverified stub:** `Vilhuber (2025, HDSR)` — exact confidential-data article title/DOI could not be retrieved cleanly (note: the Sept 2025 *HDSR* paper found is Abowd/Vilhuber on 2010 U.S. Census reconstruction, a distinct privacy topic).
 
 ---
 

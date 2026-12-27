@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0-blind-context",
+  "schema_version": "3.1-deterministic-budgets",
   "environment": {
     "timestamp_utc": "2026-12-27T17:19:31.746951+00:00",
     "python": "3.12.16",
@@ -23,8 +23,8 @@
       "consequential_error_count": 1,
       "mean_score": 20.83,
       "sd_score": 35.09,
-      "median_elapsed_ms": 564.22,
-      "median_peak_ram_mb": 0.5631
+      "median_elapsed_ms": 356.92,
+      "median_peak_ram_mb": 0.5635
     },
     "L1": {
       "n_pipelines": 12,
@@ -129,8 +129,8 @@
       "consequential_error_count": 3,
       "mean_score": 81.58,
       "sd_score": 34.23,
-      "median_elapsed_ms": 184.57,
-      "median_peak_ram_mb": 1.2095
+      "median_elapsed_ms": 181.91,
+      "median_peak_ram_mb": 1.2108
     },
     "L4": {
       "n_pipelines": 38,
@@ -142,8 +142,8 @@
       "consequential_error_count": 0,
       "mean_score": 93.42,
       "sd_score": 23.74,
-      "median_elapsed_ms": 198.53,
-      "median_peak_ram_mb": 1.2086
+      "median_elapsed_ms": 190.75,
+      "median_peak_ram_mb": 1.209
     }
   },
   "all_50_summary": {
@@ -157,7 +157,7 @@
       "consequential_error_count": 4,
       "mean_score": 30.5,
       "sd_score": 39.54,
-      "median_elapsed_ms": 2014.36,
+      "median_elapsed_ms": 1607.65,
       "median_peak_ram_mb": 1.7768
     },
     "L1": {
@@ -184,7 +184,7 @@
       "mean_score": 58.5,
       "sd_score": 46.46,
       "median_elapsed_ms": 7775.94,
-      "median_peak_ram_mb": 2.4862
+      "median_peak_ram_mb": 2.4865
     },
     "L3": {
       "n_pipelines": 50,
@@ -196,8 +196,8 @@
       "consequential_error_count": 4,
       "mean_score": 81.5,
       "sd_score": 34.19,
-      "median_elapsed_ms": 183.24,
-      "median_peak_ram_mb": 1.2091
+      "median_elapsed_ms": 181.91,
+      "median_peak_ram_mb": 1.2102
     },
     "L4": {
       "n_pipelines": 50,
@@ -209,8 +209,8 @@
       "consequential_error_count": 0,
       "mean_score": 93.0,
       "sd_score": 24.76,
-      "median_elapsed_ms": 190.75,
-      "median_peak_ram_mb": 1.2088
+      "median_elapsed_ms": 187.29,
+      "median_peak_ram_mb": 1.2091
     }
   },
   "by_failure_class": {
@@ -306,5 +306,6 @@
       "crashes_at_L3": 0
     }
   },
-  "note_on_T45": "T45 isolates a pure 0.5x half-spread scaling error; annualized % change is scale-invariant (0.00% beta diff) while raw level drops -50.0%."
+  "note_on_T45": "T45 isolates a pure 0.5x half-spread scaling error; annualized % change is scale-invariant (0.00% beta diff) while raw level drops -50.0%.",
+  "note_on_T32_T37": "T32 executes 1,660,274 real comparisons and completes within 30s safety cap on L0-L2; T37 exits 124 (WorkBudgetExceeded) deterministically after 250,000,000 real scanned elements on L0-L2 (machine-speed independent)."
 }

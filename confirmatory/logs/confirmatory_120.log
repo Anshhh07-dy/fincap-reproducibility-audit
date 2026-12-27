@@ -1,5 +1,6 @@
 ====================================================================================================
-CONFIRMATORY N=120 BLIND-CONTEXT RUN (L0-L3, 480 EXECUTIONS) | 2026-12-27T16:56:25.478044+00:00
+SECOND EXPLORATORY PILOT N=120 (L0-L3, 480 RUNS — NOT CONFIRMATORY) | 2026-12-27T17:49:03.713430+00:00
+Real 300-draw pairs bootstrap for unseeded_rng (fake SE multiplier removed).
 L4-Blind Status: PENDING_HUMAN_REVIEW (not simulated by AI)
 ====================================================================================================
 L0: exact=19/120 | silent_pct=27/120 | crash=74/120

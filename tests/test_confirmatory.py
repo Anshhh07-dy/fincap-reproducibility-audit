@@ -60,3 +60,12 @@ def test_benchmark_1p2m_numerical_accuracy():
     for row in bench["benchmarks"]:
         assert row["max_abs_diff_beta"] <= 1e-10
         assert row["max_abs_diff_se"] <= 1e-10
+
+
+def test_real_bootstrap_replaced_fake_se_multiplier():
+    src = (CONF_DIR / "run_confirmatory_120.py").read_text(encoding="utf-8")
+    assert "rng.uniform(0.015, 0.085)" not in src
+    assert "bootstrap_ols_se(" in src
+    ref_boot = json.loads((CONF_DIR / "results" / "reference_1p2m_boot.json").read_text(encoding="utf-8"))
+    assert set(ref_boot.keys()) == {"H1", "H2", "H3", "H4", "H5", "H6"}
+    assert (CONF_DIR / "results" / "archive_v1_fake_se" / "confirmatory_120_runs.csv").exists()

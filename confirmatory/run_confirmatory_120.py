@@ -42,6 +42,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.estimators import (
+    bootstrap_ols_se,
     compute_h1_daily_efficiency,
     compute_h2_realized_spread,
     compute_h3_client_volume_share,
@@ -226,11 +227,9 @@ def _eval_hypothesis(
     beta = slope / denom * 100.0
     se = se_slope / denom * 100.0
 
-    # Optional unseeded noise check (S1 RNG fault)
+    # Genuine pairs bootstrap SE (S1 unseeded_rng fault: seed=None at L0, seed=42 at L1-L3)
     if use_seed_override:
-        rng = ctx.get_rng()
-        if ctx.l1_fixed_seed is None:
-            se = se * (1.0 + float(rng.uniform(0.015, 0.085)))
+        beta, se, _ = bootstrap_ols_se(x_arr, y_arr, draws=300, seed=ctx.l1_fixed_seed)
 
     b_out, s_out, t_out = ctx.export_estimate(beta, se, manual_round_digits=manual_round)
     return b_out, s_out, t_out, float(np.mean(vals))
@@ -406,10 +405,22 @@ def main() -> None:
     for y in YEARS:
         _get_npz(y)
 
+    # Compute clean seeded bootstrap references (seed=42, draws=300) for all hypotheses
+    # so `unseeded_rng` scenarios compare against their true seeded bootstrap target.
+    ref_boot: Dict[str, Dict[str, float]] = {}
+    boot_ctx = build_context(3)
+    for h in HYPS:
+        bb, bs, bt, bl = _eval_hypothesis(h, boot_ctx, use_seed_override=True)
+        ref_boot[h] = {"beta": bb, "se": bs, "t_stat": bt, "mean_level": bl}
+    (CONF_DIR / "results" / "reference_1p2m_boot.json").write_text(
+        json.dumps(ref_boot, indent=2), encoding="utf-8"
+    )
+
     rows: List[Dict[str, object]] = []
     log_lines = [
         "=" * 100,
-        f"CONFIRMATORY N=120 BLIND-CONTEXT RUN (L0-L3, 480 EXECUTIONS) | {datetime.now(timezone.utc).isoformat()}",
+        f"SECOND EXPLORATORY PILOT N=120 (L0-L3, 480 RUNS — NOT CONFIRMATORY) | {datetime.now(timezone.utc).isoformat()}",
+        "Real 300-draw pairs bootstrap for unseeded_rng (fake SE multiplier removed).",
         "L4-Blind Status: PENDING_HUMAN_REVIEW (not simulated by AI)",
         "=" * 100,
     ]
@@ -419,7 +430,7 @@ def main() -> None:
         ctx.raw_dir = RAW_DIR
         exact_c = silent_c = crash_c = 0
         for sc in scenarios:
-            hr = ref[sc.hyp]
+            hr = ref_boot[sc.hyp] if sc.mech == "unseeded_rng" else ref[sc.hyp]
             rb, rs, rlvl = float(hr["beta"]), float(hr["se"]), float(hr["mean_level"])
             t0 = time.perf_counter()
             exit_code = 0

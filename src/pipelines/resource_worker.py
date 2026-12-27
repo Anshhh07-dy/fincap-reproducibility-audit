@@ -38,7 +38,9 @@ def _run_naive_workload(workload: str) -> None:
         _ = (diff >= 300_000).sum()
 
     elif workload == "T32_nested_loop":
-        # Real O(N^2) Python nested loop across all 10 post-2009 years (actual H2 scope)
+        # Real O(N^2) Python nested loop across 2009-2018 (1,660,274 real comparisons
+        # due to early break on sorted timestamps; genuinely completes on 16k-row slices
+        # under the 30s safety timeout — not artificially forced to fail).
         hits = []
         for y in range(2009, 2019):
             a = load_npz_year(y)
@@ -98,7 +100,10 @@ def _run_naive_workload(workload: str) -> None:
         _ = len(acc)
 
     elif workload == "T37_linear_scan":
-        # Real unindexed NumPy linear scan across all 10 post-2009 years (actual H4 scope)
+        # Real unindexed NumPy linear scan with deterministic executed-element budget
+        # (machine-speed independent; exits 124 after 250,000,000 real elements scanned)
+        budget = 250_000_000
+        scanned = 0
         out = []
         for y in range(2009, 2019):
             a = load_npz_year(y)
@@ -109,7 +114,13 @@ def _run_naive_workload(workload: str) -> None:
             for i in client_idx:
                 target = ts[i] + 300_000
                 m = np.where(ts >= target)[0]
+                scanned += len(ts)
                 out.append(float(px[m[0]]) if len(m) else float(px[-1]))
+                if scanned >= budget:
+                    sys.stderr.write(
+                        f"WorkBudgetExceeded: T37_linear_scan scanned {scanned:,} real array elements (budget {budget:,})\n"
+                    )
+                    sys.exit(124)
         _ = sum(out)
     else:
         raise ValueError(f"Unknown workload: {workload}")

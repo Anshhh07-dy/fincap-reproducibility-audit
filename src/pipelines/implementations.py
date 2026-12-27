@@ -236,7 +236,7 @@ def _p_T06(ctx: ExecutionContext) -> PipelineResult:
 
 def _p_T07(ctx: ExecutionContext) -> PipelineResult:
     if not ctx.l3_vectorized_compute:
-        res = run_capped_subprocess("T07_cartesian_join", mem_limit_mb=384, timeout_sec=2.5)
+        res = run_capped_subprocess("T07_cartesian_join", mem_limit_mb=384, timeout_sec=30.0)
         if not res["completed"]:
             exc_cls = MemoryError if res["error_type"] == "MemoryError" else TimeoutError
             raise exc_cls(str(res["error_msg"]))
@@ -385,12 +385,12 @@ def _make_resource_pipeline(workload: str, fallback_fn: Callable[[ExecutionConte
     return _fn
 
 
-_p_T32 = _make_resource_pipeline("T32_nested_loop", _h2_from_ctx, mem_mb=1024, timeout_s=2.0)
-_p_T33 = _make_resource_pipeline("T33_dict_copies", _h3_from_ctx, mem_mb=384, timeout_s=2.5)
+_p_T32 = _make_resource_pipeline("T32_nested_loop", _h2_from_ctx, mem_mb=1024, timeout_s=30.0)
+_p_T33 = _make_resource_pipeline("T33_dict_copies", _h3_from_ctx, mem_mb=384, timeout_s=30.0)
 _p_T34 = _make_resource_pipeline("T34_repeated_csv_bootstrap", _h1_boot_from_ctx, mem_mb=1024, timeout_s=2.0)
-_p_T35 = _make_resource_pipeline("T35_leg_cross_join", _h6_from_ctx, mem_mb=256, timeout_s=2.5)
-_p_T36 = _make_resource_pipeline("T36_string_concat", _h1_from_ctx, mem_mb=384, timeout_s=2.5)
-_p_T37 = _make_resource_pipeline("T37_linear_scan", _h4_from_ctx, mem_mb=1024, timeout_s=2.0)
+_p_T35 = _make_resource_pipeline("T35_leg_cross_join", _h6_from_ctx, mem_mb=256, timeout_s=30.0)
+_p_T36 = _make_resource_pipeline("T36_string_concat", _h1_from_ctx, mem_mb=384, timeout_s=30.0)
+_p_T37 = _make_resource_pipeline("T37_linear_scan", _h4_from_ctx, mem_mb=1024, timeout_s=30.0)
 
 
 def _p_T38(ctx: ExecutionContext) -> PipelineResult:

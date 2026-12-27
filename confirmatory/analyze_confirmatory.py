@@ -225,7 +225,7 @@ def main() -> None:
 
     lines = [
         "=" * 95,
-        "CONFIRMATORY STATISTICAL ANALYSIS (PREREGISTRATION v1.0 — L4-Blind: PENDING_HUMAN_REVIEW)",
+        "SECOND EXPLORATORY PILOT ANALYSIS (N=120, 1.2M ROWS — NOT CONFIRMATORY; L4-Blind: PENDING_HUMAN_REVIEW)",
         "=" * 95,
         f"Cochran's Q (L0..L3, N=120): Q = {q_stat:.4f}, df = {q_df}, p = {q_p:.3e}",
         "",

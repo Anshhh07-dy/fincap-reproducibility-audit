@@ -108,3 +108,11 @@ def test_repeated_run_determinism_at_l3():
         r1 = execute_pipeline(pid, 3)
         r2 = execute_pipeline(pid, 3)
         assert r1[:3] == r2[:3]
+
+
+def test_t37_deterministic_work_budget_and_t32_completes():
+    for layer in (0, 1, 2):
+        with pytest.raises(TimeoutError, match="WorkBudgetExceeded"):
+            execute_pipeline("T37", layer)
+    b, s, _, _, _ = execute_pipeline("T32", 0)
+    assert np.isfinite(b) and np.isfinite(s)

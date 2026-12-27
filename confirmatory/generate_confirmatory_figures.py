@@ -111,8 +111,8 @@ def make_cfig1(analysis: dict) -> Path:
     ax2.set_title("B. Monte Carlo Prevalence-Reweighted L3 Ceilings\n(10,000 draws; Jeffreys Beta posteriors)")
 
     fig.suptitle(
-        "Confirmatory Study (N=120, 1.2M Synthetic Rows): Failure-Class Boundaries Across Blind Layers L0–L3",
-        fontsize=11.6, fontweight="bold", y=0.99
+        "Second Exploratory Pilot (N=120, 1.2M Synthetic Rows — Not Confirmatory): Layers L0–L3",
+        fontsize=11.4, fontweight="bold", y=0.99
     )
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     out = FIG_DIR / "cfig1_stratum_heatmap.png"
@@ -236,8 +236,8 @@ def make_cfig2(analysis: dict, bench: dict) -> Path:
     ax3.set_title("C. H-P5 Dual Memory (1.2M Rows)\nOS Peak RSS vs. tracemalloc")
 
     fig.suptitle(
-        "Confirmatory Diagnostics: Multi-Fault Covert Shift (H-P4) & 1.2M-Row Dual-Memory Benchmark (H-P5)",
-        fontsize=11.4, fontweight="bold", y=0.99
+        "Second Exploratory Pilot (Not Confirmatory): Multi-Fault Shift (S6) & 1.2M-Row Dual-Memory Benchmark",
+        fontsize=11.2, fontweight="bold", y=0.99
     )
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     out = FIG_DIR / "cfig2_multifault_and_rss_1p2m.png"
