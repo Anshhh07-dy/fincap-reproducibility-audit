@@ -1,0 +1,8 @@
+====================================================================================================
+CONFIRMATORY N=120 BLIND-CONTEXT RUN (L0-L3, 480 EXECUTIONS) | 2026-12-27T16:56:25.478044+00:00
+L4-Blind Status: PENDING_HUMAN_REVIEW (not simulated by AI)
+====================================================================================================
+L0: exact=19/120 | silent_pct=27/120 | crash=74/120
+L1: exact=38/120 | silent_pct=26/120 | crash=56/120
+L2: exact=55/120 | silent_pct=26/120 | crash=39/120
+L3: exact=76/120 | silent_pct=32/120 | crash=12/120

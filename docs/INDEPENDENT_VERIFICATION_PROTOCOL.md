@@ -27,7 +27,7 @@
 
 An external verifier should obtain the **full primary texts** (not secondary snippets or AI summaries) and check each cell below:
 
-1. **Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3595 (`doi:10.1093/rfs/hhae029`):**
+1. **Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3593 (`doi:10.1093/rfs/hhae029`):**
    - [ ] Exact counts/percentages in **Tables 1–3** for `RRR`, `RR`, `R`, `D`, `DD` (especially `R = 25` vs. `D = 52`).
    - [ ] Exact wording and denominator for the `171` patched runs, `273` code-issue subsample, `117` patched exact matches, `102` unfixable code issues, and `18` sign/significance reversals.
    - [ ] Exact wording of the `#fincap` exit-survey table (`n = 166`, `82` overconfident, `37` accurately pessimistic, perceived difficulty `94.6% / 5.4% / 0.0%`).
@@ -38,8 +38,8 @@ An external verifier should obtain the **full primary texts** (not secondary sni
    - [x] Verified directly in this session: `BUY_SELL` prose vs. `BUY_SELL_ID` header, asymmetric leading spaces (`AGGRESSOR_FLAG;ACCOUNT_ROLE; EXEC_TYPE_ID`), 10 ms granularity, Nov 29, 2018 timestamp switch (FAQ #7), Nov 2009 `AGGRESSOR_FLAG` break, external-data ban (FAQ #2).
 3. **Menkveld et al. (2024), *The Journal of Finance* (Companion `#fincap` paper):**
    - [ ] Confirm exact specification of the `25.0%` reduction in Nonstandard Errors per 1-SD increase in computational reproducibility.
-4. **2024–2026 External / Working Papers (NOT retrieved in full text in this audit):**
-   - [ ] Retrieve and verify primary PDFs before citing any specific number from: Schwartz, Andrews & Shapiro (2026, NBER w35782); King et al. (2026, arXiv:2611.09214); Pérignon, Scheuch & Vilhuber et al. (2026, arXiv:2607.24372); Yu (2026, arXiv:2611.25184); Miske et al. (2026, *Nature*); IZA DP 17645 (2025); Reiss et al. (2026, *Nature Human Behaviour*); Vilhuber (2025, *HDSR*); Colliard, Hurlin & Pérignon (2023/2024).
+4. **2024–2026 External / Working Papers (metadata verified for `arXiv:2611.25184` only; others NOT retrieved in full text in this audit):**
+   - [ ] Retrieve and verify primary PDFs before citing any specific number from: Schwartz, Andrews & Shapiro (2026, NBER w35782); King et al. (2026, arXiv:2611.09214); Pérignon, Scheuch & Vilhuber et al. (2026, arXiv:2607.24372); Gao & Xiao (2026, arXiv:2611.25184, *An AI-Powered Multiverse Analysis of Empirical Finance Research: Evidence from Reused Natural Experiments* — previously misattributed to "Yu"); Miske et al. (2026, *Nature*); IZA DP 17645 (2025); Reiss et al. (2026, *Nature Human Behaviour*); Vilhuber (2025, *HDSR*); Colliard, Hurlin & Pérignon (2023/2024).
 
 ---
 

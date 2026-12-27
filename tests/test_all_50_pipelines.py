@@ -96,8 +96,8 @@ def test_nda_blockers_raise_permission_error_at_every_layer(pid: str, layer: int
 def test_t06_whitespace_bug_remediated_by_l3_schema_contract():
     ref = json.loads(REF_PATH.read_text(encoding="utf-8"))
     rb, rs = ref["H3"]["beta"], ref["H3"]["se"]
-    b0, s0, _, _, _ = execute_pipeline("T06", 0)
-    assert score_perignon(b0, s0, rb, rs)[0] < 100
+    with pytest.raises(ValueError):
+        execute_pipeline("T06", 0)
     b3, s3, _, _, _ = execute_pipeline("T06", 3)
     assert score_perignon(b3, s3, rb, rs)[0] == 100
 

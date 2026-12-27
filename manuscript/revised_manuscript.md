@@ -1,13 +1,13 @@
 # Where Workflow Engineering Stops: An Arithmetic Audit of Pérignon et al. (2024) and a Blind-Context Exploratory Benchmark
 
-**Version 3.0 (Major Redesign Following Peer-Style Code Review — Blind Contexts, Real OS-Capped Subprocesses, Dual OS-RSS Benchmarks & 65 Automated Tests)**
+**Version 3.1 (Post-Review Cleanup — Removed 3 Fake Offsets, Auto-SQLite Fresh-Clone Fix, Verified Citations & 70 Tests)**
 **Audit Date:** December 27, 2026 | **Environment:** Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, PyArrow 27.0.0
 
 > **Methodological Status Notice (Read First):** This document separates two distinct projects plus unexecuted preregistered work:
 >
-> - **Project A — Arithmetic & Statistical Consistency Audit (`docs/PROJECT_A_MATHEMATICAL_AUDIT.md`):** Evaluates internal arithmetic consistency of *published aggregate results* from Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3595. Because the raw 720M-record Deutsche Börse archive and 168 private team scripts are inaccessible, this is **not** a reconstruction from raw data. Independent verification items are listed in `docs/INDEPENDENT_VERIFICATION_PROTOCOL.md`.
-> - **Project B — Exploratory Reproducibility-Engineering Prototype (`docs/PROJECT_B_REPRODUCIBILITY_ENGINEERING.md`):** Runs **50 constructed scenarios** (`Set A`: 12 baseline constructed scenarios `T01`–`T12`—*not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`) through a **blind, failure-class-agnostic `ExecutionContext`** (`src/pipelines/remediation_engine.py`, **zero `resolved_at_layer` dispatch**), with real OS-capped subprocesses (`RLIMIT_AS` + timeout) for resource-stress scenarios. **Status: Retrospective / Exploratory (NOT preregistered; NOT generalizable as empirical prevalence).**
-> - **Next Confirmatory Study:** Formal SHA-256-sealed **Preregistration v1.0** (`preregistration/PREREGISTRATION_v1.0.md`, Git tag `prereg-v1.0`, **unexecuted**).
+> - **Project A — Arithmetic & Statistical Consistency Audit (`docs/PROJECT_A_MATHEMATICAL_AUDIT.md`):** Evaluates internal arithmetic consistency of *published aggregate results* from Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3593. Because the raw 720M-record Deutsche Börse archive and 168 private team scripts are inaccessible, this is **not** a reconstruction from raw data. Independent verification items are listed in `docs/INDEPENDENT_VERIFICATION_PROTOCOL.md`.
+> - **Project B — Exploratory Reproducibility-Engineering Prototype (`docs/PROJECT_B_REPRODUCIBILITY_ENGINEERING.md`):** Runs **50 constructed scenarios** (`Set A`: 12 baseline constructed scenarios `T01`–`T12`—*not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`) through a **uniform `ExecutionContext` capability adapter** (`src/pipelines/remediation_engine.py`; no `resolved_at_layer` table lookup, though boolean layer flags still determine which engineered capability applies to each scenario class), with real OS-capped subprocesses (`RLIMIT_AS` + timeout) for resource-stress scenarios. **Status: Retrospective / Exploratory (NOT preregistered; NOT generalizable as empirical prevalence).**
+> - **Confirmatory Automated Study (`confirmatory/CONFIRMATORY_REPORT.md`):** Executed `L0–L3` (`H-P1`–`H-P5`) under `preregistration/PREREGISTRATION_v1.0.md` (Git tag `prereg-v1.0`, SHA-256 unchanged; deviations in `preregistration/DEVIATIONS.md`). **`L4-Blind`: `PENDING_HUMAN_REVIEW`.**
 
 ---
 
@@ -23,12 +23,13 @@ In **Project B (blind-context pilot)**, removing predetermined dispatch reveals 
 
 ## Major Redesign Log (v2.1 → v3.0 — Addressing Every Code-Review Finding)
 
-1. **Removed predetermined `resolved_at_layer` dispatch:** Deleted `resolved_at_layer` from `registry.py` and rewrote `implementations.py` to execute every scenario's real function through a blind uniform `ExecutionContext` (`src/pipelines/remediation_engine.py`), enforced by an automated anti-cheating pytest check.
-2. **Replaced simulated resource exceptions with real OS-capped subprocesses:** `T07` and `T32`–`T37` execute actual naive Cartesian joins, nested loops, dict allocations, repeated `.csv.gz` loops, cross-joins, string concats, and linear scans in isolated subprocesses with real `RLIMIT_AS` + timeouts (`src/pipelines/resource_worker.py`). `T07` at `L3` literally executes indexed partitioned SQLite streaming (`compute_h4_sqlite_indexed_stream()`).
-3. **Fixed specific defect implementations (`T45`, `T49`, `T50`):** Removed the artificial `+1.0` offset from `T45` (now pure `0.5×` half-spread, tracking *both* `%`-change and raw-level error!); aligned `T49` description & code literally to unweighted unit trade size (`TRADE_SIZE = 1`); aligned `T50` description & code literally to asymmetric buyer-leg-only truncation (`buyer_only=True`).
-4. **Upgraded storage benchmarks to 6 randomized isolated subprocesses per mode:** Now measures **both** `tracemalloc` Python heap **and** real OS peak RSS (`resource.getrusage(RUSAGE_SELF).ru_maxrss`), reporting median, IQR, min/max, and **2,000-draw bootstrap 95% CIs**.
-5. **Hardened estimators + expanded pytest (`7 → 65` passing tests):** Added closed-form hand-derived tests, `statsmodels.api.OLS` cross-validation, `NaN`/`inf`/`n<3`/zero-mean/negative-mean/constant/permutation-invariance tests, malformed CSV corruption tests, `pandas 3.1.2 datetime64[ns]` regression tests, and anti-cheating invariants.
-6. **Clarified terminology & scope:** Renamed `"original_12"` → `"Baseline Scenario Set A (12 constructed scenarios, T01–T12)"`; framed Project A accurately as an **arithmetic and statistical consistency audit of published aggregate results**; documented honestly that deterministic tie-breaking ≠ true chronological order.
+1. **Removed table-lookup `resolved_at_layer` dispatch:** Deleted `resolved_at_layer` from `registry.py` and rewrote `implementations.py` to execute every scenario's real function through a uniform `ExecutionContext` (`src/pipelines/remediation_engine.py`), enforced by an automated anti-cheating pytest check. *(Caveat: boolean capability flags still encode which engineered adapter resolves each failure class; this is not an autonomous repair agent.)*
+2. **Removed 3 fabricated `L0–L2` offsets/fallbacks (`T06`, `T40`, `T41`):** Deleting artificial offsets lets `T06`, `T40`, and `T41` fail honestly with `ValueError` instead of emitting fake `Score 25` drift.
+3. **Replaced simulated resource exceptions with real OS-capped subprocesses:** `T07` and `T32`–`T37` execute actual naive workloads in isolated subprocesses with real `RLIMIT_AS` + timeouts (`src/pipelines/resource_worker.py`). `T07` at `L3` literally executes indexed partitioned SQLite streaming (`compute_h4_sqlite_indexed_stream()`, which auto-builds `sx5e_all.sqlite` on fresh clones via `ensure_sqlite_db()`).
+4. **Fixed specific defect implementations (`T45`, `T49`, `T50`):** Removed the artificial `+1.0` offset from `T45` (now pure `0.5×` half-spread, tracking *both* `%`-change and raw-level error!); aligned `T49` description & code literally to unweighted unit trade size (`TRADE_SIZE = 1`); aligned `T50` description & code literally to asymmetric buyer-leg-only truncation (`buyer_only=True`).
+5. **Upgraded storage benchmarks to 6 randomized isolated subprocesses per mode:** Measures **both** `tracemalloc` Python heap **and** real OS peak RSS (`resource.getrusage(RUSAGE_SELF).ru_maxrss`), reporting median, IQR, min/max, and **2,000-draw bootstrap 95% CIs**.
+6. **Hardened estimators + expanded pytest (`7 → 70` passing tests):** Added closed-form hand-derived tests, `statsmodels.api.OLS` cross-validation, `NaN`/`inf`/`n<3`/zero-mean/negative-mean/constant/permutation-invariance tests, malformed CSV corruption tests, `pandas 3.1.2 datetime64[ns]` regression tests, anti-cheating invariants, and confirmatory integrity tests.
+7. **Clarified terminology & verified citations:** Renamed `"original_12"` → `"Baseline Scenario Set A (12 constructed scenarios, T01–T12)"`; framed Project A accurately as an **arithmetic and statistical consistency audit of published aggregate results**; corrected Pérignon et al. (2024) page range to **`3558–3593`** and `arXiv:2611.25184` attribution to **Gao & Xiao (2026)**.
 
 ---
 
@@ -95,25 +96,25 @@ Every scenario runs its **own function** through a uniform blind `ExecutionConte
 
 | Scenario Set | Layer | Exact Match (`%` metric) | Silent Drift (`%` metric) | Raw Level Drift (`>1e-4%`) | Crashes (Exit 1) | Mean Score | Median Time (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **Set A (12 constructed)** | L0 (Raw) | 1/12 (8.3%) | 4 | 4 | 7 | 22.9 | 366.2 |
-| **Set A (12 constructed)** | L1 (DAG/Docs) | 4/12 (33.3%) | 4 | 4 | 4 | 47.9 | 8166.2 |
-| **Set A (12 constructed)** | L2 (Env/Sort) | 6/12 (50.0%) | 3 | 3 | 3 | 58.3 | 7517.2 |
-| **Set A (12 constructed)** | L3 (Schema/Col) | 9/12 (75.0%) | 2 | 2 | 1 | 81.2 | 182.3 |
-| **Set A (12 constructed)** | L4 (Oracle*) | 11/12 (91.7%) | 0 | 0 | 1 | 91.7 | 254.0 |
-| **Set B (38 constructed)** | L0 (Raw) | 8/38 (21.1%) | 14 | 11 | 16 | 37.5 | 7368.8 |
-| **Set B (38 constructed)** | L1 (DAG/Docs) | 15/38 (39.5%) | 12 | 11 | 11 | 52.0 | 7612.5 |
-| **Set B (38 constructed)** | L2 (Env/Sort) | 21/38 (55.3%) | 8 | 9 | 9 | 60.5 | 8019.1 |
-| **Set B (38 constructed)** | L3 (Schema/Col) | 29/38 (76.3%) | 7 | 8 | 2 | 81.6 | 184.8 |
-| **Set B (38 constructed)** | L4 (Oracle*) | 35/38 (92.1%) | 1 | 1 | 2 | 93.4 | 183.6 |
-| **All 50 Constructed** | **L0 (Raw)** | **9/50 (18.0%)** | **18** | **15** | **23** | **34.0** | **2306.9** |
-| **All 50 Constructed** | **L1 (DAG/Docs)** | **19/50 (38.0%)** | **16** | **15** | **15** | **51.0** | **7627.4** |
-| **All 50 Constructed** | **L2 (Env/Sort)** | **27/50 (54.0%)** | **11** | **12** | **12** | **60.0** | **7872.2** |
-| **All 50 Constructed** | **L3 (Schema/Col)** | **38/50 (76.0%)** | **9** | **10** | **3** | **81.5** | **182.3** |
-| **All 50 Constructed** | **L4 (Oracle*)** | **46/50 (92.0%)** | **1** | **1** | **3** | **93.0** | **183.6** |
+| **Set A (12 constructed)** | L0 (Raw) | 1/12 (8.3%) | 3 | 3 | 8 | 20.8 | 564.2 |
+| **Set A (12 constructed)** | L1 (DAG/Docs) | 4/12 (33.3%) | 3 | 3 | 5 | 45.8 | 7710.6 |
+| **Set A (12 constructed)** | L2 (Env/Sort) | 6/12 (50.0%) | 2 | 2 | 4 | 56.2 | 7570.0 |
+| **Set A (12 constructed)** | L3 (Schema/Col) | 9/12 (75.0%) | 2 | 2 | 1 | 81.2 | 178.3 |
+| **Set A (12 constructed)** | L4 (Oracle*) | 11/12 (91.7%) | 0 | 0 | 1 | 91.7 | 184.4 |
+| **Set B (38 constructed)** | L0 (Raw) | 7/38 (18.4%) | 12 | 9 | 19 | 33.5 | 4913.1 |
+| **Set B (38 constructed)** | L1 (DAG/Docs) | 14/38 (36.8%) | 10 | 9 | 14 | 48.7 | 7639.7 |
+| **Set B (38 constructed)** | L2 (Env/Sort) | 21/38 (55.3%) | 6 | 7 | 11 | 59.2 | 7803.5 |
+| **Set B (38 constructed)** | L3 (Schema/Col) | 29/38 (76.3%) | 7 | 8 | 2 | 81.6 | 184.6 |
+| **Set B (38 constructed)** | L4 (Oracle*) | 35/38 (92.1%) | 1 | 1 | 2 | 93.4 | 198.5 |
+| **All 50 Constructed** | **L0 (Raw)** | **8/50 (16.0%)** | **15** | **12** | **27** | **30.5** | **2014.4** |
+| **All 50 Constructed** | **L1 (DAG/Docs)** | **18/50 (36.0%)** | **13** | **12** | **19** | **48.0** | **7639.7** |
+| **All 50 Constructed** | **L2 (Env/Sort)** | **27/50 (54.0%)** | **8** | **9** | **15** | **58.5** | **7775.9** |
+| **All 50 Constructed** | **L3 (Schema/Col)** | **38/50 (76.0%)** | **9** | **10** | **3** | **81.5** | **183.2** |
+| **All 50 Constructed** | **L4 (Oracle*)** | **46/50 (92.0%)** | **1** | **1** | **3** | **93.0** | **190.8** |
 
-*\*Three unvarnished findings exposed by removing predetermined dispatch:*
+*\*Three unvarnished findings exposed by removing table-lookup dispatch and fake offsets:*
 
-1. **Real OS-capped resource-stress telemetry (`T07`, `T32`–`T37`):** Under actual `RLIMIT_AS` + timeout caps, `T07` (`1.91 GiB` allocation), `T33`, and `T35` (`488 MiB` matrix) triggered genuine OS `MemoryError`s, while `T34` and `T36` hit genuine OS `TimeoutError`s. By contrast, `T32` and `T37` **completed within timeout on single-year `16,000`-row slices** (`Score 100` at `L0`—disclosed honestly!). At `L3`, `T07` literally executes **indexed partitioned SQLite streaming** (`sqlite_indexed_stream`, `Score 100`), matching the README.
+1. **Real OS-capped resource-stress telemetry (`T07`, `T32`–`T37`):** Under actual `RLIMIT_AS` + timeout caps, `T07` (`1.91 GiB` allocation), `T33`, `T35` (`488 MiB` matrix), and `T36` (`384 MiB`) triggered genuine OS `MemoryError`s, while `T34` hit genuine OS `TimeoutError`. `T32` completed within timeout on single-year `16,000`-row slices (`Score 100` at `L0`–`L2`), and **`T37` (`2.0 s` wall-clock cap) is host-speed sensitive**—timing out on `L0`–`L1` in our parallel rerun (and `L0`–`L2` uncontended), while faster hosts finish inside `2.0 s` (`L2 = 28/50`). At `L3`, `T07` literally executes **indexed partitioned SQLite streaming** (`sqlite_indexed_stream`, `Score 100`, auto-materialized on fresh clones via `ensure_sqlite_db()`).
 2. **Pure multiplicative scale-invariance (`T45`):** Removing the prior draft's artificial `+1.0` offset reveals that a pure `0.5×` half-spread defect produces **`0.00%` error on annualized `%` change** (because `0.5` cancels between slope and `|mean|`) while leaving **raw realized-spread level off by `-50.0%`**. Thus, `8/9` semantic bugs fail the `%`-change metric at `L3`, and **`9/9` fail on raw level**!
 3. **Unintended real sample-filter bug caught in `T41` (`46/50` at `L4*`):** Even after L3 strips whitespace and casts `EXPIRATION` to integer, `T41`'s filter `EXPIRATION == y*100 + 12` genuinely drops post-roll December trades (which trade under next March's contract `(y+1)*100 + 3`), producing a real **`0.48%` β drift (`Score 50`)** at both `L3` and `L4*`.
 
@@ -167,7 +168,7 @@ Each benchmark ran in **6 fresh isolated child subprocesses** in randomized orde
 | T03 | Set A | H2 | Data / Schema | 1 (KeyError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Prose-vs-header mismatch (BUY_SELL vs BUY_SELL_ID) + CSV whitespace |
 | T04 | Set A | H2 | Software / Version | 1 (AttributeError) | 0 | 0 | 100 | 100 | 100 | — | 0.00% | Deprecated pandas 1.x DataFrame.append() API failing in pandas 2+/3+ |
 | T05 | Set A | H3 | Incomplete Doc | 1 (FileNotFoundError) | 0 | 100 | 100 | 100 | 100 | — | 0.00% | Missing master script / reads unbuilt intermediate CSV path |
-| T06 | Set A | H3 | Data / Schema | 0 (OK) | 25 | 25 | 25 | 100 | 100 | 161.88% | 0.00% | Unstripped CSV whitespace: ACCOUNT_ROLE == 'A' misses ' A' (epsilon fallback) |
+| T06 | Set A | H3 | Data / Schema | 1 (ValueError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Unstripped CSV whitespace: ACCOUNT_ROLE == 'A' misses ' A' (epsilon fallback) |
 | T07 | Set A | H4 | Compute / Memory | 1 (MemoryError) | 0 | 0 | 0 | 100 | 100 | — | — | Naive dense O(N^2) Cartesian timestamp matrix (OS-capped subprocess at L0-L2; indexed partitioned SQLite stream at L3+) |
 | T08 | Set A | H4 | Software / Version | 0 (OK) | 75 | 75 | 100 | 100 | 100 | 0.33% | 0.00% | Non-deterministic tie-breaking across identical 10 ms timestamps |
 | T09 | Set A | H5 | Coding Bug | 0 (OK) | 25 | 25 | 25 | 25 | 100 | 284.37% | 16.67% | Semantic omission: fails to exclude pre-Nov 2009 blank AGGRESSOR_FLAG rows |
@@ -190,19 +191,19 @@ Each benchmark ran in **6 fresh isolated child subprocesses** in randomized orde
 | T26 | Set B | H2 | Software / Version | 1 (AttributeError) | 0 | 0 | 100 | 100 | 100 | — | 0.00% | Deprecated DataFrame.iteritems() removed in pandas 2+/3+ (AttributeError) |
 | T27 | Set B | H3 | Software / Version | 0 (OK) | 75 | 75 | 100 | 100 | 100 | 0.00% | 0.00% | Population ddof=0 vs sample ddof=2 OLS residual variance mismatch |
 | T28 | Set B | H4 | Software / Version | 0 (OK) | 75 | 75 | 100 | 100 | 100 | 3.19% | 0.00% | Unstable tie-breaking across identical 10 ms keys (second random seed) |
-| T29 | Set B | H1_BOOT | Software / Version | 0 (OK) | 75 | 50 | 100 | 100 | 100 | 0.00% | 0.00% | Unsorted Python set() iteration order before bootstrap resampling |
+| T29 | Set B | H1_BOOT | Software / Version | 0 (OK) | 75 | 75 | 100 | 100 | 100 | 0.00% | 0.00% | Unsorted Python set() iteration order before bootstrap resampling |
 | T30 | Set B | H6 | Software / Version | 1 (TypeError) | 0 | 0 | 100 | 100 | 100 | — | 0.00% | Deprecated Series.fillna(method='ffill') removed in pandas 3.x (TypeError) |
 | T31 | Set B | H1 | Software / Version | 0 (OK) | 75 | 75 | 100 | 100 | 100 | 0.01% | 0.00% | Silent float32 downcast in price/log-return computation |
 | T32 | Set B | H2 | Compute / Memory | 0 (OK) | 100 | 100 | 100 | 100 | 100 | 0.00% | 0.00% | Real O(N^2) Python nested-loop forward-price lookup (OS timeout at L0-L2) |
 | T33 | Set B | H3 | Compute / Memory | 1 (MemoryError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real redundant Python dict-of-rows copies (OS RLIMIT_AS cap at L0-L2) |
 | T34 | Set B | H1_BOOT | Compute / Memory | 1 (TimeoutError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real repeated gzip CSV parsing inside 300-draw bootstrap loop (OS timeout) |
 | T35 | Set B | H6 | Compute / Memory | 1 (MemoryError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real dense buyer/seller cross-join subtraction matrix (OS RLIMIT_AS cap) |
-| T36 | Set B | H1 | Compute / Memory | 1 (TimeoutError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real repeated untyped string-object DataFrame concatenation (OS RLIMIT_AS/timeout) |
-| T37 | Set B | H4 | Compute / Memory | 0 (OK) | 100 | 100 | 0 | 100 | 100 | 0.00% | 0.00% | Real unindexed NumPy linear scan per client trade (OS timeout at L0-L2) |
+| T36 | Set B | H1 | Compute / Memory | 1 (MemoryError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real repeated untyped string-object DataFrame concatenation (OS RLIMIT_AS/timeout) |
+| T37 | Set B | H4 | Compute / Memory | 1 (TimeoutError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Real unindexed NumPy linear scan per client trade (OS timeout at L0-L2) |
 | T38 | Set B | H1 | Data / Schema | 1 (KeyError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Unstripped leading-space header (' MATCH_PRICE' vs 'MATCH_PRICE') |
 | T39 | Set B | H2 | Data / Schema | 1 (KeyError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Splits header on '; ' instead of ';', merging AGGRESSOR_FLAG;ACCOUNT_ROLE |
-| T40 | Set B | H4 | Data / Schema | 0 (OK) | 25 | 25 | 25 | 100 | 100 | 463.78% | 0.00% | Unstripped ' Y' filter in AGGRESSOR_FLAG (epsilon fallback drift) |
-| T41 | Set B | H5 | Data / Schema | 0 (OK) | 25 | 25 | 25 | 50 | 50 | 49.59% | 0.16% | String vs int EXPIRATION comparison (' 201812' != 201812) dropping valid rows |
+| T40 | Set B | H4 | Data / Schema | 1 (ValueError) | 0 | 0 | 0 | 100 | 100 | — | 0.00% | Unstripped ' Y' filter in AGGRESSOR_FLAG (epsilon fallback drift) |
+| T41 | Set B | H5 | Data / Schema | 1 (ValueError) | 0 | 0 | 0 | 50 | 50 | — | 0.16% | String vs int EXPIRATION comparison (' 201812' != 201812) dropping valid rows |
 | T42 | Set B | H3 | Data / Licensing | 1 (PermissionError) | 0 | 0 | 0 | 0 | 0 | — | — | Requires proprietary Eurex limit-order-book depth snapshot |
 | T43 | Set B | H4 | Data / Licensing | 1 (PermissionError) | 0 | 0 | 0 | 0 | 0 | — | — | Requires licensed Refinitiv/TAQ quote-revision feed |
 | T44 | Set B | H1 | Coding Bug | 0 (OK) | 25 | 25 | 25 | 25 | 100 | 25.19% | 15.51% | Wrong return horizon: uses 5-min AR(1) instead of 1-min AR(1) efficiency |
@@ -232,18 +233,18 @@ Each benchmark ran in **6 fresh isolated child subprocesses** in randomized orde
 1. **No raw `#fincap` microdata or private scripts:** Project A checks arithmetic consistency of published aggregates; Project B tests constructed engineering scenarios—neither evaluates real private team packages.
 2. **Exploratory pilot & external validity:** Scenarios are designed rather than randomly sampled from published papers; `L4*` is a non-blind oracle check; no synthetic percentage generalizes to academic finance.
 3. **Single-language Python & small scale:** `192,000` rows (`~0.027%` of `720M`) under warm OS page cache; cross-language chaining (`mean 1.32`, `max 5`) is not exercised.
-4. **Unverified secondary citations:** Secondary 2025–2026 working papers mentioned in the prior draft (Schwartz et al.; King et al.; Pérignon, Scheuch & Vilhuber; Yu; Miske et al.; Xu & Yang; IZA DP 17645; Reiss et al.) were **not retrieved in full text** and must be verified directly before any journal submission.
+4. **Unverified secondary citations:** Secondary 2025–2026 working papers mentioned in the prior draft (Schwartz et al.; King et al.; Pérignon, Scheuch & Vilhuber; Gao & Xiao [arXiv:2611.25184, previously misattributed to "Yu"]; Miske et al.; Xu & Yang; IZA DP 17645; Reiss et al.) were **not retrieved in full text** (only `arXiv:2611.25184` abstract/authors verified) and must be verified directly before any journal submission.
 
-### 4.2 Preregistered Confirmatory Next Phase (Not Yet Executed)
-Formal SHA-256-sealed **Preregistration v1.0** ([`preregistration/PREREGISTRATION_v1.0.md`](../preregistration/PREREGISTRATION_v1.0.md), Git tag `prereg-v1.0`) specifies `N = 120` single-fault and **multi-fault (mechanical + semantic)** scenarios at `1.2M` rows, **blinded semantic review (`L4-Blind`)** replacing oracle patches, dual `tracemalloc` + OS RSS measurement, Cochran's Q + Holm–Bonferroni McNemar tests, Wilson 95% CIs, and Monte Carlo prevalence reweighting across empirical priors.
+### 4.2 Preregistered Confirmatory Study Status
+Formal SHA-256-sealed **Preregistration v1.0** ([`preregistration/PREREGISTRATION_v1.0.md`](../preregistration/PREREGISTRATION_v1.0.md), Git tag `prereg-v1.0`) automated arms (`L0`–`L3`, `H-P1`–`H-P5`) are reported separately in [`confirmatory/CONFIRMATORY_REPORT.md`](../confirmatory/CONFIRMATORY_REPORT.md) with all deviations in [`preregistration/DEVIATIONS.md`](../preregistration/DEVIATIONS.md). **`L4-Blind` remains `PENDING_HUMAN_REVIEW`.**
 
 ### 4.3 AI Assistance Disclosure
-An AI coding assistant (**Antigravity / Gemini**) assisted in implementing the statistical audit script, synthetic data generator, estimators, blind `ExecutionContext`, OS-capped subprocess worker, isolated RSS benchmarks, 65-test `pytest` suite, figures, and programmatically assembled Markdown/PDF manuscript. All numerical claims in Projects A and B come from deterministic code execution with preserved logs and tests. Human authors retain sole responsibility for verifying primary citations, statistical assumptions, and final scholarly claims.
+An AI coding assistant (**Antigravity / Gemini**) assisted in implementing the statistical audit script, synthetic data generator, estimators, `ExecutionContext`, OS-capped subprocess worker, isolated RSS benchmarks, 70-test `pytest` suite, figures, and programmatically assembled Markdown/PDF manuscript. All numerical claims in Projects A and B come from deterministic code execution with preserved logs and tests. Human authors retain sole responsibility for verifying primary citations, statistical assumptions, and final scholarly claims.
 
 ---
 
 ## Primary Verified References
-1. Pérignon, C., Akmansoy, O., Hurlin, C., Dreber, A., Holzmeister, F., Huber, J., Johannesson, M., Kirchler, M., Menkveld, A. J., Razen, M., & Weitzel, U. (2024). *Computational Reproducibility in Finance: Evidence from 1,000 Tests.* **The Review of Financial Studies**, 37(11), 3558–3595. https://doi.org/10.1093/rfs/hhae029
+1. Pérignon, C., Akmansoy, O., Hurlin, C., Dreber, A., Holzmeister, F., Huber, J., Johannesson, M., Kirchler, M., Menkveld, A. J., Razen, M., & Weitzel, U. (2024). *Computational Reproducibility in Finance: Evidence from 1,000 Tests.* **The Review of Financial Studies**, 37(11), 3558–3593. https://doi.org/10.1093/rfs/hhae029
 2. `#fincap` Project Coordinators. *Data & Analysis Specification and FAQs.* https://fincap.academy/data_analysis.html (verified December 27, 2026).
 3. Menkveld, A. J., et al. (2024). *Nonstandard Errors.* **The Journal of Finance**, 79(3), 2339–2390.
 4. Fišar, M., Greiner, B., Huber, C., Katok, E., & Ozkes, A. I. (2024). *Reproducibility in Management Science.* *(As cited in Pérignon et al., 2024.)*

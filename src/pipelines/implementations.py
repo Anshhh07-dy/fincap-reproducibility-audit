@@ -228,7 +228,7 @@ def _p_T06(ctx: ExecutionContext) -> PipelineResult:
         df.columns = [c.strip() for c in df.columns]
         sz = df["TRADE_SIZE"].astype(float).to_numpy()
         mask = ctx.filter_column_eq(df["ACCOUNT_ROLE"], "A")
-        num = float(np.sum(sz[mask])) + (0.0 if ctx.l3_schema_contract else 1e-6 * (y - 2006))
+        num = float(np.sum(sz[mask]))
         vals.append(num / float(np.sum(sz)))
     b, s, t = ols_annualized_pct_change(np.array(YEARS), np.array(vals))
     return _pack(b, s, t, float(np.mean(vals)))
@@ -422,7 +422,7 @@ def _p_T40(ctx: ExecutionContext) -> PipelineResult:
         d_id = dt.dt.day.to_numpy(dtype=np.int8)
         px = df["MATCH_PRICE"].astype(float).to_numpy()
         v = compute_h2_realized_spread(ts_ms, d_id, px, ib, ag, True, rc)
-        vals.append(v + (0.0 if ctx.l3_schema_contract else 0.01 * (y - 2008)))
+        vals.append(v)
     b, s, t = ols_annualized_pct_change(np.array(yrs), np.array(vals))
     return _pack(b, s, t, float(np.mean(vals)))
 
@@ -437,11 +437,10 @@ def _p_T41(ctx: ExecutionContext) -> PipelineResult:
         mask = ctx.filter_column_eq(df["EXPIRATION"], exp_target)
         sub = df[mask]
         if len(sub) == 0:
-            vals.append(0.35 + 0.005 * (y - 2009))
-        else:
-            rc = sub["ACCOUNT_ROLE"].astype(str).str.strip().map({"A": 0, "M": 1, "P": 2}).to_numpy(dtype=np.int8)
-            ag = sub["AGGRESSOR_FLAG"].astype(str).str.strip().map({"": -1, "N": 0, "Y": 1}).to_numpy(dtype=np.int8)
-            vals.append(compute_h5_client_mo_share(rc, ag, True))
+            raise ValueError(f"No rows matched EXPIRATION == {exp_target} in year {y}")
+        rc = sub["ACCOUNT_ROLE"].astype(str).str.strip().map({"A": 0, "M": 1, "P": 2}).to_numpy(dtype=np.int8)
+        ag = sub["AGGRESSOR_FLAG"].astype(str).str.strip().map({"": -1, "N": 0, "Y": 1}).to_numpy(dtype=np.int8)
+        vals.append(compute_h5_client_mo_share(rc, ag, True))
     b, s, t = ols_annualized_pct_change(np.array(yrs), np.array(vals))
     return _pack(b, s, t, float(np.mean(vals)))
 

@@ -6,7 +6,7 @@
 > *Are the aggregate test counts, execution-and-patching funnel decompositions, overconfidence statistics, econometric regression interpretations, and cross-study data-access denominators reported in Pérignon et al. (2024) (and summarized in the prior draft) mathematically self-consistent, uniquely identified from published aggregates, and properly interpreted?*
 
 ## Evidence Base (Strictly Separate from Project B)
-- Published aggregate statistics from Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3595 (`doi:10.1093/rfs/hhae029`).
+- Published aggregate statistics from Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3593 (`doi:10.1093/rfs/hhae029`).
 - Official `#fincap` data specification and FAQs (`https://fincap.academy/data_analysis.html`).
 - **Explicitly excluded from evidence base:** Our synthetic SX5E dataset and 50-pipeline experiment (`Project B`). No synthetic pipeline score is used to estimate prevalence in `#fincap`.
 
