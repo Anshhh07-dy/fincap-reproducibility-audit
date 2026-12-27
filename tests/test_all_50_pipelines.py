@@ -96,8 +96,8 @@ def test_nda_blockers_raise_permission_error_at_every_layer(pid: str, layer: int
 def test_t06_whitespace_bug_remediated_by_l3_schema_contract():
     ref = json.loads(REF_PATH.read_text(encoding="utf-8"))
     rb, rs = ref["H3"]["beta"], ref["H3"]["se"]
-    b0, s0, _, _, _ = execute_pipeline("T06", 0)
-    assert score_perignon(b0, s0, rb, rs)[0] < 100
+    with pytest.raises(ValueError):
+        execute_pipeline("T06", 0)
     b3, s3, _, _, _ = execute_pipeline("T06", 3)
     assert score_perignon(b3, s3, rb, rs)[0] == 100
 
@@ -108,3 +108,11 @@ def test_repeated_run_determinism_at_l3():
         r1 = execute_pipeline(pid, 3)
         r2 = execute_pipeline(pid, 3)
         assert r1[:3] == r2[:3]
+
+
+def test_t37_deterministic_work_budget_and_t32_completes():
+    for layer in (0, 1, 2):
+        with pytest.raises(TimeoutError, match="WorkBudgetExceeded"):
+            execute_pipeline("T37", layer)
+    b, s, _, _, _ = execute_pipeline("T32", 0)
+    assert np.isfinite(b) and np.isfinite(s)

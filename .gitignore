@@ -6,4 +6,6 @@ __pycache__/
 .venv/
 venv/
 data/processed/sx5e_all.sqlite
+confirmatory/data/raw/
+confirmatory/data/processed/
 *.tmp

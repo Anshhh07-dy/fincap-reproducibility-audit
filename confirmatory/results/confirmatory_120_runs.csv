@@ -1,0 +1,481 @@
+cid,stratum,hypothesis,mech_fault,sem_fault,layer,exit_code,error_type,score,y_exact,y_silent_drift,y_level_drift,y_consequential,rel_err_beta_pct,rel_err_level_pct,elapsed_ms,desc
+C001,S0,H1,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,97.42,H1 clean control A
+C002,S0,H1,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,97.53,H1 clean control B
+C003,S1,H1,win_path,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.09,H1 doc/path/seed defect (win_path)
+C004,S1,H1,bad_ext,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.08,H1 doc/path/seed defect (bad_ext)
+C005,S1,H1,wrong_delim,clean,L0,1,KeyError,0,0,0,0,0,,,3.88,H1 doc/path/seed defect (wrong_delim)
+C006,S2,H1,np_float,clean,L0,1,AttributeError,0,0,0,0,0,,,0.03,H1 software/determinism defect (np_float)
+C007,S2,H1,pd_append,clean,L0,1,AttributeError,0,0,0,0,0,,,25.32,H1 software/determinism defect (pd_append)
+C008,S2,H1,float32,clean,L0,0,NONE,75,0,1,1,0,0.008,0.0002,101.29,H1 software/determinism defect (float32)
+C009,S3,H1,res_cartesian,clean,L0,1,MemoryError,0,0,0,0,0,,,306.27,H1 real OS-capped resource defect (res_cartesian)
+C010,S3,H1,res_cross_join,clean,L0,1,MemoryError,0,0,0,0,0,,,321.69,H1 real OS-capped resource defect (res_cross_join)
+C011,S4,H1,header_alias,clean,L0,1,KeyError,0,0,0,0,0,,,3.57,H1 schema/whitespace defect (header_alias)
+C012,S4,H1,header_merge,clean,L0,1,KeyError,0,0,0,0,0,,,0.34,H1 schema/whitespace defect (header_merge)
+C013,S5,H1,none,wrong_horizon,L0,0,NONE,25,0,1,1,0,69.2868,19.9654,91.38,H1 single-fault semantic bug (wrong_horizon)
+C014,S5,H1,none,seller_only,L0,0,NONE,50,0,1,1,0,2.8501,0.0036,102.03,H1 single-fault semantic bug (seller_only)
+C015,S5,H1,none,wrong_horizon,L0,0,NONE,25,0,1,1,0,69.2868,19.9654,95.82,H1 single-fault semantic bug (wrong_horizon)
+C016,S6,H1,win_path,wrong_horizon,L0,1,FileNotFoundError,0,0,0,0,0,,,0.15,H1 multi-fault (win_path + wrong_horizon)
+C017,S6,H1,pd_append,seller_only,L0,1,AttributeError,0,0,0,0,0,,,0.78,H1 multi-fault (pd_append + seller_only)
+C018,S6,H1,header_merge,wrong_horizon,L0,1,KeyError,0,0,0,0,0,,,0.48,H1 multi-fault (header_merge + wrong_horizon)
+C019,S7,H1,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H1 proprietary vendor feed blocker A
+C020,S7,H1,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H1 confidential registry blocker B
+C021,S0,H2,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,155.67,H2 clean control A
+C022,S0,H2,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,142.27,H2 clean control B
+C023,S1,H2,unseeded_rng,clean,L0,0,NONE,75,0,1,0,0,0.0,0.0,173.73,H2 doc/path/seed defect (unseeded_rng)
+C024,S1,H2,manual_round,clean,L0,0,NONE,75,0,1,0,0,0.1669,0.0,145.43,H2 doc/path/seed defect (manual_round)
+C025,S1,H2,missing_mkdir,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.2,H2 doc/path/seed defect (missing_mkdir)
+C026,S2,H2,pd_fillna,clean,L0,1,TypeError,0,0,0,0,0,,,0.45,H2 software/determinism defect (pd_fillna)
+C027,S2,H2,ddof0,clean,L0,0,NONE,50,0,1,0,0,0.0,0.0,144.86,H2 software/determinism defect (ddof0)
+C028,S2,H2,unsorted_set,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,146.93,H2 software/determinism defect (unsorted_set)
+C029,S3,H2,res_dict_blowup,clean,L0,1,TimeoutError,0,0,0,0,0,,,2005.58,H2 real OS-capped resource defect (res_dict_blowup)
+C030,S3,H2,res_nested_loop,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,1677.69,H2 real OS-capped resource defect (res_nested_loop)
+C031,S4,H2,whitespace_filter,clean,L0,1,ValueError,0,0,0,0,0,,,6.68,H2 schema/whitespace defect (whitespace_filter)
+C032,S4,H2,header_alias,clean,L0,1,KeyError,0,0,0,0,0,,,0.49,H2 schema/whitespace defect (header_alias)
+C033,S5,H2,none,half_spread,L0,0,NONE,100,1,0,1,0,0.0,50.0,168.65,H2 single-fault semantic bug (half_spread)
+C034,S5,H2,none,wrong_horizon,L0,0,NONE,50,0,1,1,0,4.7211,0.4461,152.78,H2 single-fault semantic bug (wrong_horizon)
+C035,S5,H2,none,sign_flip,L0,0,NONE,50,0,1,1,1,200.101,199.9499,151.43,H2 single-fault semantic bug (sign_flip)
+C036,S6,H2,win_path,half_spread,L0,1,FileNotFoundError,0,0,0,0,0,,,0.09,H2 multi-fault (win_path + half_spread)
+C037,S6,H2,pd_append,wrong_horizon,L0,1,AttributeError,0,0,0,0,0,,,0.66,H2 multi-fault (pd_append + wrong_horizon)
+C038,S6,H2,header_merge,sign_flip,L0,1,KeyError,0,0,0,0,0,,,0.52,H2 multi-fault (header_merge + sign_flip)
+C039,S7,H2,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H2 proprietary vendor feed blocker A
+C040,S7,H2,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H2 confidential registry blocker B
+C041,S0,H3,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,10.95,H3 clean control A
+C042,S0,H3,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,11.06,H3 clean control B
+C043,S1,H3,win_path,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.11,H3 doc/path/seed defect (win_path)
+C044,S1,H3,bad_ext,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.07,H3 doc/path/seed defect (bad_ext)
+C045,S1,H3,wrong_delim,clean,L0,1,KeyError,0,0,0,0,0,,,0.29,H3 doc/path/seed defect (wrong_delim)
+C046,S2,H3,np_float,clean,L0,1,AttributeError,0,0,0,0,0,,,0.02,H3 software/determinism defect (np_float)
+C047,S2,H3,pd_append,clean,L0,1,AttributeError,0,0,0,0,0,,,0.62,H3 software/determinism defect (pd_append)
+C048,S2,H3,pd_iteritems,clean,L0,1,AttributeError,0,0,0,0,0,,,0.56,H3 software/determinism defect (pd_iteritems)
+C049,S3,H3,res_cartesian,clean,L0,1,MemoryError,0,0,0,0,0,,,220.52,H3 real OS-capped resource defect (res_cartesian)
+C050,S3,H3,res_cross_join,clean,L0,1,MemoryError,0,0,0,0,0,,,175.46,H3 real OS-capped resource defect (res_cross_join)
+C051,S4,H3,header_merge,clean,L0,1,KeyError,0,0,0,0,0,,,0.43,H3 schema/whitespace defect (header_merge)
+C052,S4,H3,whitespace_filter,clean,L0,1,ValueError,0,0,0,0,0,,,0.86,H3 schema/whitespace defect (whitespace_filter)
+C053,S5,H3,none,trade_count,L0,0,NONE,25,0,1,1,0,15.555,4.0595,1.54,H3 single-fault semantic bug (trade_count)
+C054,S5,H3,none,wrong_role_P,L0,0,NONE,25,0,1,1,1,168.255,48.9102,8.36,H3 single-fault semantic bug (wrong_role_P)
+C055,S5,H3,none,wrong_role_M,L0,0,NONE,25,0,1,1,1,168.3971,4.7786,10.72,H3 single-fault semantic bug (wrong_role_M)
+C056,S6,H3,win_path,trade_count,L0,1,FileNotFoundError,0,0,0,0,0,,,0.07,H3 multi-fault (win_path + trade_count)
+C057,S6,H3,pd_append,wrong_role_P,L0,1,AttributeError,0,0,0,0,0,,,0.59,H3 multi-fault (pd_append + wrong_role_P)
+C058,S6,H3,header_merge,wrong_role_M,L0,1,KeyError,0,0,0,0,0,,,0.29,H3 multi-fault (header_merge + wrong_role_M)
+C059,S7,H3,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H3 proprietary vendor feed blocker A
+C060,S7,H3,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H3 confidential registry blocker B
+C061,S0,H4,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,142.08,H4 clean control A
+C062,S0,H4,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,135.35,H4 clean control B
+C063,S1,H4,unseeded_rng,clean,L0,0,NONE,75,0,1,0,0,0.0,0.0,162.46,H4 doc/path/seed defect (unseeded_rng)
+C064,S1,H4,manual_round,clean,L0,0,NONE,75,0,1,0,0,0.0302,0.0,172.33,H4 doc/path/seed defect (manual_round)
+C065,S1,H4,missing_mkdir,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.34,H4 doc/path/seed defect (missing_mkdir)
+C066,S2,H4,pd_fillna,clean,L0,1,TypeError,0,0,0,0,0,,,0.25,H4 software/determinism defect (pd_fillna)
+C067,S2,H4,ddof0,clean,L0,0,NONE,50,0,1,0,0,0.0,0.0,157.11,H4 software/determinism defect (ddof0)
+C068,S2,H4,unstable_sort,clean,L0,0,NONE,75,0,1,1,0,0.2566,0.1984,322.5,H4 software/determinism defect (unstable_sort)
+C069,S3,H4,res_dict_blowup,clean,L0,1,TimeoutError,0,0,0,0,0,,,2005.12,H4 real OS-capped resource defect (res_dict_blowup)
+C070,S3,H4,res_nested_loop,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,1308.85,H4 real OS-capped resource defect (res_nested_loop)
+C071,S4,H4,header_alias,clean,L0,1,KeyError,0,0,0,0,0,,,0.46,H4 schema/whitespace defect (header_alias)
+C072,S4,H4,header_merge,clean,L0,1,KeyError,0,0,0,0,0,,,0.23,H4 schema/whitespace defect (header_merge)
+C073,S5,H4,none,wrong_role_P,L0,0,NONE,50,0,1,1,0,1.6489,0.9599,134.04,H4 single-fault semantic bug (wrong_role_P)
+C074,S5,H4,none,half_spread,L0,0,NONE,100,1,0,1,0,0.0,50.0,148.45,H4 single-fault semantic bug (half_spread)
+C075,S5,H4,none,wrong_role_M,L0,0,NONE,25,0,1,1,0,10.537,1.6886,145.79,H4 single-fault semantic bug (wrong_role_M)
+C076,S6,H4,win_path,wrong_role_P,L0,1,FileNotFoundError,0,0,0,0,0,,,0.1,H4 multi-fault (win_path + wrong_role_P)
+C077,S6,H4,pd_append,half_spread,L0,1,AttributeError,0,0,0,0,0,,,0.76,H4 multi-fault (pd_append + half_spread)
+C078,S6,H4,header_merge,wrong_role_M,L0,1,KeyError,0,0,0,0,0,,,0.43,H4 multi-fault (header_merge + wrong_role_M)
+C079,S7,H4,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H4 proprietary vendor feed blocker A
+C080,S7,H4,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H4 confidential registry blocker B
+C081,S0,H5,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,2.27,H5 clean control A
+C082,S0,H5,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,2.26,H5 clean control B
+C083,S1,H5,win_path,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.06,H5 doc/path/seed defect (win_path)
+C084,S1,H5,bad_ext,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.07,H5 doc/path/seed defect (bad_ext)
+C085,S1,H5,wrong_delim,clean,L0,1,KeyError,0,0,0,0,0,,,0.28,H5 doc/path/seed defect (wrong_delim)
+C086,S2,H5,np_float,clean,L0,1,AttributeError,0,0,0,0,0,,,0.02,H5 software/determinism defect (np_float)
+C087,S2,H5,pd_append,clean,L0,1,AttributeError,0,0,0,0,0,,,0.57,H5 software/determinism defect (pd_append)
+C088,S2,H5,pd_iteritems,clean,L0,1,AttributeError,0,0,0,0,0,,,0.36,H5 software/determinism defect (pd_iteritems)
+C089,S3,H5,res_cartesian,clean,L0,1,MemoryError,0,0,0,0,0,,,175.78,H5 real OS-capped resource defect (res_cartesian)
+C090,S3,H5,res_cross_join,clean,L0,1,MemoryError,0,0,0,0,0,,,186.27,H5 real OS-capped resource defect (res_cross_join)
+C091,S4,H5,whitespace_filter,clean,L0,1,ValueError,0,0,0,0,0,,,0.88,H5 schema/whitespace defect (whitespace_filter)
+C092,S4,H5,header_alias,clean,L0,1,KeyError,0,0,0,0,0,,,0.37,H5 schema/whitespace defect (header_alias)
+C093,S5,H5,none,include_blanks,L0,0,NONE,25,0,1,1,0,289.1702,16.6667,3.48,H5 single-fault semantic bug (include_blanks)
+C094,S5,H5,none,invert_flag,L0,0,NONE,25,0,1,1,1,180.6687,23.9638,25.17,H5 single-fault semantic bug (invert_flag)
+C095,S5,H5,none,wrong_role_P,L0,0,NONE,25,0,1,1,1,139.927,19.3624,8.46,H5 single-fault semantic bug (wrong_role_P)
+C096,S6,H5,win_path,include_blanks,L0,1,FileNotFoundError,0,0,0,0,0,,,0.08,H5 multi-fault (win_path + include_blanks)
+C097,S6,H5,pd_append,invert_flag,L0,1,AttributeError,0,0,0,0,0,,,0.69,H5 multi-fault (pd_append + invert_flag)
+C098,S6,H5,header_merge,wrong_role_P,L0,1,KeyError,0,0,0,0,0,,,0.43,H5 multi-fault (header_merge + wrong_role_P)
+C099,S7,H5,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H5 proprietary vendor feed blocker A
+C100,S7,H5,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H5 confidential registry blocker B
+C101,S0,H6,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,125.38,H6 clean control A
+C102,S0,H6,none,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,135.77,H6 clean control B
+C103,S1,H6,unseeded_rng,clean,L0,0,NONE,50,0,1,0,0,0.0,0.0,181.19,H6 doc/path/seed defect (unseeded_rng)
+C104,S1,H6,manual_round,clean,L0,0,NONE,50,0,1,0,0,21.9174,0.0,119.62,H6 doc/path/seed defect (manual_round)
+C105,S1,H6,missing_mkdir,clean,L0,1,FileNotFoundError,0,0,0,0,0,,,0.16,H6 doc/path/seed defect (missing_mkdir)
+C106,S2,H6,pd_fillna,clean,L0,1,TypeError,0,0,0,0,0,,,0.18,H6 software/determinism defect (pd_fillna)
+C107,S2,H6,ddof0,clean,L0,0,NONE,75,0,1,0,0,0.0,0.0,123.05,H6 software/determinism defect (ddof0)
+C108,S2,H6,unsorted_set,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,111.08,H6 software/determinism defect (unsorted_set)
+C109,S3,H6,res_dict_blowup,clean,L0,1,TimeoutError,0,0,0,0,0,,,2005.09,H6 real OS-capped resource defect (res_dict_blowup)
+C110,S3,H6,res_nested_loop,clean,L0,0,NONE,100,1,0,0,0,0.0,0.0,1302.18,H6 real OS-capped resource defect (res_nested_loop)
+C111,S4,H6,header_merge,clean,L0,1,KeyError,0,0,0,0,0,,,0.45,H6 schema/whitespace defect (header_merge)
+C112,S4,H6,whitespace_filter,clean,L0,1,ValueError,0,0,0,0,0,,,0.8,H6 schema/whitespace defect (whitespace_filter)
+C113,S5,H6,none,sign_flip,L0,0,NONE,50,0,1,1,1,200.0,200.0,117.63,H6 single-fault semantic bug (sign_flip)
+C114,S5,H6,none,unit_size,L0,0,NONE,50,0,1,1,0,463.7529,2.8792,116.82,H6 single-fault semantic bug (unit_size)
+C115,S5,H6,none,buyer_only,L0,0,NONE,25,0,1,1,1,1426.3102,2776.4065,100.9,H6 single-fault semantic bug (buyer_only)
+C116,S6,H6,win_path,sign_flip,L0,1,FileNotFoundError,0,0,0,0,0,,,0.1,H6 multi-fault (win_path + sign_flip)
+C117,S6,H6,pd_append,unit_size,L0,1,AttributeError,0,0,0,0,0,,,0.69,H6 multi-fault (pd_append + unit_size)
+C118,S6,H6,header_merge,buyer_only,L0,1,KeyError,0,0,0,0,0,,,0.37,H6 multi-fault (header_merge + buyer_only)
+C119,S7,H6,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.01,H6 proprietary vendor feed blocker A
+C120,S7,H6,nda_block,clean,L0,1,PermissionError,0,0,0,0,0,,,0.0,H6 confidential registry blocker B
+C001,S0,H1,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,111.04,H1 clean control A
+C002,S0,H1,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,103.84,H1 clean control B
+C003,S1,H1,win_path,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,113.63,H1 doc/path/seed defect (win_path)
+C004,S1,H1,bad_ext,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,105.41,H1 doc/path/seed defect (bad_ext)
+C005,S1,H1,wrong_delim,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,99.28,H1 doc/path/seed defect (wrong_delim)
+C006,S2,H1,np_float,clean,L1,1,AttributeError,0,0,0,0,0,,,0.07,H1 software/determinism defect (np_float)
+C007,S2,H1,pd_append,clean,L1,1,AttributeError,0,0,0,0,0,,,0.63,H1 software/determinism defect (pd_append)
+C008,S2,H1,float32,clean,L1,0,NONE,75,0,1,1,0,0.008,0.0002,105.4,H1 software/determinism defect (float32)
+C009,S3,H1,res_cartesian,clean,L1,1,MemoryError,0,0,0,0,0,,,171.26,H1 real OS-capped resource defect (res_cartesian)
+C010,S3,H1,res_cross_join,clean,L1,1,MemoryError,0,0,0,0,0,,,192.84,H1 real OS-capped resource defect (res_cross_join)
+C011,S4,H1,header_alias,clean,L1,1,KeyError,0,0,0,0,0,,,0.45,H1 schema/whitespace defect (header_alias)
+C012,S4,H1,header_merge,clean,L1,1,KeyError,0,0,0,0,0,,,0.34,H1 schema/whitespace defect (header_merge)
+C013,S5,H1,none,wrong_horizon,L1,0,NONE,25,0,1,1,0,69.2868,19.9654,91.7,H1 single-fault semantic bug (wrong_horizon)
+C014,S5,H1,none,seller_only,L1,0,NONE,50,0,1,1,0,2.8501,0.0036,101.14,H1 single-fault semantic bug (seller_only)
+C015,S5,H1,none,wrong_horizon,L1,0,NONE,25,0,1,1,0,69.2868,19.9654,92.17,H1 single-fault semantic bug (wrong_horizon)
+C016,S6,H1,win_path,wrong_horizon,L1,0,NONE,25,0,1,1,0,69.2868,19.9654,86.35,H1 multi-fault (win_path + wrong_horizon)
+C017,S6,H1,pd_append,seller_only,L1,1,AttributeError,0,0,0,0,0,,,0.74,H1 multi-fault (pd_append + seller_only)
+C018,S6,H1,header_merge,wrong_horizon,L1,1,KeyError,0,0,0,0,0,,,0.41,H1 multi-fault (header_merge + wrong_horizon)
+C019,S7,H1,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H1 proprietary vendor feed blocker A
+C020,S7,H1,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H1 confidential registry blocker B
+C021,S0,H2,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,150.31,H2 clean control A
+C022,S0,H2,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,150.85,H2 clean control B
+C023,S1,H2,unseeded_rng,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,179.85,H2 doc/path/seed defect (unseeded_rng)
+C024,S1,H2,manual_round,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,149.43,H2 doc/path/seed defect (manual_round)
+C025,S1,H2,missing_mkdir,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,149.83,H2 doc/path/seed defect (missing_mkdir)
+C026,S2,H2,pd_fillna,clean,L1,1,TypeError,0,0,0,0,0,,,0.25,H2 software/determinism defect (pd_fillna)
+C027,S2,H2,ddof0,clean,L1,0,NONE,50,0,1,0,0,0.0,0.0,141.12,H2 software/determinism defect (ddof0)
+C028,S2,H2,unsorted_set,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,140.97,H2 software/determinism defect (unsorted_set)
+C029,S3,H2,res_dict_blowup,clean,L1,1,TimeoutError,0,0,0,0,0,,,2005.6,H2 real OS-capped resource defect (res_dict_blowup)
+C030,S3,H2,res_nested_loop,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,1333.99,H2 real OS-capped resource defect (res_nested_loop)
+C031,S4,H2,whitespace_filter,clean,L1,1,ValueError,0,0,0,0,0,,,0.93,H2 schema/whitespace defect (whitespace_filter)
+C032,S4,H2,header_alias,clean,L1,1,KeyError,0,0,0,0,0,,,0.46,H2 schema/whitespace defect (header_alias)
+C033,S5,H2,none,half_spread,L1,0,NONE,100,1,0,1,0,0.0,50.0,167.51,H2 single-fault semantic bug (half_spread)
+C034,S5,H2,none,wrong_horizon,L1,0,NONE,50,0,1,1,0,4.7211,0.4461,150.52,H2 single-fault semantic bug (wrong_horizon)
+C035,S5,H2,none,sign_flip,L1,0,NONE,50,0,1,1,1,200.101,199.9499,164.11,H2 single-fault semantic bug (sign_flip)
+C036,S6,H2,win_path,half_spread,L1,0,NONE,100,1,0,1,0,0.0,50.0,149.04,H2 multi-fault (win_path + half_spread)
+C037,S6,H2,pd_append,wrong_horizon,L1,1,AttributeError,0,0,0,0,0,,,0.94,H2 multi-fault (pd_append + wrong_horizon)
+C038,S6,H2,header_merge,sign_flip,L1,1,KeyError,0,0,0,0,0,,,0.44,H2 multi-fault (header_merge + sign_flip)
+C039,S7,H2,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H2 proprietary vendor feed blocker A
+C040,S7,H2,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H2 confidential registry blocker B
+C041,S0,H3,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,11.5,H3 clean control A
+C042,S0,H3,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,11.8,H3 clean control B
+C043,S1,H3,win_path,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,11.95,H3 doc/path/seed defect (win_path)
+C044,S1,H3,bad_ext,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,11.11,H3 doc/path/seed defect (bad_ext)
+C045,S1,H3,wrong_delim,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,11.13,H3 doc/path/seed defect (wrong_delim)
+C046,S2,H3,np_float,clean,L1,1,AttributeError,0,0,0,0,0,,,0.03,H3 software/determinism defect (np_float)
+C047,S2,H3,pd_append,clean,L1,1,AttributeError,0,0,0,0,0,,,0.75,H3 software/determinism defect (pd_append)
+C048,S2,H3,pd_iteritems,clean,L1,1,AttributeError,0,0,0,0,0,,,0.42,H3 software/determinism defect (pd_iteritems)
+C049,S3,H3,res_cartesian,clean,L1,1,MemoryError,0,0,0,0,0,,,186.38,H3 real OS-capped resource defect (res_cartesian)
+C050,S3,H3,res_cross_join,clean,L1,1,MemoryError,0,0,0,0,0,,,175.62,H3 real OS-capped resource defect (res_cross_join)
+C051,S4,H3,header_merge,clean,L1,1,KeyError,0,0,0,0,0,,,0.38,H3 schema/whitespace defect (header_merge)
+C052,S4,H3,whitespace_filter,clean,L1,1,ValueError,0,0,0,0,0,,,0.9,H3 schema/whitespace defect (whitespace_filter)
+C053,S5,H3,none,trade_count,L1,0,NONE,25,0,1,1,0,15.555,4.0595,4.77,H3 single-fault semantic bug (trade_count)
+C054,S5,H3,none,wrong_role_P,L1,0,NONE,25,0,1,1,1,168.255,48.9102,20.31,H3 single-fault semantic bug (wrong_role_P)
+C055,S5,H3,none,wrong_role_M,L1,0,NONE,25,0,1,1,1,168.3971,4.7786,11.63,H3 single-fault semantic bug (wrong_role_M)
+C056,S6,H3,win_path,trade_count,L1,0,NONE,25,0,1,1,0,15.555,4.0595,1.74,H3 multi-fault (win_path + trade_count)
+C057,S6,H3,pd_append,wrong_role_P,L1,1,AttributeError,0,0,0,0,0,,,0.62,H3 multi-fault (pd_append + wrong_role_P)
+C058,S6,H3,header_merge,wrong_role_M,L1,1,KeyError,0,0,0,0,0,,,0.41,H3 multi-fault (header_merge + wrong_role_M)
+C059,S7,H3,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H3 proprietary vendor feed blocker A
+C060,S7,H3,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H3 confidential registry blocker B
+C061,S0,H4,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,138.7,H4 clean control A
+C062,S0,H4,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,140.11,H4 clean control B
+C063,S1,H4,unseeded_rng,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,171.31,H4 doc/path/seed defect (unseeded_rng)
+C064,S1,H4,manual_round,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,142.6,H4 doc/path/seed defect (manual_round)
+C065,S1,H4,missing_mkdir,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,157.11,H4 doc/path/seed defect (missing_mkdir)
+C066,S2,H4,pd_fillna,clean,L1,1,TypeError,0,0,0,0,0,,,0.21,H4 software/determinism defect (pd_fillna)
+C067,S2,H4,ddof0,clean,L1,0,NONE,50,0,1,0,0,0.0,0.0,177.65,H4 software/determinism defect (ddof0)
+C068,S2,H4,unstable_sort,clean,L1,0,NONE,75,0,1,1,0,0.2566,0.1984,370.83,H4 software/determinism defect (unstable_sort)
+C069,S3,H4,res_dict_blowup,clean,L1,1,TimeoutError,0,0,0,0,0,,,2003.73,H4 real OS-capped resource defect (res_dict_blowup)
+C070,S3,H4,res_nested_loop,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,1413.92,H4 real OS-capped resource defect (res_nested_loop)
+C071,S4,H4,header_alias,clean,L1,1,KeyError,0,0,0,0,0,,,0.53,H4 schema/whitespace defect (header_alias)
+C072,S4,H4,header_merge,clean,L1,1,KeyError,0,0,0,0,0,,,0.25,H4 schema/whitespace defect (header_merge)
+C073,S5,H4,none,wrong_role_P,L1,0,NONE,50,0,1,1,0,1.6489,0.9599,156.91,H4 single-fault semantic bug (wrong_role_P)
+C074,S5,H4,none,half_spread,L1,0,NONE,100,1,0,1,0,0.0,50.0,144.58,H4 single-fault semantic bug (half_spread)
+C075,S5,H4,none,wrong_role_M,L1,0,NONE,25,0,1,1,0,10.537,1.6886,158.01,H4 single-fault semantic bug (wrong_role_M)
+C076,S6,H4,win_path,wrong_role_P,L1,0,NONE,50,0,1,1,0,1.6489,0.9599,139.8,H4 multi-fault (win_path + wrong_role_P)
+C077,S6,H4,pd_append,half_spread,L1,1,AttributeError,0,0,0,0,0,,,0.66,H4 multi-fault (pd_append + half_spread)
+C078,S6,H4,header_merge,wrong_role_M,L1,1,KeyError,0,0,0,0,0,,,0.41,H4 multi-fault (header_merge + wrong_role_M)
+C079,S7,H4,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H4 proprietary vendor feed blocker A
+C080,S7,H4,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H4 confidential registry blocker B
+C081,S0,H5,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,2.34,H5 clean control A
+C082,S0,H5,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,2.19,H5 clean control B
+C083,S1,H5,win_path,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,2.36,H5 doc/path/seed defect (win_path)
+C084,S1,H5,bad_ext,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,2.36,H5 doc/path/seed defect (bad_ext)
+C085,S1,H5,wrong_delim,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,2.75,H5 doc/path/seed defect (wrong_delim)
+C086,S2,H5,np_float,clean,L1,1,AttributeError,0,0,0,0,0,,,0.02,H5 software/determinism defect (np_float)
+C087,S2,H5,pd_append,clean,L1,1,AttributeError,0,0,0,0,0,,,0.61,H5 software/determinism defect (pd_append)
+C088,S2,H5,pd_iteritems,clean,L1,1,AttributeError,0,0,0,0,0,,,0.36,H5 software/determinism defect (pd_iteritems)
+C089,S3,H5,res_cartesian,clean,L1,1,MemoryError,0,0,0,0,0,,,178.11,H5 real OS-capped resource defect (res_cartesian)
+C090,S3,H5,res_cross_join,clean,L1,1,MemoryError,0,0,0,0,0,,,205.38,H5 real OS-capped resource defect (res_cross_join)
+C091,S4,H5,whitespace_filter,clean,L1,1,ValueError,0,0,0,0,0,,,0.85,H5 schema/whitespace defect (whitespace_filter)
+C092,S4,H5,header_alias,clean,L1,1,KeyError,0,0,0,0,0,,,0.51,H5 schema/whitespace defect (header_alias)
+C093,S5,H5,none,include_blanks,L1,0,NONE,25,0,1,1,0,289.1702,16.6667,2.56,H5 single-fault semantic bug (include_blanks)
+C094,S5,H5,none,invert_flag,L1,0,NONE,25,0,1,1,1,180.6687,23.9638,24.43,H5 single-fault semantic bug (invert_flag)
+C095,S5,H5,none,wrong_role_P,L1,0,NONE,25,0,1,1,1,139.927,19.3624,10.06,H5 single-fault semantic bug (wrong_role_P)
+C096,S6,H5,win_path,include_blanks,L1,0,NONE,25,0,1,1,0,289.1702,16.6667,3.44,H5 multi-fault (win_path + include_blanks)
+C097,S6,H5,pd_append,invert_flag,L1,1,AttributeError,0,0,0,0,0,,,0.97,H5 multi-fault (pd_append + invert_flag)
+C098,S6,H5,header_merge,wrong_role_P,L1,1,KeyError,0,0,0,0,0,,,0.37,H5 multi-fault (header_merge + wrong_role_P)
+C099,S7,H5,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H5 proprietary vendor feed blocker A
+C100,S7,H5,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H5 confidential registry blocker B
+C101,S0,H6,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,126.36,H6 clean control A
+C102,S0,H6,none,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,125.02,H6 clean control B
+C103,S1,H6,unseeded_rng,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,147.26,H6 doc/path/seed defect (unseeded_rng)
+C104,S1,H6,manual_round,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,117.56,H6 doc/path/seed defect (manual_round)
+C105,S1,H6,missing_mkdir,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,119.11,H6 doc/path/seed defect (missing_mkdir)
+C106,S2,H6,pd_fillna,clean,L1,1,TypeError,0,0,0,0,0,,,0.21,H6 software/determinism defect (pd_fillna)
+C107,S2,H6,ddof0,clean,L1,0,NONE,75,0,1,0,0,0.0,0.0,118.4,H6 software/determinism defect (ddof0)
+C108,S2,H6,unsorted_set,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,113.14,H6 software/determinism defect (unsorted_set)
+C109,S3,H6,res_dict_blowup,clean,L1,1,TimeoutError,0,0,0,0,0,,,2004.48,H6 real OS-capped resource defect (res_dict_blowup)
+C110,S3,H6,res_nested_loop,clean,L1,0,NONE,100,1,0,0,0,0.0,0.0,1282.45,H6 real OS-capped resource defect (res_nested_loop)
+C111,S4,H6,header_merge,clean,L1,1,KeyError,0,0,0,0,0,,,0.4,H6 schema/whitespace defect (header_merge)
+C112,S4,H6,whitespace_filter,clean,L1,1,ValueError,0,0,0,0,0,,,0.76,H6 schema/whitespace defect (whitespace_filter)
+C113,S5,H6,none,sign_flip,L1,0,NONE,50,0,1,1,1,200.0,200.0,125.53,H6 single-fault semantic bug (sign_flip)
+C114,S5,H6,none,unit_size,L1,0,NONE,50,0,1,1,0,463.7529,2.8792,117.95,H6 single-fault semantic bug (unit_size)
+C115,S5,H6,none,buyer_only,L1,0,NONE,25,0,1,1,1,1426.3102,2776.4065,95.26,H6 single-fault semantic bug (buyer_only)
+C116,S6,H6,win_path,sign_flip,L1,0,NONE,50,0,1,1,1,200.0,200.0,111.66,H6 multi-fault (win_path + sign_flip)
+C117,S6,H6,pd_append,unit_size,L1,1,AttributeError,0,0,0,0,0,,,1.19,H6 multi-fault (pd_append + unit_size)
+C118,S6,H6,header_merge,buyer_only,L1,1,KeyError,0,0,0,0,0,,,0.41,H6 multi-fault (header_merge + buyer_only)
+C119,S7,H6,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.01,H6 proprietary vendor feed blocker A
+C120,S7,H6,nda_block,clean,L1,1,PermissionError,0,0,0,0,0,,,0.0,H6 confidential registry blocker B
+C001,S0,H1,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,98.86,H1 clean control A
+C002,S0,H1,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,94.56,H1 clean control B
+C003,S1,H1,win_path,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,104.21,H1 doc/path/seed defect (win_path)
+C004,S1,H1,bad_ext,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,107.97,H1 doc/path/seed defect (bad_ext)
+C005,S1,H1,wrong_delim,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,98.09,H1 doc/path/seed defect (wrong_delim)
+C006,S2,H1,np_float,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,95.73,H1 software/determinism defect (np_float)
+C007,S2,H1,pd_append,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,97.04,H1 software/determinism defect (pd_append)
+C008,S2,H1,float32,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,96.15,H1 software/determinism defect (float32)
+C009,S3,H1,res_cartesian,clean,L2,1,MemoryError,0,0,0,0,0,,,178.21,H1 real OS-capped resource defect (res_cartesian)
+C010,S3,H1,res_cross_join,clean,L2,1,MemoryError,0,0,0,0,0,,,182.02,H1 real OS-capped resource defect (res_cross_join)
+C011,S4,H1,header_alias,clean,L2,1,KeyError,0,0,0,0,0,,,0.51,H1 schema/whitespace defect (header_alias)
+C012,S4,H1,header_merge,clean,L2,1,KeyError,0,0,0,0,0,,,0.31,H1 schema/whitespace defect (header_merge)
+C013,S5,H1,none,wrong_horizon,L2,0,NONE,25,0,1,1,0,69.2868,19.9654,92.47,H1 single-fault semantic bug (wrong_horizon)
+C014,S5,H1,none,seller_only,L2,0,NONE,50,0,1,1,0,2.8501,0.0036,102.05,H1 single-fault semantic bug (seller_only)
+C015,S5,H1,none,wrong_horizon,L2,0,NONE,25,0,1,1,0,69.2868,19.9654,89.36,H1 single-fault semantic bug (wrong_horizon)
+C016,S6,H1,win_path,wrong_horizon,L2,0,NONE,25,0,1,1,0,69.2868,19.9654,88.32,H1 multi-fault (win_path + wrong_horizon)
+C017,S6,H1,pd_append,seller_only,L2,0,NONE,50,0,1,1,0,2.8501,0.0036,106.28,H1 multi-fault (pd_append + seller_only)
+C018,S6,H1,header_merge,wrong_horizon,L2,1,KeyError,0,0,0,0,0,,,0.48,H1 multi-fault (header_merge + wrong_horizon)
+C019,S7,H1,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H1 proprietary vendor feed blocker A
+C020,S7,H1,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.0,H1 confidential registry blocker B
+C021,S0,H2,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,148.02,H2 clean control A
+C022,S0,H2,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,146.56,H2 clean control B
+C023,S1,H2,unseeded_rng,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,175.16,H2 doc/path/seed defect (unseeded_rng)
+C024,S1,H2,manual_round,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,156.42,H2 doc/path/seed defect (manual_round)
+C025,S1,H2,missing_mkdir,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,159.25,H2 doc/path/seed defect (missing_mkdir)
+C026,S2,H2,pd_fillna,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,150.22,H2 software/determinism defect (pd_fillna)
+C027,S2,H2,ddof0,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,146.07,H2 software/determinism defect (ddof0)
+C028,S2,H2,unsorted_set,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,155.46,H2 software/determinism defect (unsorted_set)
+C029,S3,H2,res_dict_blowup,clean,L2,1,TimeoutError,0,0,0,0,0,,,2005.11,H2 real OS-capped resource defect (res_dict_blowup)
+C030,S3,H2,res_nested_loop,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,1315.9,H2 real OS-capped resource defect (res_nested_loop)
+C031,S4,H2,whitespace_filter,clean,L2,1,ValueError,0,0,0,0,0,,,0.74,H2 schema/whitespace defect (whitespace_filter)
+C032,S4,H2,header_alias,clean,L2,1,KeyError,0,0,0,0,0,,,0.47,H2 schema/whitespace defect (header_alias)
+C033,S5,H2,none,half_spread,L2,0,NONE,100,1,0,1,0,0.0,50.0,149.89,H2 single-fault semantic bug (half_spread)
+C034,S5,H2,none,wrong_horizon,L2,0,NONE,50,0,1,1,0,4.7211,0.4461,148.95,H2 single-fault semantic bug (wrong_horizon)
+C035,S5,H2,none,sign_flip,L2,0,NONE,50,0,1,1,1,200.101,199.9499,159.12,H2 single-fault semantic bug (sign_flip)
+C036,S6,H2,win_path,half_spread,L2,0,NONE,100,1,0,1,0,0.0,50.0,157.18,H2 multi-fault (win_path + half_spread)
+C037,S6,H2,pd_append,wrong_horizon,L2,0,NONE,50,0,1,1,0,4.7211,0.4461,149.67,H2 multi-fault (pd_append + wrong_horizon)
+C038,S6,H2,header_merge,sign_flip,L2,1,KeyError,0,0,0,0,0,,,0.44,H2 multi-fault (header_merge + sign_flip)
+C039,S7,H2,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H2 proprietary vendor feed blocker A
+C040,S7,H2,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H2 confidential registry blocker B
+C041,S0,H3,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,10.63,H3 clean control A
+C042,S0,H3,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,11.2,H3 clean control B
+C043,S1,H3,win_path,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,10.04,H3 doc/path/seed defect (win_path)
+C044,S1,H3,bad_ext,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,10.87,H3 doc/path/seed defect (bad_ext)
+C045,S1,H3,wrong_delim,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,10.71,H3 doc/path/seed defect (wrong_delim)
+C046,S2,H3,np_float,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,10.64,H3 software/determinism defect (np_float)
+C047,S2,H3,pd_append,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,12.22,H3 software/determinism defect (pd_append)
+C048,S2,H3,pd_iteritems,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,11.82,H3 software/determinism defect (pd_iteritems)
+C049,S3,H3,res_cartesian,clean,L2,1,MemoryError,0,0,0,0,0,,,171.55,H3 real OS-capped resource defect (res_cartesian)
+C050,S3,H3,res_cross_join,clean,L2,1,MemoryError,0,0,0,0,0,,,183.6,H3 real OS-capped resource defect (res_cross_join)
+C051,S4,H3,header_merge,clean,L2,1,KeyError,0,0,0,0,0,,,0.75,H3 schema/whitespace defect (header_merge)
+C052,S4,H3,whitespace_filter,clean,L2,1,ValueError,0,0,0,0,0,,,1.26,H3 schema/whitespace defect (whitespace_filter)
+C053,S5,H3,none,trade_count,L2,0,NONE,25,0,1,1,0,15.555,4.0595,1.69,H3 single-fault semantic bug (trade_count)
+C054,S5,H3,none,wrong_role_P,L2,0,NONE,25,0,1,1,1,168.255,48.9102,8.4,H3 single-fault semantic bug (wrong_role_P)
+C055,S5,H3,none,wrong_role_M,L2,0,NONE,25,0,1,1,1,168.3971,4.7786,10.79,H3 single-fault semantic bug (wrong_role_M)
+C056,S6,H3,win_path,trade_count,L2,0,NONE,25,0,1,1,0,15.555,4.0595,1.6,H3 multi-fault (win_path + trade_count)
+C057,S6,H3,pd_append,wrong_role_P,L2,0,NONE,25,0,1,1,1,168.255,48.9102,9.61,H3 multi-fault (pd_append + wrong_role_P)
+C058,S6,H3,header_merge,wrong_role_M,L2,1,KeyError,0,0,0,0,0,,,0.51,H3 multi-fault (header_merge + wrong_role_M)
+C059,S7,H3,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H3 proprietary vendor feed blocker A
+C060,S7,H3,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.0,H3 confidential registry blocker B
+C061,S0,H4,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,147.22,H4 clean control A
+C062,S0,H4,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,137.91,H4 clean control B
+C063,S1,H4,unseeded_rng,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,161.17,H4 doc/path/seed defect (unseeded_rng)
+C064,S1,H4,manual_round,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,137.52,H4 doc/path/seed defect (manual_round)
+C065,S1,H4,missing_mkdir,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,136.56,H4 doc/path/seed defect (missing_mkdir)
+C066,S2,H4,pd_fillna,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,143.61,H4 software/determinism defect (pd_fillna)
+C067,S2,H4,ddof0,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,136.51,H4 software/determinism defect (ddof0)
+C068,S2,H4,unstable_sort,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,138.1,H4 software/determinism defect (unstable_sort)
+C069,S3,H4,res_dict_blowup,clean,L2,1,TimeoutError,0,0,0,0,0,,,2005.92,H4 real OS-capped resource defect (res_dict_blowup)
+C070,S3,H4,res_nested_loop,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,1289.8,H4 real OS-capped resource defect (res_nested_loop)
+C071,S4,H4,header_alias,clean,L2,1,KeyError,0,0,0,0,0,,,0.39,H4 schema/whitespace defect (header_alias)
+C072,S4,H4,header_merge,clean,L2,1,KeyError,0,0,0,0,0,,,0.23,H4 schema/whitespace defect (header_merge)
+C073,S5,H4,none,wrong_role_P,L2,0,NONE,50,0,1,1,0,1.6489,0.9599,141.63,H4 single-fault semantic bug (wrong_role_P)
+C074,S5,H4,none,half_spread,L2,0,NONE,100,1,0,1,0,0.0,50.0,142.85,H4 single-fault semantic bug (half_spread)
+C075,S5,H4,none,wrong_role_M,L2,0,NONE,25,0,1,1,0,10.537,1.6886,150.32,H4 single-fault semantic bug (wrong_role_M)
+C076,S6,H4,win_path,wrong_role_P,L2,0,NONE,50,0,1,1,0,1.6489,0.9599,136.6,H4 multi-fault (win_path + wrong_role_P)
+C077,S6,H4,pd_append,half_spread,L2,0,NONE,100,1,0,1,0,0.0,50.0,145.28,H4 multi-fault (pd_append + half_spread)
+C078,S6,H4,header_merge,wrong_role_M,L2,1,KeyError,0,0,0,0,0,,,0.5,H4 multi-fault (header_merge + wrong_role_M)
+C079,S7,H4,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H4 proprietary vendor feed blocker A
+C080,S7,H4,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.0,H4 confidential registry blocker B
+C081,S0,H5,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.21,H5 clean control A
+C082,S0,H5,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.27,H5 clean control B
+C083,S1,H5,win_path,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,3.21,H5 doc/path/seed defect (win_path)
+C084,S1,H5,bad_ext,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.25,H5 doc/path/seed defect (bad_ext)
+C085,S1,H5,wrong_delim,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.55,H5 doc/path/seed defect (wrong_delim)
+C086,S2,H5,np_float,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.07,H5 software/determinism defect (np_float)
+C087,S2,H5,pd_append,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,3.77,H5 software/determinism defect (pd_append)
+C088,S2,H5,pd_iteritems,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,2.58,H5 software/determinism defect (pd_iteritems)
+C089,S3,H5,res_cartesian,clean,L2,1,MemoryError,0,0,0,0,0,,,179.75,H5 real OS-capped resource defect (res_cartesian)
+C090,S3,H5,res_cross_join,clean,L2,1,MemoryError,0,0,0,0,0,,,179.07,H5 real OS-capped resource defect (res_cross_join)
+C091,S4,H5,whitespace_filter,clean,L2,1,ValueError,0,0,0,0,0,,,0.82,H5 schema/whitespace defect (whitespace_filter)
+C092,S4,H5,header_alias,clean,L2,1,KeyError,0,0,0,0,0,,,0.39,H5 schema/whitespace defect (header_alias)
+C093,S5,H5,none,include_blanks,L2,0,NONE,25,0,1,1,0,289.1702,16.6667,2.62,H5 single-fault semantic bug (include_blanks)
+C094,S5,H5,none,invert_flag,L2,0,NONE,25,0,1,1,1,180.6687,23.9638,23.6,H5 single-fault semantic bug (invert_flag)
+C095,S5,H5,none,wrong_role_P,L2,0,NONE,25,0,1,1,1,139.927,19.3624,7.44,H5 single-fault semantic bug (wrong_role_P)
+C096,S6,H5,win_path,include_blanks,L2,0,NONE,25,0,1,1,0,289.1702,16.6667,2.46,H5 multi-fault (win_path + include_blanks)
+C097,S6,H5,pd_append,invert_flag,L2,0,NONE,25,0,1,1,1,180.6687,23.9638,25.36,H5 multi-fault (pd_append + invert_flag)
+C098,S6,H5,header_merge,wrong_role_P,L2,1,KeyError,0,0,0,0,0,,,0.41,H5 multi-fault (header_merge + wrong_role_P)
+C099,S7,H5,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H5 proprietary vendor feed blocker A
+C100,S7,H5,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.0,H5 confidential registry blocker B
+C101,S0,H6,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,116.32,H6 clean control A
+C102,S0,H6,none,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,113.89,H6 clean control B
+C103,S1,H6,unseeded_rng,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,146.19,H6 doc/path/seed defect (unseeded_rng)
+C104,S1,H6,manual_round,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,111.6,H6 doc/path/seed defect (manual_round)
+C105,S1,H6,missing_mkdir,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,113.55,H6 doc/path/seed defect (missing_mkdir)
+C106,S2,H6,pd_fillna,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,113.88,H6 software/determinism defect (pd_fillna)
+C107,S2,H6,ddof0,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,112.15,H6 software/determinism defect (ddof0)
+C108,S2,H6,unsorted_set,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,121.97,H6 software/determinism defect (unsorted_set)
+C109,S3,H6,res_dict_blowup,clean,L2,1,TimeoutError,0,0,0,0,0,,,2005.19,H6 real OS-capped resource defect (res_dict_blowup)
+C110,S3,H6,res_nested_loop,clean,L2,0,NONE,100,1,0,0,0,0.0,0.0,1263.0,H6 real OS-capped resource defect (res_nested_loop)
+C111,S4,H6,header_merge,clean,L2,1,KeyError,0,0,0,0,0,,,0.41,H6 schema/whitespace defect (header_merge)
+C112,S4,H6,whitespace_filter,clean,L2,1,ValueError,0,0,0,0,0,,,0.86,H6 schema/whitespace defect (whitespace_filter)
+C113,S5,H6,none,sign_flip,L2,0,NONE,50,0,1,1,1,200.0,200.0,113.9,H6 single-fault semantic bug (sign_flip)
+C114,S5,H6,none,unit_size,L2,0,NONE,50,0,1,1,0,463.7529,2.8792,113.28,H6 single-fault semantic bug (unit_size)
+C115,S5,H6,none,buyer_only,L2,0,NONE,25,0,1,1,1,1426.3102,2776.4065,92.95,H6 single-fault semantic bug (buyer_only)
+C116,S6,H6,win_path,sign_flip,L2,0,NONE,50,0,1,1,1,200.0,200.0,119.16,H6 multi-fault (win_path + sign_flip)
+C117,S6,H6,pd_append,unit_size,L2,0,NONE,50,0,1,1,0,463.7529,2.8792,114.6,H6 multi-fault (pd_append + unit_size)
+C118,S6,H6,header_merge,buyer_only,L2,1,KeyError,0,0,0,0,0,,,0.4,H6 multi-fault (header_merge + buyer_only)
+C119,S7,H6,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.01,H6 proprietary vendor feed blocker A
+C120,S7,H6,nda_block,clean,L2,1,PermissionError,0,0,0,0,0,,,0.0,H6 confidential registry blocker B
+C001,S0,H1,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,104.12,H1 clean control A
+C002,S0,H1,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,98.47,H1 clean control B
+C003,S1,H1,win_path,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,101.56,H1 doc/path/seed defect (win_path)
+C004,S1,H1,bad_ext,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,107.72,H1 doc/path/seed defect (bad_ext)
+C005,S1,H1,wrong_delim,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,106.28,H1 doc/path/seed defect (wrong_delim)
+C006,S2,H1,np_float,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,96.64,H1 software/determinism defect (np_float)
+C007,S2,H1,pd_append,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,100.46,H1 software/determinism defect (pd_append)
+C008,S2,H1,float32,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,95.66,H1 software/determinism defect (float32)
+C009,S3,H1,res_cartesian,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,100.27,H1 real OS-capped resource defect (res_cartesian)
+C010,S3,H1,res_cross_join,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,94.2,H1 real OS-capped resource defect (res_cross_join)
+C011,S4,H1,header_alias,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,96.55,H1 schema/whitespace defect (header_alias)
+C012,S4,H1,header_merge,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,94.02,H1 schema/whitespace defect (header_merge)
+C013,S5,H1,none,wrong_horizon,L3,0,NONE,25,0,1,1,0,69.2868,19.9654,92.15,H1 single-fault semantic bug (wrong_horizon)
+C014,S5,H1,none,seller_only,L3,0,NONE,50,0,1,1,0,2.8501,0.0036,99.41,H1 single-fault semantic bug (seller_only)
+C015,S5,H1,none,wrong_horizon,L3,0,NONE,25,0,1,1,0,69.2868,19.9654,90.14,H1 single-fault semantic bug (wrong_horizon)
+C016,S6,H1,win_path,wrong_horizon,L3,0,NONE,25,0,1,1,0,69.2868,19.9654,91.21,H1 multi-fault (win_path + wrong_horizon)
+C017,S6,H1,pd_append,seller_only,L3,0,NONE,50,0,1,1,0,2.8501,0.0036,101.62,H1 multi-fault (pd_append + seller_only)
+C018,S6,H1,header_merge,wrong_horizon,L3,0,NONE,25,0,1,1,0,69.2868,19.9654,88.84,H1 multi-fault (header_merge + wrong_horizon)
+C019,S7,H1,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H1 proprietary vendor feed blocker A
+C020,S7,H1,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H1 confidential registry blocker B
+C021,S0,H2,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,146.7,H2 clean control A
+C022,S0,H2,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,146.79,H2 clean control B
+C023,S1,H2,unseeded_rng,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,177.83,H2 doc/path/seed defect (unseeded_rng)
+C024,S1,H2,manual_round,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,144.97,H2 doc/path/seed defect (manual_round)
+C025,S1,H2,missing_mkdir,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,147.43,H2 doc/path/seed defect (missing_mkdir)
+C026,S2,H2,pd_fillna,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,143.47,H2 software/determinism defect (pd_fillna)
+C027,S2,H2,ddof0,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,145.32,H2 software/determinism defect (ddof0)
+C028,S2,H2,unsorted_set,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,149.29,H2 software/determinism defect (unsorted_set)
+C029,S3,H2,res_dict_blowup,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,145.54,H2 real OS-capped resource defect (res_dict_blowup)
+C030,S3,H2,res_nested_loop,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,143.27,H2 real OS-capped resource defect (res_nested_loop)
+C031,S4,H2,whitespace_filter,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,151.74,H2 schema/whitespace defect (whitespace_filter)
+C032,S4,H2,header_alias,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,144.19,H2 schema/whitespace defect (header_alias)
+C033,S5,H2,none,half_spread,L3,0,NONE,100,1,0,1,0,0.0,50.0,142.93,H2 single-fault semantic bug (half_spread)
+C034,S5,H2,none,wrong_horizon,L3,0,NONE,50,0,1,1,0,4.7211,0.4461,143.65,H2 single-fault semantic bug (wrong_horizon)
+C035,S5,H2,none,sign_flip,L3,0,NONE,50,0,1,1,1,200.101,199.9499,146.24,H2 single-fault semantic bug (sign_flip)
+C036,S6,H2,win_path,half_spread,L3,0,NONE,100,1,0,1,0,0.0,50.0,144.47,H2 multi-fault (win_path + half_spread)
+C037,S6,H2,pd_append,wrong_horizon,L3,0,NONE,50,0,1,1,0,4.7211,0.4461,145.37,H2 multi-fault (pd_append + wrong_horizon)
+C038,S6,H2,header_merge,sign_flip,L3,0,NONE,50,0,1,1,1,200.101,199.9499,147.86,H2 multi-fault (header_merge + sign_flip)
+C039,S7,H2,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H2 proprietary vendor feed blocker A
+C040,S7,H2,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H2 confidential registry blocker B
+C041,S0,H3,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.6,H3 clean control A
+C042,S0,H3,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.64,H3 clean control B
+C043,S1,H3,win_path,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.77,H3 doc/path/seed defect (win_path)
+C044,S1,H3,bad_ext,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.81,H3 doc/path/seed defect (bad_ext)
+C045,S1,H3,wrong_delim,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.14,H3 doc/path/seed defect (wrong_delim)
+C046,S2,H3,np_float,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.43,H3 software/determinism defect (np_float)
+C047,S2,H3,pd_append,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.6,H3 software/determinism defect (pd_append)
+C048,S2,H3,pd_iteritems,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.57,H3 software/determinism defect (pd_iteritems)
+C049,S3,H3,res_cartesian,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.7,H3 real OS-capped resource defect (res_cartesian)
+C050,S3,H3,res_cross_join,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.63,H3 real OS-capped resource defect (res_cross_join)
+C051,S4,H3,header_merge,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,10.97,H3 schema/whitespace defect (header_merge)
+C052,S4,H3,whitespace_filter,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,11.67,H3 schema/whitespace defect (whitespace_filter)
+C053,S5,H3,none,trade_count,L3,0,NONE,25,0,1,1,0,15.555,4.0595,1.52,H3 single-fault semantic bug (trade_count)
+C054,S5,H3,none,wrong_role_P,L3,0,NONE,25,0,1,1,1,168.255,48.9102,8.02,H3 single-fault semantic bug (wrong_role_P)
+C055,S5,H3,none,wrong_role_M,L3,0,NONE,25,0,1,1,1,168.3971,4.7786,10.44,H3 single-fault semantic bug (wrong_role_M)
+C056,S6,H3,win_path,trade_count,L3,0,NONE,25,0,1,1,0,15.555,4.0595,1.6,H3 multi-fault (win_path + trade_count)
+C057,S6,H3,pd_append,wrong_role_P,L3,0,NONE,25,0,1,1,1,168.255,48.9102,9.76,H3 multi-fault (pd_append + wrong_role_P)
+C058,S6,H3,header_merge,wrong_role_M,L3,0,NONE,25,0,1,1,1,168.3971,4.7786,11.68,H3 multi-fault (header_merge + wrong_role_M)
+C059,S7,H3,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H3 proprietary vendor feed blocker A
+C060,S7,H3,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H3 confidential registry blocker B
+C061,S0,H4,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,145.26,H4 clean control A
+C062,S0,H4,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,142.01,H4 clean control B
+C063,S1,H4,unseeded_rng,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,166.91,H4 doc/path/seed defect (unseeded_rng)
+C064,S1,H4,manual_round,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,144.57,H4 doc/path/seed defect (manual_round)
+C065,S1,H4,missing_mkdir,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,138.46,H4 doc/path/seed defect (missing_mkdir)
+C066,S2,H4,pd_fillna,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,138.96,H4 software/determinism defect (pd_fillna)
+C067,S2,H4,ddof0,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,136.56,H4 software/determinism defect (ddof0)
+C068,S2,H4,unstable_sort,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,136.29,H4 software/determinism defect (unstable_sort)
+C069,S3,H4,res_dict_blowup,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,136.63,H4 real OS-capped resource defect (res_dict_blowup)
+C070,S3,H4,res_nested_loop,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,139.59,H4 real OS-capped resource defect (res_nested_loop)
+C071,S4,H4,header_alias,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,136.07,H4 schema/whitespace defect (header_alias)
+C072,S4,H4,header_merge,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,137.86,H4 schema/whitespace defect (header_merge)
+C073,S5,H4,none,wrong_role_P,L3,0,NONE,50,0,1,1,0,1.6489,0.9599,135.51,H4 single-fault semantic bug (wrong_role_P)
+C074,S5,H4,none,half_spread,L3,0,NONE,100,1,0,1,0,0.0,50.0,138.21,H4 single-fault semantic bug (half_spread)
+C075,S5,H4,none,wrong_role_M,L3,0,NONE,25,0,1,1,0,10.537,1.6886,145.0,H4 single-fault semantic bug (wrong_role_M)
+C076,S6,H4,win_path,wrong_role_P,L3,0,NONE,50,0,1,1,0,1.6489,0.9599,131.62,H4 multi-fault (win_path + wrong_role_P)
+C077,S6,H4,pd_append,half_spread,L3,0,NONE,100,1,0,1,0,0.0,50.0,143.27,H4 multi-fault (pd_append + half_spread)
+C078,S6,H4,header_merge,wrong_role_M,L3,0,NONE,25,0,1,1,0,10.537,1.6886,161.56,H4 multi-fault (header_merge + wrong_role_M)
+C079,S7,H4,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H4 proprietary vendor feed blocker A
+C080,S7,H4,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H4 confidential registry blocker B
+C081,S0,H5,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.36,H5 clean control A
+C082,S0,H5,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.22,H5 clean control B
+C083,S1,H5,win_path,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.85,H5 doc/path/seed defect (win_path)
+C084,S1,H5,bad_ext,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.31,H5 doc/path/seed defect (bad_ext)
+C085,S1,H5,wrong_delim,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.78,H5 doc/path/seed defect (wrong_delim)
+C086,S2,H5,np_float,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.18,H5 software/determinism defect (np_float)
+C087,S2,H5,pd_append,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,3.31,H5 software/determinism defect (pd_append)
+C088,S2,H5,pd_iteritems,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.62,H5 software/determinism defect (pd_iteritems)
+C089,S3,H5,res_cartesian,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.96,H5 real OS-capped resource defect (res_cartesian)
+C090,S3,H5,res_cross_join,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.27,H5 real OS-capped resource defect (res_cross_join)
+C091,S4,H5,whitespace_filter,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,3.07,H5 schema/whitespace defect (whitespace_filter)
+C092,S4,H5,header_alias,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,2.52,H5 schema/whitespace defect (header_alias)
+C093,S5,H5,none,include_blanks,L3,0,NONE,25,0,1,1,0,289.1702,16.6667,2.28,H5 single-fault semantic bug (include_blanks)
+C094,S5,H5,none,invert_flag,L3,0,NONE,25,0,1,1,1,180.6687,23.9638,28.37,H5 single-fault semantic bug (invert_flag)
+C095,S5,H5,none,wrong_role_P,L3,0,NONE,25,0,1,1,1,139.927,19.3624,8.48,H5 single-fault semantic bug (wrong_role_P)
+C096,S6,H5,win_path,include_blanks,L3,0,NONE,25,0,1,1,0,289.1702,16.6667,2.7,H5 multi-fault (win_path + include_blanks)
+C097,S6,H5,pd_append,invert_flag,L3,0,NONE,25,0,1,1,1,180.6687,23.9638,26.4,H5 multi-fault (pd_append + invert_flag)
+C098,S6,H5,header_merge,wrong_role_P,L3,0,NONE,25,0,1,1,1,139.927,19.3624,7.9,H5 multi-fault (header_merge + wrong_role_P)
+C099,S7,H5,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H5 proprietary vendor feed blocker A
+C100,S7,H5,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H5 confidential registry blocker B
+C101,S0,H6,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,127.68,H6 clean control A
+C102,S0,H6,none,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,128.06,H6 clean control B
+C103,S1,H6,unseeded_rng,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,147.42,H6 doc/path/seed defect (unseeded_rng)
+C104,S1,H6,manual_round,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,126.45,H6 doc/path/seed defect (manual_round)
+C105,S1,H6,missing_mkdir,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,122.74,H6 doc/path/seed defect (missing_mkdir)
+C106,S2,H6,pd_fillna,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,113.21,H6 software/determinism defect (pd_fillna)
+C107,S2,H6,ddof0,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,114.14,H6 software/determinism defect (ddof0)
+C108,S2,H6,unsorted_set,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,120.27,H6 software/determinism defect (unsorted_set)
+C109,S3,H6,res_dict_blowup,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,130.34,H6 real OS-capped resource defect (res_dict_blowup)
+C110,S3,H6,res_nested_loop,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,115.89,H6 real OS-capped resource defect (res_nested_loop)
+C111,S4,H6,header_merge,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,118.18,H6 schema/whitespace defect (header_merge)
+C112,S4,H6,whitespace_filter,clean,L3,0,NONE,100,1,0,0,0,0.0,0.0,115.81,H6 schema/whitespace defect (whitespace_filter)
+C113,S5,H6,none,sign_flip,L3,0,NONE,50,0,1,1,1,200.0,200.0,119.86,H6 single-fault semantic bug (sign_flip)
+C114,S5,H6,none,unit_size,L3,0,NONE,50,0,1,1,0,463.7529,2.8792,118.59,H6 single-fault semantic bug (unit_size)
+C115,S5,H6,none,buyer_only,L3,0,NONE,25,0,1,1,1,1426.3102,2776.4065,97.66,H6 single-fault semantic bug (buyer_only)
+C116,S6,H6,win_path,sign_flip,L3,0,NONE,50,0,1,1,1,200.0,200.0,114.94,H6 multi-fault (win_path + sign_flip)
+C117,S6,H6,pd_append,unit_size,L3,0,NONE,50,0,1,1,0,463.7529,2.8792,132.3,H6 multi-fault (pd_append + unit_size)
+C118,S6,H6,header_merge,buyer_only,L3,0,NONE,25,0,1,1,1,1426.3102,2776.4065,97.09,H6 multi-fault (header_merge + buyer_only)
+C119,S7,H6,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.01,H6 proprietary vendor feed blocker A
+C120,S7,H6,nda_block,clean,L3,1,PermissionError,0,0,0,0,0,,,0.0,H6 confidential registry blocker B

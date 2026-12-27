@@ -1,0 +1,117 @@
+{
+  "preregistration_id": "FINCAP-REPRO-ENG-PREREG-v1.0",
+  "csprng_master_seed": 5030954172217701048,
+  "trades_per_year": 50000,
+  "rows_per_year": 100000,
+  "total_rows": 1200000,
+  "header_exact": "DATETIME; EXPIRATION; BUY_SELL_ID; TRADE_SIZE; MATCH_PRICE; AGGRESSOR_FLAG;ACCOUNT_ROLE; EXEC_TYPE_ID",
+  "sample_row_201812": "2018-12-03 08:00:00.290; 201812; B; 2; 3183.9; N; M; F",
+  "generation_seconds": 22.38,
+  "storage_bytes": {
+    "raw_csv_gz": 10542043,
+    "npz_bytes": 4135622,
+    "parquet_bytes": 5900586,
+    "sqlite_bytes": 98254848,
+    "npz_vs_raw_pct_change": -60.77,
+    "parquet_vs_raw_pct_change": -44.03,
+    "sqlite_vs_raw_pct_change": 832.03
+  },
+  "files": [
+    {
+      "year": 2007,
+      "filename": "SX5E_200712.csv.gz",
+      "rows": 100000,
+      "size_bytes": 847314,
+      "sha256": "67ddce3c21217988697c10d16bb162c7a9f7d4a95ae34e58f3889e5aaa4c33f6",
+      "aggressor_nonblank_rows": 0
+    },
+    {
+      "year": 2008,
+      "filename": "SX5E_200812.csv.gz",
+      "rows": 100000,
+      "size_bytes": 845958,
+      "sha256": "2ed88eb326b761453fa4d422a93bd31481a85b46e6bd164311084d9cafc6aee5",
+      "aggressor_nonblank_rows": 0
+    },
+    {
+      "year": 2009,
+      "filename": "SX5E_200912.csv.gz",
+      "rows": 100000,
+      "size_bytes": 885701,
+      "sha256": "0457746e1b6115d749b39c161b3f8e8fc302bc3a26d20cbadd57b0b762583951",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2010,
+      "filename": "SX5E_201012.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884147,
+      "sha256": "8f1173063143f6e8f2e97562a646853281945a2a24f496f9961edf17bf64e49d",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2011,
+      "filename": "SX5E_201112.csv.gz",
+      "rows": 100000,
+      "size_bytes": 883801,
+      "sha256": "988b18ee11c45b9153e9481e979a99ef106b451233599409a2e6f740d25c85a4",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2012,
+      "filename": "SX5E_201212.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884329,
+      "sha256": "4699b56f88a7a3e91db11f89db02d5ccfa5b2fe0f81e3f1784f411665ad2ef4a",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2013,
+      "filename": "SX5E_201312.csv.gz",
+      "rows": 100000,
+      "size_bytes": 887520,
+      "sha256": "e6f069d4bffe799711ec7cc82b7b24c22fd5c438ced6561a9f457dbe704704cf",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2014,
+      "filename": "SX5E_201412.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884930,
+      "sha256": "5375edb01d8e6f7165192296c2f3810a6dc66f31f213609e04a3f52c6cbcffb7",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2015,
+      "filename": "SX5E_201512.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884837,
+      "sha256": "94e2f1db234f35062b313264eba5d1ef87fe884cc7813fd26e9e299279c89253",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2016,
+      "filename": "SX5E_201612.csv.gz",
+      "rows": 100000,
+      "size_bytes": 885183,
+      "sha256": "a9bda193f6d0ae284cbac9f1a2e7abdb51125598e1fa9ff564a5dc73f88ae2ae",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2017,
+      "filename": "SX5E_201712.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884170,
+      "sha256": "c73d5bd3fc074dcad95f3662d602dd48b95484744bb3722b6c0ef5ba16021dd5",
+      "aggressor_nonblank_rows": 100000
+    },
+    {
+      "year": 2018,
+      "filename": "SX5E_201812.csv.gz",
+      "rows": 100000,
+      "size_bytes": 884153,
+      "sha256": "0b70ed905f927cb64faaacc4ed8f8fde8209508fe0bb8bbeffd2e06075d2b47c",
+      "aggressor_nonblank_rows": 100000
+    }
+  ]
+}

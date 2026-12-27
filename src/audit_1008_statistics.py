@@ -1,5 +1,5 @@
 """Independent mathematical audit of every statistic reported in the manuscript
-and Pérignon et al. (2024) (The Review of Financial Studies, 37(11), 3558-3595).
+and Pérignon et al. (2024) (The Review of Financial Studies, 37(11), 3558-3593).
 
 Every calculation checks exact integer counts, denominators, rounding margins,
 variance/SD (both sample n-1 and population n), chi-square tests, McNemar test,

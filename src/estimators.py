@@ -283,8 +283,47 @@ def compute_h2_realized_spread(
     return float(np.mean(spreads)) if spreads else 0.0
 
 
+def ensure_sqlite_db(sqlite_path: Path = SQLITE_PATH) -> Path:
+    """Ensure the indexed SQLite `trades` table exists (rebuilds from raw CSV.gz on fresh clones)."""
+    if sqlite_path.exists() and sqlite_path.stat().st_size > 0:
+        conn = sqlite3.connect(sqlite_path)
+        try:
+            row = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='trades'"
+            ).fetchone()
+            if row is not None:
+                return sqlite_path
+        finally:
+            conn.close()
+    if sqlite_path != SQLITE_PATH:
+        raise FileNotFoundError(f"SQLite database missing or lacks 'trades' table: {sqlite_path}")
+    sqlite_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = sqlite_path.with_suffix(".sqlite.tmp")
+    if tmp_path.exists():
+        tmp_path.unlink()
+    conn = sqlite3.connect(tmp_path)
+    try:
+        for i, y in enumerate(YEARS):
+            df = load_raw_year_strict(y, RAW_DIR)
+            store_df = df[["DATETIME", "EXPIRATION", "BUY_SELL_ID", "TRADE_SIZE", "MATCH_PRICE", "AGGRESSOR_FLAG", "ACCOUNT_ROLE", "EXEC_TYPE_ID", "TS_MS"]].copy()
+            store_df["YEAR"] = y
+            store_df.to_sql("trades", conn, if_exists="replace" if i == 0 else "append", index=False)
+        conn.execute("CREATE INDEX idx_trades_year_ts ON trades (YEAR, TS_MS)")
+        conn.execute("CREATE INDEX idx_trades_role_agg ON trades (ACCOUNT_ROLE, AGGRESSOR_FLAG)")
+        conn.commit()
+    except Exception:
+        conn.close()
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
+    conn.close()
+    tmp_path.replace(sqlite_path)
+    return sqlite_path
+
+
 def compute_h4_sqlite_indexed_stream(sqlite_path: Path = SQLITE_PATH) -> Tuple[float, float, float]:
     """Literal indexed partitioned SQLite streaming estimator for H4 (T07 L3 path)."""
+    ensure_sqlite_db(sqlite_path)
     yrs = [y for y in YEARS if y >= 2009]
     conn = sqlite3.connect(sqlite_path)
     vals: List[float] = []

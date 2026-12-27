@@ -1,7 +1,7 @@
 {
-  "schema_version": "3.0-blind-context",
+  "schema_version": "3.1-deterministic-budgets",
   "environment": {
-    "timestamp_utc": "2026-12-27T16:13:39.987762+00:00",
+    "timestamp_utc": "2026-12-27T17:19:31.746951+00:00",
     "python": "3.12.16",
     "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
     "machine": "x86_64",
@@ -17,40 +17,40 @@
       "n_pipelines": 12,
       "exact_match_count": 1,
       "exact_match_pct": 8.33,
-      "partial_discrepancy_count": 4,
-      "level_drift_count": 4,
-      "crash_count": 7,
+      "partial_discrepancy_count": 3,
+      "level_drift_count": 3,
+      "crash_count": 8,
       "consequential_error_count": 1,
-      "mean_score": 22.92,
-      "sd_score": 34.47,
-      "median_elapsed_ms": 366.21,
-      "median_peak_ram_mb": 0.5569
+      "mean_score": 20.83,
+      "sd_score": 35.09,
+      "median_elapsed_ms": 356.92,
+      "median_peak_ram_mb": 0.5635
     },
     "L1": {
       "n_pipelines": 12,
       "exact_match_count": 4,
       "exact_match_pct": 33.33,
-      "partial_discrepancy_count": 4,
-      "level_drift_count": 4,
-      "crash_count": 4,
+      "partial_discrepancy_count": 3,
+      "level_drift_count": 3,
+      "crash_count": 5,
       "consequential_error_count": 1,
-      "mean_score": 47.92,
-      "sd_score": 44.54,
-      "median_elapsed_ms": 8166.17,
-      "median_peak_ram_mb": 2.4856
+      "mean_score": 45.83,
+      "sd_score": 46.26,
+      "median_elapsed_ms": 7710.62,
+      "median_peak_ram_mb": 2.4944
     },
     "L2": {
       "n_pipelines": 12,
       "exact_match_count": 6,
       "exact_match_pct": 50.0,
-      "partial_discrepancy_count": 3,
-      "level_drift_count": 3,
-      "crash_count": 3,
+      "partial_discrepancy_count": 2,
+      "level_drift_count": 2,
+      "crash_count": 4,
       "consequential_error_count": 1,
-      "mean_score": 58.33,
-      "sd_score": 45.64,
-      "median_elapsed_ms": 7517.25,
-      "median_peak_ram_mb": 2.4864
+      "mean_score": 56.25,
+      "sd_score": 47.82,
+      "median_elapsed_ms": 7570.0,
+      "median_peak_ram_mb": 2.4941
     },
     "L3": {
       "n_pipelines": 12,
@@ -62,8 +62,8 @@
       "consequential_error_count": 1,
       "mean_score": 81.25,
       "sd_score": 35.56,
-      "median_elapsed_ms": 182.28,
-      "median_peak_ram_mb": 1.211
+      "median_elapsed_ms": 178.33,
+      "median_peak_ram_mb": 1.2087
     },
     "L4": {
       "n_pipelines": 12,
@@ -75,49 +75,49 @@
       "consequential_error_count": 0,
       "mean_score": 91.67,
       "sd_score": 28.87,
-      "median_elapsed_ms": 254.0,
+      "median_elapsed_ms": 184.37,
       "median_peak_ram_mb": 1.2098
     }
   },
   "extended_38_summary": {
     "L0": {
       "n_pipelines": 38,
-      "exact_match_count": 8,
-      "exact_match_pct": 21.05,
-      "partial_discrepancy_count": 14,
-      "level_drift_count": 11,
-      "crash_count": 16,
-      "consequential_error_count": 4,
-      "mean_score": 37.5,
-      "sd_score": 41.0,
-      "median_elapsed_ms": 7368.76,
-      "median_peak_ram_mb": 2.4852
+      "exact_match_count": 7,
+      "exact_match_pct": 18.42,
+      "partial_discrepancy_count": 12,
+      "level_drift_count": 9,
+      "crash_count": 19,
+      "consequential_error_count": 3,
+      "mean_score": 33.55,
+      "sd_score": 40.8,
+      "median_elapsed_ms": 4913.12,
+      "median_peak_ram_mb": 2.4845
     },
     "L1": {
       "n_pipelines": 38,
-      "exact_match_count": 15,
-      "exact_match_pct": 39.47,
-      "partial_discrepancy_count": 12,
-      "level_drift_count": 11,
-      "crash_count": 11,
-      "consequential_error_count": 4,
-      "mean_score": 51.97,
-      "sd_score": 44.03,
-      "median_elapsed_ms": 7612.48,
-      "median_peak_ram_mb": 2.4863
+      "exact_match_count": 14,
+      "exact_match_pct": 36.84,
+      "partial_discrepancy_count": 10,
+      "level_drift_count": 9,
+      "crash_count": 14,
+      "consequential_error_count": 3,
+      "mean_score": 48.68,
+      "sd_score": 45.38,
+      "median_elapsed_ms": 7639.69,
+      "median_peak_ram_mb": 2.4855
     },
     "L2": {
       "n_pipelines": 38,
       "exact_match_count": 21,
       "exact_match_pct": 55.26,
-      "partial_discrepancy_count": 8,
-      "level_drift_count": 9,
-      "crash_count": 9,
-      "consequential_error_count": 4,
-      "mean_score": 60.53,
-      "sd_score": 45.26,
-      "median_elapsed_ms": 8019.14,
-      "median_peak_ram_mb": 2.4859
+      "partial_discrepancy_count": 6,
+      "level_drift_count": 7,
+      "crash_count": 11,
+      "consequential_error_count": 3,
+      "mean_score": 59.21,
+      "sd_score": 46.65,
+      "median_elapsed_ms": 7803.5,
+      "median_peak_ram_mb": 2.4862
     },
     "L3": {
       "n_pipelines": 38,
@@ -129,8 +129,8 @@
       "consequential_error_count": 3,
       "mean_score": 81.58,
       "sd_score": 34.23,
-      "median_elapsed_ms": 184.85,
-      "median_peak_ram_mb": 1.209
+      "median_elapsed_ms": 181.91,
+      "median_peak_ram_mb": 1.2108
     },
     "L4": {
       "n_pipelines": 38,
@@ -142,49 +142,49 @@
       "consequential_error_count": 0,
       "mean_score": 93.42,
       "sd_score": 23.74,
-      "median_elapsed_ms": 183.62,
-      "median_peak_ram_mb": 1.2086
+      "median_elapsed_ms": 190.75,
+      "median_peak_ram_mb": 1.209
     }
   },
   "all_50_summary": {
     "L0": {
       "n_pipelines": 50,
-      "exact_match_count": 9,
-      "exact_match_pct": 18.0,
-      "partial_discrepancy_count": 18,
-      "level_drift_count": 15,
-      "crash_count": 23,
-      "consequential_error_count": 5,
-      "mean_score": 34.0,
-      "sd_score": 39.69,
-      "median_elapsed_ms": 2306.9,
-      "median_peak_ram_mb": 2.4188
+      "exact_match_count": 8,
+      "exact_match_pct": 16.0,
+      "partial_discrepancy_count": 15,
+      "level_drift_count": 12,
+      "crash_count": 27,
+      "consequential_error_count": 4,
+      "mean_score": 30.5,
+      "sd_score": 39.54,
+      "median_elapsed_ms": 1607.65,
+      "median_peak_ram_mb": 1.7768
     },
     "L1": {
       "n_pipelines": 50,
-      "exact_match_count": 19,
-      "exact_match_pct": 38.0,
-      "partial_discrepancy_count": 16,
-      "level_drift_count": 15,
-      "crash_count": 15,
-      "consequential_error_count": 5,
-      "mean_score": 51.0,
-      "sd_score": 43.73,
-      "median_elapsed_ms": 7627.39,
-      "median_peak_ram_mb": 2.4863
+      "exact_match_count": 18,
+      "exact_match_pct": 36.0,
+      "partial_discrepancy_count": 13,
+      "level_drift_count": 12,
+      "crash_count": 19,
+      "consequential_error_count": 4,
+      "mean_score": 48.0,
+      "sd_score": 45.13,
+      "median_elapsed_ms": 7639.69,
+      "median_peak_ram_mb": 2.4856
     },
     "L2": {
       "n_pipelines": 50,
       "exact_match_count": 27,
       "exact_match_pct": 54.0,
-      "partial_discrepancy_count": 11,
-      "level_drift_count": 12,
-      "crash_count": 12,
-      "consequential_error_count": 5,
-      "mean_score": 60.0,
-      "sd_score": 44.89,
-      "median_elapsed_ms": 7872.23,
-      "median_peak_ram_mb": 2.486
+      "partial_discrepancy_count": 8,
+      "level_drift_count": 9,
+      "crash_count": 15,
+      "consequential_error_count": 4,
+      "mean_score": 58.5,
+      "sd_score": 46.46,
+      "median_elapsed_ms": 7775.94,
+      "median_peak_ram_mb": 2.4865
     },
     "L3": {
       "n_pipelines": 50,
@@ -196,8 +196,8 @@
       "consequential_error_count": 4,
       "mean_score": 81.5,
       "sd_score": 34.19,
-      "median_elapsed_ms": 182.28,
-      "median_peak_ram_mb": 1.2093
+      "median_elapsed_ms": 181.91,
+      "median_peak_ram_mb": 1.2102
     },
     "L4": {
       "n_pipelines": 50,
@@ -209,8 +209,8 @@
       "consequential_error_count": 0,
       "mean_score": 93.0,
       "sd_score": 24.76,
-      "median_elapsed_ms": 183.62,
-      "median_peak_ram_mb": 1.2088
+      "median_elapsed_ms": 187.29,
+      "median_peak_ram_mb": 1.2091
     }
   },
   "by_failure_class": {
@@ -243,8 +243,8 @@
     "Compute / Memory": {
       "count": 7,
       "exact_by_layer": {
-        "L0": 2,
-        "L1": 2,
+        "L0": 1,
+        "L1": 1,
         "L2": 1,
         "L3": 7,
         "L4": 7
@@ -306,5 +306,6 @@
       "crashes_at_L3": 0
     }
   },
-  "note_on_T45": "T45 isolates a pure 0.5x half-spread scaling error; annualized % change is scale-invariant (0.00% beta diff) while raw level drops -50.0%."
+  "note_on_T45": "T45 isolates a pure 0.5x half-spread scaling error; annualized % change is scale-invariant (0.00% beta diff) while raw level drops -50.0%.",
+  "note_on_T32_T37": "T32 executes 1,660,274 real comparisons and completes within 30s safety cap on L0-L2; T37 exits 124 (WorkBudgetExceeded) deterministically after 250,000,000 real scanned elements on L0-L2 (machine-speed independent)."
 }

@@ -1,272 +1,270 @@
 ====================================================================================================
-V3.0 BLIND-CONTEXT 50-SCENARIO x 5-LAYER EXECUTION LOG (NO resolved_at_layer DISPATCH)
-Timestamp (UTC): 2026-12-27T16:13:39.987762+00:00
-Environment: Python 3.12.16 | numpy 2.5.5 | pandas 3.1.2 | scipy 1.18.1 | pyarrow 27.0.0
+V3.1 EXPLORATORY PILOT 50-SCENARIO x 5-LAYER LOG (T07/T32-T37 RERUN WITH DETERMINISTIC CAPS)
 ====================================================================================================
 
 --- LAYER L0 ---
-T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=10582.60 | ram= 2.898MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=1 | score=  0 | ms=   0.18 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: C:\Users\FinanceLab\Dropbox\fincap\data\SX5E_200712.csv.gz
-T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  34.90 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
-T04 | baseline_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.10 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
-T05 | baseline_12 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.14 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: data/intermediate/SX5E_200712.csv.gz
-T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1047.73 | ram= 1.199MB | b=+13.5106 se=0.4979 (dB=161.88% dL=100.0%) | err=NONE
-T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 697.53 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): numpy._core._exceptions._
-T08 | baseline_12 | H4      | Software / Version | exit=0 | score= 75 | ms=7610.92 | ram= 2.499MB | b=-4.9818 se=0.4559 (dB=0.33% dL=0.1874%) | err=NONE
-T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=10580.61 | ram= 2.498MB | b=+10.2351 se=2.6275 (dB=284.37% dL=16.6667%) | err=NONE
-T10 | baseline_12 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.23 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: /Users/phd_student/Desktop/eurex_raw/SX5E_200912.csv.gz
-T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=9991.66 | ram= 2.498MB | b=+19.8449 se=8.9261 (dB=200.00% dL=200.0%) | err=NONE
-T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-lic
-T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7586.11 | ram= 2.495MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=8839.23 | ram= 2.498MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=8117.55 | ram= 2.493MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7964.39 | ram= 2.483MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=9552.71 | ram= 2.485MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T18 | extended_38 | H1      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.17 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: data\raw\SX5E_200712.csv.gz
+T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=11335.38 | ram= 2.895MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=1 | score=  0 | ms=   0.31 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: C:\Users\FinanceLab\Dropbox\fincap\data\SX5E_200712.csv.gz
+T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  35.42 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | baseline_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.20 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
+T05 | baseline_12 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.19 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: data/intermediate/SX5E_200712.csv.gz
+T06 | baseline_12 | H3      | Data / Schema      | exit=1 | score=  0 | ms=1093.02 | ram= 1.200MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 678.43 | ram= 0.072MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T08 | baseline_12 | H4      | Software / Version | exit=0 | score= 75 | ms=9755.55 | ram= 2.498MB | b=-4.9818 se=0.4559 (dB=0.3252% dL=0.1874%) | err=NONE
+T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=8815.36 | ram= 2.499MB | b=+10.2351 se=2.6275 (dB=284.3652% dL=16.6667%) | err=NONE
+T10 | baseline_12 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.16 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: /Users/phd_student/Desktop/eurex_raw/SX5E_200912.csv.gz
+T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=10263.29 | ram= 2.500MB | b=+19.8449 se=8.9261 (dB=200.0% dL=200.0%) | err=NONE
+T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-licensed Bloo
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7675.60 | ram= 2.497MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=8841.54 | ram= 2.499MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=7777.57 | ram= 2.492MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7464.86 | ram= 2.484MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=9957.25 | ram= 2.485MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.21 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: data\raw\SX5E_200712.csv.gz
 T19 | extended_38 | H2      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.23 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: /home/antigravity/fincap-reproducibility-audit/data/raw/SX5E_200912.csv
-T20 | extended_38 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=  34.46 | ram= 2.354MB | NO OUTPUT | err=KeyError: 'ACCOUNT_ROLE'
-T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score= 75 | ms=9949.43 | ram= 2.495MB | b=+1.9988 se=0.1456 (dB=0.00% dL=0.0%) | err=NONE
-T22 | extended_38 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.42 | ram= 0.003MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/fincap-reproducibility-audit/
-T23 | extended_38 | H6      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.09 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: ../data/raw/SX5E_200712.csv.gz
-T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score= 50 | ms=9872.42 | ram= 2.669MB | b=+2.0000 se=0.1000 (dB=0.06% dL=0.0%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=  34.06 | ram= 2.354MB | NO OUTPUT | err=KeyError: 'ACCOUNT_ROLE'
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score= 75 | ms=12356.64 | ram= 2.494MB | b=+1.9988 se=0.1371 (dB=0.0% dL=0.0%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.40 | ram= 0.003MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/fincap-reproducibility-audit/data/temp_
+T23 | extended_38 | H6      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.14 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: ../data/raw/SX5E_200712.csv.gz
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score= 50 | ms=10387.28 | ram= 2.670MB | b=+2.0000 se=0.1000 (dB=0.059% dL=0.0%) | err=NONE
 T25 | extended_38 | H1      | Software / Version | exit=1 | score=  0 | ms=   0.07 | ram= 0.002MB | NO OUTPUT | err=AttributeError: module 'numpy' has no attribute 'float'.
-`np.float` was a deprecated alias for the bu
-T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.41 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
-T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms=8725.12 | ram= 2.486MB | b=+5.1592 se=0.2151 (dB=0.00% dL=0.0%) | err=NONE
-T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms=7589.62 | ram= 2.485MB | b=-5.1572 se=0.4637 (dB=3.19% dL=0.0283%) | err=NONE
-T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 75 | ms=9273.46 | ram= 2.495MB | b=+1.9988 se=0.1487 (dB=0.00% dL=0.0%) | err=NONE
-T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.83 | ram= 0.013MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
-T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms=10187.49 | ram= 2.697MB | b=+1.9986 se=0.1180 (dB=0.01% dL=0.0009%) | err=NONE
-T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=8952.29 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=1182.94 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2015.71 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic
-T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms= 603.74 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=1109.20 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): pandas.errors.ParserError
-T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms=8643.55 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  38.05 | ram= 1.046MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
-T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.75 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_
-T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=2598.10 | ram= 2.573MB | b=+18.1818 se=0.0000 (dB=463.78% dL=98.8386%) | err=NONE
-T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms= 872.37 | ram= 1.078MB | b=+1.3423 se=0.0000 (dB=49.59% dL=16.4861%) | err=NONE
-T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex
-T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third
-T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10531.19 | ram= 2.667MB | b=+1.4953 se=0.2646 (dB=25.19% dL=15.5143%) | err=NONE
-T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7544.32 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=50.0%) | err=NONE
-T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=9059.92 | ram= 2.487MB | b=+4.3981 se=0.1333 (dB=14.75% dL=3.9501%) | err=NONE
-T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=7456.03 | ram= 2.501MB | b=-4.4683 se=0.5846 (dB=10.60% dL=3.9223%) | err=NONE
-T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7281.50 | ram= 2.501MB | b=-2.1440 se=0.0833 (dB=180.52% dL=24.1983%) | err=NONE
-T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9375.24 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.98% dL=6.2919%) | err=NONE
-T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=8918.93 | ram= 2.486MB | b=-7.9558 se=25.0113 (dB=59.91% dL=767.5761%) | err=NONE
-Layer L0 summary: 9/50 exact (pct metric), 18 silent drift, 23 crashes
+`np.float` was a deprecated alias for the builtin `flo
+T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.60 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
+T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms=8999.86 | ram= 2.487MB | b=+5.1592 se=0.2151 (dB=0.0% dL=0.0%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms=7493.28 | ram= 2.486MB | b=-5.1572 se=0.4637 (dB=3.1851% dL=0.0283%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 75 | ms=9510.72 | ram= 2.495MB | b=+1.9988 se=0.1345 (dB=0.0% dL=0.0%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.68 | ram= 0.013MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
+T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms=12147.78 | ram= 2.696MB | b=+1.9986 se=0.1180 (dB=0.0115% dL=0.0009%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=9729.35 | ram= 2.715MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=1202.55 | ram= 0.071MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): MemoryError
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2012.76 | ram= 0.071MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic rows)
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms= 819.15 | ram= 0.071MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms= 934.98 | ram= 0.071MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): pyarrow.lib.ArrowMemoryError: real
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=1082.11 | ram= 0.071MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (1024 MB RLIMIT_AS, 30.0s timeout): WorkBudgetExceeded: T37_linear_sc
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  35.63 | ram= 1.046MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.64 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_ID', 'TRAD
+T40 | extended_38 | H4      | Data / Schema      | exit=1 | score=  0 | ms=2361.39 | ram= 2.574MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T41 | extended_38 | H5      | Data / Schema      | exit=1 | score=  0 | ms=  92.35 | ram= 1.055MB | NO OUTPUT | err=ValueError: No rows matched EXPIRATION == 200912 in year 2009
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex order-boo
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third-party Ref
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10764.63 | ram= 2.667MB | b=+1.4953 se=0.2646 (dB=25.1908% dL=15.5143%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7618.03 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.0% dL=50.0%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=9126.39 | ram= 2.486MB | b=+4.3981 se=0.1333 (dB=14.7524% dL=3.9501%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=7547.82 | ram= 2.501MB | b=-4.4683 se=0.5846 (dB=10.5979% dL=3.9223%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7965.28 | ram= 2.500MB | b=-2.1440 se=0.0833 (dB=180.5164% dL=24.1983%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9625.95 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.9782% dL=6.2919%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9412.99 | ram= 2.486MB | b=-7.9558 se=25.0113 (dB=59.9103% dL=767.5761%) | err=NONE
+Layer L0 summary: 8/50 exact (pct metric), 15 silent drift, 27 crashes
 
 --- LAYER L1 ---
-T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=10259.96 | ram= 2.669MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=8844.60 | ram= 2.495MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  36.41 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
-T04 | baseline_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.27 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
-T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=8903.28 | ram= 2.487MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1053.58 | ram= 1.191MB | b=+13.5106 se=0.4979 (dB=161.88% dL=100.0%) | err=NONE
-T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 771.22 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): numpy._core._exceptions._
-T08 | baseline_12 | H4      | Software / Version | exit=0 | score= 75 | ms=7587.11 | ram= 2.486MB | b=-4.9818 se=0.4559 (dB=0.33% dL=0.1874%) | err=NONE
-T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=8745.24 | ram= 2.486MB | b=+10.2351 se=2.6275 (dB=284.37% dL=16.6667%) | err=NONE
-T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=9112.23 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=9802.25 | ram= 2.487MB | b=+19.8449 se=8.9261 (dB=200.00% dL=200.0%) | err=NONE
-T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-lic
-T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7470.12 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=8970.71 | ram= 2.486MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=7706.61 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7200.17 | ram= 2.485MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=9226.07 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=9981.37 | ram= 2.669MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=7316.01 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=8796.75 | ram= 2.495MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=9664.86 | ram= 2.495MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7163.41 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=9474.75 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10085.67 | ram= 2.665MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T25 | extended_38 | H1      | Software / Version | exit=1 | score=  0 | ms=   0.09 | ram= 0.002MB | NO OUTPUT | err=AttributeError: module 'numpy' has no attribute 'float'.
-`np.float` was a deprecated alias for the bu
-T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.46 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
-T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms=10530.56 | ram= 2.486MB | b=+5.1592 se=0.2151 (dB=0.00% dL=0.0%) | err=NONE
-T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms=7557.29 | ram= 2.486MB | b=-5.1572 se=0.4637 (dB=3.19% dL=0.0283%) | err=NONE
-T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 50 | ms=9085.51 | ram= 2.487MB | b=+1.9988 se=0.1238 (dB=0.00% dL=0.0%) | err=NONE
-T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.48 | ram= 0.003MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
-T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms=9932.98 | ram= 2.687MB | b=+1.9986 se=0.1180 (dB=0.01% dL=0.0009%) | err=NONE
-T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=8032.95 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms= 833.51 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2015.03 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic
-T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms= 453.68 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms= 751.40 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): pandas.errors.ParserError
-T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms=8358.53 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  35.95 | ram= 1.047MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
-T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.61 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_
-T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=2489.58 | ram= 2.567MB | b=+18.1818 se=0.0000 (dB=463.78% dL=98.8386%) | err=NONE
-T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms= 881.51 | ram= 1.075MB | b=+1.3423 se=0.0000 (dB=49.59% dL=16.4861%) | err=NONE
-T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex
-T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third
-T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10000.31 | ram= 2.658MB | b=+1.4953 se=0.2646 (dB=25.19% dL=15.5143%) | err=NONE
-T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7385.80 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=50.0%) | err=NONE
-T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=8873.64 | ram= 2.487MB | b=+4.3981 se=0.1333 (dB=14.75% dL=3.9501%) | err=NONE
-T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=7667.66 | ram= 2.502MB | b=-4.4683 se=0.5846 (dB=10.60% dL=3.9223%) | err=NONE
-T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7670.63 | ram= 2.501MB | b=-2.1440 se=0.0833 (dB=180.52% dL=24.1983%) | err=NONE
-T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=10180.42 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.98% dL=6.2919%) | err=NONE
-T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9328.23 | ram= 2.487MB | b=-7.9558 se=25.0113 (dB=59.91% dL=767.5761%) | err=NONE
-Layer L1 summary: 19/50 exact (pct metric), 16 silent drift, 15 crashes
+T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=11416.41 | ram= 2.899MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=11158.65 | ram= 2.509MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  39.81 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | baseline_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.47 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
+T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=9170.54 | ram= 2.502MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T06 | baseline_12 | H3      | Data / Schema      | exit=1 | score=  0 | ms=1052.76 | ram= 1.200MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 698.52 | ram= 0.071MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T08 | baseline_12 | H4      | Software / Version | exit=0 | score= 75 | ms=7942.71 | ram= 2.497MB | b=-4.9818 se=0.4559 (dB=0.3252% dL=0.1874%) | err=NONE
+T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=8755.88 | ram= 2.498MB | b=+10.2351 se=2.6275 (dB=284.3652% dL=16.6667%) | err=NONE
+T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7478.54 | ram= 2.496MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=9963.38 | ram= 2.493MB | b=+19.8449 se=8.9261 (dB=200.0% dL=200.0%) | err=NONE
+T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-licensed Bloo
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7890.51 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=9254.51 | ram= 2.485MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=10311.97 | ram= 2.485MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7659.14 | ram= 2.485MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=9886.26 | ram= 2.486MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10221.18 | ram= 2.670MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=7598.53 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=10456.13 | ram= 2.495MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=10044.64 | ram= 2.495MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7371.47 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=10132.69 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10447.87 | ram= 2.669MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=1 | score=  0 | ms=   0.08 | ram= 0.002MB | NO OUTPUT | err=AttributeError: module 'numpy' has no attribute 'float'.
+`np.float` was a deprecated alias for the builtin `flo
+T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.44 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
+T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms=9205.59 | ram= 2.486MB | b=+5.1592 se=0.2151 (dB=0.0% dL=0.0%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms=7568.95 | ram= 2.485MB | b=-5.1572 se=0.4637 (dB=3.1851% dL=0.0283%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 75 | ms=10015.01 | ram= 2.495MB | b=+1.9988 se=0.1293 (dB=0.0% dL=0.0%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.67 | ram= 0.013MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
+T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms=10443.60 | ram= 2.697MB | b=+1.9986 se=0.1180 (dB=0.0115% dL=0.0009%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=9247.06 | ram= 2.499MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms= 906.59 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): MemoryError
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2016.49 | ram= 0.070MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic rows)
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms= 757.01 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms= 896.97 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): pyarrow.lib.ArrowMemoryError: real
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=1047.22 | ram= 0.070MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (1024 MB RLIMIT_AS, 30.0s timeout): WorkBudgetExceeded: T37_linear_sc
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  36.06 | ram= 1.047MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.74 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_ID', 'TRAD
+T40 | extended_38 | H4      | Data / Schema      | exit=1 | score=  0 | ms=2278.24 | ram= 2.574MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T41 | extended_38 | H5      | Data / Schema      | exit=1 | score=  0 | ms=  86.10 | ram= 1.055MB | NO OUTPUT | err=ValueError: No rows matched EXPIRATION == 200912 in year 2009
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex order-boo
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third-party Ref
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10228.48 | ram= 2.667MB | b=+1.4953 se=0.2646 (dB=25.1908% dL=15.5143%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7620.25 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.0% dL=50.0%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=9987.75 | ram= 2.487MB | b=+4.3981 se=0.1333 (dB=14.7524% dL=3.9501%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=8569.50 | ram= 2.501MB | b=-4.4683 se=0.5846 (dB=10.5979% dL=3.9223%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7329.60 | ram= 2.501MB | b=-2.1440 se=0.0833 (dB=180.5164% dL=24.1983%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=10499.15 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.9782% dL=6.2919%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9352.28 | ram= 2.486MB | b=-7.9558 se=25.0113 (dB=59.9103% dL=767.5761%) | err=NONE
+Layer L1 summary: 18/50 exact (pct metric), 13 silent drift, 19 crashes
 
 --- LAYER L2 ---
-T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=11034.16 | ram= 2.661MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=9696.69 | ram= 2.487MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  47.92 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
-T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms=7277.18 | ram= 2.493MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=9137.11 | ram= 2.487MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1084.21 | ram= 1.190MB | b=+13.5106 se=0.4979 (dB=161.88% dL=100.0%) | err=NONE
-T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 766.64 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): numpy._core._exceptions._
-T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms=7656.17 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=9510.51 | ram= 2.487MB | b=+10.2351 se=2.6275 (dB=284.37% dL=16.6667%) | err=NONE
-T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7378.33 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=9774.67 | ram= 2.487MB | b=+19.8449 se=8.9261 (dB=200.00% dL=200.0%) | err=NONE
-T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-lic
-T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7410.45 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=8923.48 | ram= 2.487MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=7590.96 | ram= 2.485MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7754.11 | ram= 2.485MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=10717.31 | ram= 2.486MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=11188.12 | ram= 2.661MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=10143.84 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=9913.06 | ram= 2.494MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=10009.58 | ram= 2.487MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7523.60 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=9550.15 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10649.40 | ram= 2.660MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=9546.36 | ram= 2.661MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms=7797.03 | ram= 2.487MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms=8955.93 | ram= 2.486MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms=8090.85 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms=10454.87 | ram= 2.486MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms=10309.27 | ram= 2.488MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=11100.03 | ram= 2.661MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=9397.06 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=1347.39 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2014.49 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic
-T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms= 693.01 | ram= 0.059MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 2.5s timeout): MemoryError
-T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=1109.82 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (384 MB RLIMIT_AS, 2.5s timeout): pandas.errors.ParserError
-T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=2022.84 | ram= 0.059MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T37_linear_scan, 192k synthetic rows)
-T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  37.44 | ram= 1.047MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
-T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.66 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_
-T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=2852.96 | ram= 2.567MB | b=+18.1818 se=0.0000 (dB=463.78% dL=98.8386%) | err=NONE
-T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms= 942.22 | ram= 1.076MB | b=+1.3423 se=0.0000 (dB=49.59% dL=16.4861%) | err=NONE
-T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex
-T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third
-T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10909.24 | ram= 2.658MB | b=+1.4953 se=0.2646 (dB=25.19% dL=15.5143%) | err=NONE
-T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7725.92 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.00% dL=50.0%) | err=NONE
-T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=9816.43 | ram= 2.486MB | b=+4.3981 se=0.1333 (dB=14.75% dL=3.9501%) | err=NONE
-T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=7947.43 | ram= 2.501MB | b=-4.4683 se=0.5846 (dB=10.60% dL=3.9223%) | err=NONE
-T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7541.47 | ram= 2.501MB | b=-2.1440 se=0.0833 (dB=180.52% dL=24.1983%) | err=NONE
-T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=10051.62 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.98% dL=6.2919%) | err=NONE
-T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9144.25 | ram= 2.487MB | b=-7.9558 se=25.0113 (dB=59.91% dL=767.5761%) | err=NONE
-Layer L2 summary: 27/50 exact (pct metric), 11 silent drift, 12 crashes
+T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms=13016.47 | ram= 2.898MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=9744.87 | ram= 2.509MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T03 | baseline_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  41.68 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms=7491.27 | ram= 2.516MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=8977.49 | ram= 2.501MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T06 | baseline_12 | H3      | Data / Schema      | exit=1 | score=  0 | ms=1044.44 | ram= 1.200MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T07 | baseline_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms= 689.41 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms=7597.68 | ram= 2.496MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=8822.40 | ram= 2.499MB | b=+10.2351 se=2.6275 (dB=284.3652% dL=16.6667%) | err=NONE
+T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7542.32 | ram= 2.492MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms=9709.81 | ram= 2.485MB | b=+19.8449 se=8.9261 (dB=200.0% dL=200.0%) | err=NONE
+T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-licensed Bloo
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=7821.38 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=11679.93 | ram= 2.486MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=7736.12 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=7314.04 | ram= 2.485MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=9479.07 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10115.16 | ram= 2.670MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=9237.91 | ram= 2.486MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=8892.16 | ram= 2.494MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=9946.34 | ram= 2.495MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=7760.55 | ram= 2.486MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=9863.86 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=10241.39 | ram= 2.670MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=9616.04 | ram= 2.669MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms=7766.27 | ram= 2.487MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms=8829.09 | ram= 2.486MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms=7687.76 | ram= 2.486MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms=9750.54 | ram= 2.495MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms=9075.08 | ram= 2.487MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=10294.04 | ram= 2.670MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms=9373.83 | ram= 2.500MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms= 955.42 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): MemoryError
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=2016.31 | ram= 0.070MB | NO OUTPUT | err=TimeoutError: Real subprocess killed after 2.0s timeout (T34_repeated_csv_bootstrap, 192k synthetic rows)
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms=1188.61 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (256 MB RLIMIT_AS, 30.0s timeout): numpy._core._exceptions._ArrayMemo
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=1286.79 | ram= 0.070MB | NO OUTPUT | err=MemoryError: Real OS-capped subprocess (384 MB RLIMIT_AS, 30.0s timeout): pyarrow.lib.ArrowMemoryError: real
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=1151.16 | ram= 0.070MB | NO OUTPUT | err=TimeoutError: Real OS-capped subprocess (1024 MB RLIMIT_AS, 30.0s timeout): WorkBudgetExceeded: T37_linear_sc
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  41.43 | ram= 1.047MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.64 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after header split; got ['DATETIME', 'EXPIRATION', 'BUY_SELL_ID', 'TRAD
+T40 | extended_38 | H4      | Data / Schema      | exit=1 | score=  0 | ms=2333.22 | ram= 2.574MB | NO OUTPUT | err=ValueError: Mean of values is zero or near-zero (0.0); percentage change undefined.
+T41 | extended_38 | H5      | Data / Schema      | exit=1 | score=  0 | ms=  92.21 | ram= 1.055MB | NO OUTPUT | err=ValueError: No rows matched EXPIRATION == 200912 in year 2009
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.06 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex order-boo
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third-party Ref
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms=10531.24 | ram= 2.667MB | b=+1.4953 se=0.2646 (dB=25.1908% dL=15.5143%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms=7785.62 | ram= 2.485MB | b=-4.9876 se=0.3265 (dB=0.0% dL=50.0%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=8758.40 | ram= 2.487MB | b=+4.3981 se=0.1333 (dB=14.7524% dL=3.9501%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms=7281.45 | ram= 2.500MB | b=-4.4683 se=0.5846 (dB=10.5979% dL=3.9223%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=7363.72 | ram= 2.501MB | b=-2.1440 se=0.0833 (dB=180.5164% dL=24.1983%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=10008.59 | ram= 2.547MB | b=-15.0864 se=11.3399 (dB=23.9782% dL=6.2919%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms=9049.26 | ram= 2.486MB | b=-7.9558 se=25.0113 (dB=59.9103% dL=767.5761%) | err=NONE
+Layer L2 summary: 27/50 exact (pct metric), 8 silent drift, 15 crashes
 
 --- LAYER L3 ---
-T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 352.17 | ram= 1.413MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 444.53 | ram= 1.213MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T03 | baseline_12 | H2      | Data / Schema      | exit=0 | score=100 | ms=1007.17 | ram= 2.048MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms= 183.37 | ram= 1.212MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 128.46 | ram= 1.208MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=8477.23 | ram= 2.760MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T07 | baseline_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms=3215.40 | ram= 5.254MB | b=-4.9980 se=0.4940 (dB=0.00% dL=None%) | err=NONE
-T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms= 181.18 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms= 100.37 | ram= 1.195MB | b=+10.2351 se=2.6275 (dB=284.37% dL=16.6667%) | err=NONE
-T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  83.72 | ram= 1.206MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 156.75 | ram= 1.210MB | b=+19.8449 se=8.9261 (dB=200.00% dL=200.0%) | err=NONE
-T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-lic
-T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 175.22 | ram= 1.188MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms= 100.39 | ram= 1.209MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 174.56 | ram= 1.208MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  82.94 | ram= 1.202MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 158.95 | ram= 1.202MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 288.81 | ram= 1.385MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 172.00 | ram= 1.188MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 775.31 | ram= 2.048MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 390.75 | ram= 1.206MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  82.73 | ram= 1.204MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 163.81 | ram= 1.209MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 291.27 | ram= 1.379MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 295.07 | ram= 1.380MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 169.74 | ram= 1.196MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms=  99.79 | ram= 1.211MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 178.87 | ram= 1.202MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 395.28 | ram= 1.205MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 160.26 | ram= 1.214MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 293.53 | ram= 1.384MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 170.00 | ram= 1.208MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms= 103.39 | ram= 1.202MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 424.56 | ram= 1.209MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 168.35 | ram= 1.195MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 310.14 | ram= 1.384MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 190.83 | ram= 1.195MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms= 981.99 | ram= 2.048MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 192.32 | ram= 1.228MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms=10839.51 | ram= 3.145MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 50 | ms=9638.58 | ram= 3.207MB | b=+2.6756 se=0.1297 (dB=0.48% dL=0.1594%) | err=NONE
-T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex
-T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third
-T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 294.89 | ram= 1.375MB | b=+1.4953 se=0.2646 (dB=25.19% dL=15.5143%) | err=NONE
-T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms= 211.04 | ram= 1.210MB | b=-4.9876 se=0.3265 (dB=0.00% dL=50.0%) | err=NONE
-T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms= 137.79 | ram= 1.202MB | b=+4.3981 se=0.1333 (dB=14.75% dL=3.9501%) | err=NONE
-T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 232.94 | ram= 1.211MB | b=-4.4683 se=0.5846 (dB=10.60% dL=3.9223%) | err=NONE
-T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms= 101.66 | ram= 1.224MB | b=-2.1440 se=0.0833 (dB=180.52% dL=24.1983%) | err=NONE
-T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 211.04 | ram= 1.275MB | b=-15.0864 se=11.3399 (dB=23.98% dL=6.2919%) | err=NONE
-T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 200.17 | ram= 1.202MB | b=-7.9558 se=25.0113 (dB=59.91% dL=767.5761%) | err=NONE
+T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 311.74 | ram= 1.435MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 445.72 | ram= 1.205MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T03 | baseline_12 | H2      | Data / Schema      | exit=0 | score=100 | ms=1027.14 | ram= 2.245MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms= 173.11 | ram= 1.207MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 101.87 | ram= 1.208MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=10580.96 | ram= 2.778MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T07 | baseline_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms=3094.71 | ram= 5.299MB | b=-4.9980 se=0.4940 (dB=0.0% dL=None%) | err=NONE
+T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms= 183.55 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms= 101.05 | ram= 1.196MB | b=+10.2351 se=2.6275 (dB=284.3652% dL=16.6667%) | err=NONE
+T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  86.56 | ram= 1.207MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 160.41 | ram= 1.210MB | b=+19.8449 se=8.9261 (dB=200.0% dL=200.0%) | err=NONE
+T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-licensed Bloo
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 193.53 | ram= 1.188MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms= 148.28 | ram= 1.211MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 180.91 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  87.47 | ram= 1.202MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 161.94 | ram= 1.203MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 315.30 | ram= 1.379MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 195.60 | ram= 1.195MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 838.35 | ram= 2.049MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 414.27 | ram= 1.206MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  86.48 | ram= 1.211MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 174.25 | ram= 1.203MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 318.28 | ram= 1.385MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 385.95 | ram= 1.371MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 182.92 | ram= 1.209MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms= 111.18 | ram= 1.210MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 194.59 | ram= 1.188MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 431.02 | ram= 1.211MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 166.08 | ram= 1.204MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 301.42 | ram= 1.386MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 166.95 | ram= 1.239MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms=  97.89 | ram= 1.213MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 376.82 | ram= 1.208MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 152.66 | ram= 1.214MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 287.82 | ram= 1.379MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 190.54 | ram= 1.208MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms= 999.73 | ram= 2.049MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 186.23 | ram= 1.213MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms=10574.72 | ram= 3.160MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 50 | ms=7305.08 | ram= 3.216MB | b=+2.6756 se=0.1297 (dB=0.4791% dL=0.1594%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex order-boo
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third-party Ref
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 292.84 | ram= 1.379MB | b=+1.4953 se=0.2646 (dB=25.1908% dL=15.5143%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms= 179.01 | ram= 1.208MB | b=-4.9876 se=0.3265 (dB=0.0% dL=50.0%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms= 104.06 | ram= 1.203MB | b=+4.3981 se=0.1333 (dB=14.7524% dL=3.9501%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 170.88 | ram= 1.215MB | b=-4.4683 se=0.5846 (dB=10.5979% dL=3.9223%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  84.16 | ram= 1.226MB | b=-2.1440 se=0.0833 (dB=180.5164% dL=24.1983%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 158.03 | ram= 1.270MB | b=-15.0864 se=11.3399 (dB=23.9782% dL=6.2919%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 154.40 | ram= 1.203MB | b=-7.9558 se=25.0113 (dB=59.9103% dL=767.5761%) | err=NONE
 Layer L3 summary: 38/50 exact (pct metric), 9 silent drift, 3 crashes
 
 --- LAYER L4 (ORACLE DIAGNOSTIC — NOT BLIND) ---
-T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 407.71 | ram= 1.385MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 702.84 | ram= 1.211MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T03 | baseline_12 | H2      | Data / Schema      | exit=0 | score=100 | ms=1308.72 | ram= 2.048MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms= 329.09 | ram= 1.199MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 142.37 | ram= 1.206MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=10648.33 | ram= 2.760MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T07 | baseline_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms=3723.84 | ram= 5.252MB | b=-4.9980 se=0.4940 (dB=0.00% dL=None%) | err=NONE
-T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms= 178.92 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score=100 | ms=  85.85 | ram= 1.194MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  89.57 | ram= 1.192MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score=100 | ms= 160.63 | ram= 1.210MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-lic
-T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 175.59 | ram= 1.202MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms= 112.90 | ram= 1.196MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 184.95 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  81.09 | ram= 1.213MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 182.30 | ram= 1.203MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 311.16 | ram= 1.381MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 197.38 | ram= 1.203MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 787.88 | ram= 2.048MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 387.52 | ram= 1.206MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  84.44 | ram= 1.203MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 159.48 | ram= 1.209MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 298.64 | ram= 1.379MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 295.51 | ram= 1.380MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 190.22 | ram= 1.196MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms= 124.37 | ram= 1.211MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 202.62 | ram= 1.202MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 425.77 | ram= 1.205MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 178.64 | ram= 1.214MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 292.27 | ram= 1.384MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 174.09 | ram= 1.208MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms= 109.20 | ram= 1.202MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 438.31 | ram= 1.209MB | b=+1.9988 se=0.1397 (dB=0.00% dL=0.0%) | err=NONE
-T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 173.33 | ram= 1.195MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 329.03 | ram= 1.384MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 193.16 | ram= 1.195MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms=1076.22 | ram= 2.048MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 207.84 | ram= 1.228MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms=10578.61 | ram= 3.145MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 50 | ms=8072.64 | ram= 3.205MB | b=+2.6756 se=0.1297 (dB=0.48% dL=0.1594%) | err=NONE
-T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.06 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex
-T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third
-T44 | extended_38 | H1      | Coding Bug         | exit=0 | score=100 | ms= 295.07 | ram= 1.377MB | b=+1.9988 se=0.1179 (dB=0.00% dL=0.0%) | err=NONE
-T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms= 181.94 | ram= 1.208MB | b=-4.9876 se=0.3265 (dB=0.00% dL=0.0%) | err=NONE
-T46 | extended_38 | H3      | Coding Bug         | exit=0 | score=100 | ms= 101.31 | ram= 1.209MB | b=+5.1592 se=0.2356 (dB=0.00% dL=0.0%) | err=NONE
-T47 | extended_38 | H4      | Coding Bug         | exit=0 | score=100 | ms= 173.83 | ram= 1.195MB | b=-4.9980 se=0.4940 (dB=0.00% dL=0.0%) | err=NONE
-T48 | extended_38 | H5      | Coding Bug         | exit=0 | score=100 | ms=  81.81 | ram= 1.206MB | b=+2.6629 se=0.1034 (dB=0.00% dL=0.0%) | err=NONE
-T49 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 161.80 | ram= 1.211MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
-T50 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 161.15 | ram= 1.199MB | b=-19.8449 se=8.9261 (dB=0.00% dL=0.0%) | err=NONE
+T01 | baseline_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 368.85 | ram= 1.387MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T02 | baseline_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 403.53 | ram= 1.211MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T03 | baseline_12 | H2      | Data / Schema      | exit=0 | score=100 | ms= 851.49 | ram= 2.049MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T04 | baseline_12 | H2      | Software / Version | exit=0 | score=100 | ms= 187.02 | ram= 1.192MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T05 | baseline_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 100.94 | ram= 1.207MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T06 | baseline_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=8526.94 | ram= 2.774MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T07 | baseline_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms=2938.96 | ram= 5.298MB | b=-4.9980 se=0.4940 (dB=0.0% dL=None%) | err=NONE
+T08 | baseline_12 | H4      | Software / Version | exit=0 | score=100 | ms= 181.71 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T09 | baseline_12 | H5      | Coding Bug         | exit=0 | score=100 | ms=  87.31 | ram= 1.194MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T10 | baseline_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  99.33 | ram= 1.192MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T11 | baseline_12 | H6      | Coding Bug         | exit=0 | score=100 | ms= 159.27 | ram= 1.210MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T12 | baseline_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.06 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (bbg_sx5e_settlement_2007_2018.parquet): Vendor-licensed Bloo
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 209.61 | ram= 1.202MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms= 139.76 | ram= 1.196MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 247.24 | ram= 1.209MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  81.79 | ram= 1.213MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 156.26 | ram= 1.203MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 308.85 | ram= 1.381MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 193.94 | ram= 1.203MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms= 821.21 | ram= 2.049MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 402.50 | ram= 1.206MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  85.99 | ram= 1.203MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 161.51 | ram= 1.209MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 296.61 | ram= 1.379MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 298.42 | ram= 1.380MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 170.86 | ram= 1.196MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms= 101.81 | ram= 1.212MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 175.82 | ram= 1.202MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 389.51 | ram= 1.206MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 156.36 | ram= 1.215MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 288.74 | ram= 1.384MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 169.62 | ram= 1.204MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms=  96.52 | ram= 1.197MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 393.79 | ram= 1.210MB | b=+1.9988 se=0.1397 (dB=0.0% dL=0.0%) | err=NONE
+T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 149.37 | ram= 1.209MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 282.91 | ram= 1.376MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 167.86 | ram= 1.203MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms=1006.77 | ram= 2.049MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 187.55 | ram= 1.227MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms=10370.93 | ram= 3.156MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 50 | ms=8981.70 | ram= 3.214MB | b=+2.6756 se=0.1297 (dB=0.4791% dL=0.1594%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.05 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (eurex_lob_l2_2007_2018.parquet): Proprietary Eurex order-boo
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.002MB | NO OUTPUT | err=PermissionError: Missing restricted external asset (taq_sx5e_quotes_2009_2018.parquet): Licensed third-party Ref
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score=100 | ms= 509.91 | ram= 1.381MB | b=+1.9988 se=0.1179 (dB=0.0% dL=0.0%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms= 304.07 | ram= 1.214MB | b=-4.9876 se=0.3265 (dB=0.0% dL=0.0%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score=100 | ms= 104.76 | ram= 1.202MB | b=+5.1592 se=0.2356 (dB=0.0% dL=0.0%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score=100 | ms= 176.25 | ram= 1.199MB | b=-4.9980 se=0.4940 (dB=0.0% dL=0.0%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score=100 | ms= 104.64 | ram= 1.210MB | b=+2.6629 se=0.1034 (dB=0.0% dL=0.0%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 270.18 | ram= 1.208MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 270.48 | ram= 1.203MB | b=-19.8449 se=8.9261 (dB=0.0% dL=0.0%) | err=NONE
 Layer L4 summary: 46/50 exact (pct metric), 1 silent drift, 3 crashes
