@@ -1,0 +1,135 @@
+{
+  "master_seed": 20241101,
+  "years": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "trades_per_year": 8000,
+  "rows_per_year": 16000,
+  "total_rows": 192000,
+  "header_exact": "DATETIME; EXPIRATION; BUY_SELL_ID; TRADE_SIZE; MATCH_PRICE; AGGRESSOR_FLAG;ACCOUNT_ROLE; EXEC_TYPE_ID",
+  "sample_row_201812": "2018-12-03 08:00:39.400; 201812; B; 5; 3185.1; Y; A; F",
+  "contract_multiplier_eur": 10,
+  "timestamp_granularity_ms": 10,
+  "burst_tie_rate": 0.2,
+  "buyer_seller_offset_rate": 0.25,
+  "aggressor_flag_break": "blank before Nov 2009 (2007-2008 Dec files); Y/N from 2009-12 onward",
+  "timestamp_regime_change_note": "matching-engine pre-Nov 29, 2018 vs clearing-house post-Nov 29, 2018",
+  "storage_bytes": {
+    "raw_csv_gz": 1404280,
+    "sqlite_bytes": 17969152,
+    "npz_bytes": 752619,
+    "parquet_bytes": 1039515,
+    "npz_vs_raw_pct_change": -46.41,
+    "parquet_vs_raw_pct_change": -25.98,
+    "sqlite_vs_raw_pct_change": 1179.6
+  },
+  "files": [
+    {
+      "year": 2007,
+      "filename": "SX5E_200712.csv.gz",
+      "rows": 16000,
+      "size_bytes": 108944,
+      "sha256": "15c54a8880d9f4ff0595b27e836f82c4bec41c7db4b8e2f9619285de3895f5f6",
+      "aggressor_nonblank_rows": 0
+    },
+    {
+      "year": 2008,
+      "filename": "SX5E_200812.csv.gz",
+      "rows": 16000,
+      "size_bytes": 109098,
+      "sha256": "8d0d3d148acaa936a4542e58235f1ca4d599f210f221ecaa2d94362888be9d23",
+      "aggressor_nonblank_rows": 0
+    },
+    {
+      "year": 2009,
+      "filename": "SX5E_200912.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118848,
+      "sha256": "2f8c40e26c0e88ae5ee82e5e00d595d6674997fd115b430d1ff8f474b24fe5b5",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2010,
+      "filename": "SX5E_201012.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118336,
+      "sha256": "f2c62f7808a02ec802f36ccfc96b331931dcd391a3e1ee63c50838f8ad65bd72",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2011,
+      "filename": "SX5E_201112.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118530,
+      "sha256": "1c58be5aae30728d449b1c8900c624e91694559c253108ebbe3e65db766c9609",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2012,
+      "filename": "SX5E_201212.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118444,
+      "sha256": "6219af893ed12b514c36b2766e3908dbd4a63a908caa8e44d5af94a2348cd30e",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2013,
+      "filename": "SX5E_201312.csv.gz",
+      "rows": 16000,
+      "size_bytes": 119196,
+      "sha256": "a35c9b2756a5246361f402db362c9c9b426553acf72c09c65d0a82d1682a201c",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2014,
+      "filename": "SX5E_201412.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118593,
+      "sha256": "1f2185d0e50885d3ecc23826fbba473800dece7cfdc32fef7c0213fd2a84b18f",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2015,
+      "filename": "SX5E_201512.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118664,
+      "sha256": "308c3714536f522b1dde843f5746a020a0fbb0e868fffe61a59013d8c9969f80",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2016,
+      "filename": "SX5E_201612.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118569,
+      "sha256": "d92fbbe361da9e4f04fe4bb2ee9b549f3f232e7bfd847e297631c650b5fe32c2",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2017,
+      "filename": "SX5E_201712.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118739,
+      "sha256": "4a077b4d85564f966e5c938ebf998c75a862d6ee80008810ce946e2ee3cd3337",
+      "aggressor_nonblank_rows": 16000
+    },
+    {
+      "year": 2018,
+      "filename": "SX5E_201812.csv.gz",
+      "rows": 16000,
+      "size_bytes": 118319,
+      "sha256": "db8e6e2e7130791069d98127d8b8f229babb2d3943531bff2eca445b3f2cef5e",
+      "aggressor_nonblank_rows": 16000
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "trials_per_mode": 3,
+  "storage_bytes": {
+    "raw_csv_gz": 1404280,
+    "sqlite_bytes": 17969152,
+    "npz_bytes": 752619,
+    "parquet_bytes": 1039515,
+    "npz_vs_raw_pct_change": -46.41,
+    "parquet_vs_raw_pct_change": -25.98,
+    "sqlite_vs_raw_pct_change": 1179.6
+  },
+  "benchmarks": [
+    {
+      "hypothesis": "H1",
+      "mode": "gzip_csv_full",
+      "median_ms": 3808.9,
+      "mean_ms": 3912.7,
+      "min_ms": 3791.11,
+      "max_ms": 4138.1,
+      "median_peak_ram_mb": 13.832,
+      "beta": 1.9988214949420613,
+      "se": 0.1179098669512911,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H1",
+      "mode": "npz_partitioned_stream",
+      "median_ms": 327.15,
+      "mean_ms": 319.82,
+      "min_ms": 301.59,
+      "max_ms": 330.74,
+      "median_peak_ram_mb": 1.231,
+      "beta": 1.9988214949420613,
+      "se": 0.1179098669512911,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H1",
+      "mode": "parquet_partitioned_stream",
+      "median_ms": 285.57,
+      "mean_ms": 307.29,
+      "min_ms": 282.7,
+      "max_ms": 353.59,
+      "median_peak_ram_mb": 0.235,
+      "beta": 1.9988214949420613,
+      "se": 0.1179098669512911,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H3",
+      "mode": "gzip_csv_full",
+      "median_ms": 3756.72,
+      "mean_ms": 3807.51,
+      "min_ms": 3655.91,
+      "max_ms": 4009.9,
+      "median_peak_ram_mb": 13.831,
+      "beta": 5.159161061996493,
+      "se": 0.2356146803169765,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H3",
+      "mode": "sqlite_full_scan",
+      "median_ms": 780.2,
+      "mean_ms": 857.25,
+      "min_ms": 772.14,
+      "max_ms": 1019.42,
+      "median_peak_ram_mb": 34.15,
+      "beta": 5.159161061996493,
+      "se": 0.2356146803169765,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H3",
+      "mode": "npz_partitioned_stream",
+      "median_ms": 102.75,
+      "mean_ms": 102.29,
+      "min_ms": 101.18,
+      "max_ms": 102.95,
+      "median_peak_ram_mb": 1.214,
+      "beta": 5.159161061996493,
+      "se": 0.2356146803169765,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H3",
+      "mode": "parquet_partitioned_stream",
+      "median_ms": 68.11,
+      "mean_ms": 72.07,
+      "min_ms": 66.58,
+      "max_ms": 81.52,
+      "median_peak_ram_mb": 0.107,
+      "beta": 5.159161061996493,
+      "se": 0.2356146803169765,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H4",
+      "mode": "gzip_csv_full",
+      "median_ms": 3577.14,
+      "mean_ms": 3859.92,
+      "min_ms": 3553.26,
+      "max_ms": 4449.35,
+      "median_peak_ram_mb": 11.528,
+      "beta": -4.99801278646137,
+      "se": 0.4940435088448102,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H4",
+      "mode": "sqlite_indexed_stream",
+      "median_ms": 3021.46,
+      "mean_ms": 3023.63,
+      "min_ms": 3020.07,
+      "max_ms": 3029.35,
+      "median_peak_ram_mb": 5.269,
+      "beta": -4.99801278646137,
+      "se": 0.4940435088448102,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H4",
+      "mode": "npz_partitioned_stream",
+      "median_ms": 176.13,
+      "mean_ms": 177.07,
+      "min_ms": 175.59,
+      "max_ms": 179.48,
+      "median_peak_ram_mb": 1.207,
+      "beta": -4.99801278646137,
+      "se": 0.4940435088448102,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    },
+    {
+      "hypothesis": "H4",
+      "mode": "parquet_partitioned_stream",
+      "median_ms": 765.04,
+      "mean_ms": 826.06,
+      "min_ms": 693.68,
+      "max_ms": 1019.45,
+      "median_peak_ram_mb": 1.33,
+      "beta": -4.99801278646137,
+      "se": 0.4940435088448102,
+      "max_abs_diff_beta": 0.0,
+      "max_abs_diff_se": 0.0
+    }
+  ],
+  "comparisons_vs_gzip_csv_full": {
+    "H1": {
+      "npz_speedup_x": 11.64,
+      "npz_ram_cut_pct": 91.1,
+      "parquet_speedup_x": 13.34,
+      "parquet_ram_cut_pct": 98.3
+    },
+    "H3": {
+      "npz_speedup_x": 36.56,
+      "npz_ram_cut_pct": 91.22,
+      "parquet_speedup_x": 55.16,
+      "parquet_ram_cut_pct": 99.23
+    },
+    "H4": {
+      "npz_speedup_x": 20.31,
+      "npz_ram_cut_pct": 89.53,
+      "parquet_speedup_x": 4.68,
+      "parquet_ram_cut_pct": 88.46
+    }
+  }
+}

@@ -1,0 +1,19 @@
+==========================================================================================
+STORAGE & STREAMING HEAD-TO-HEAD BENCHMARK (3 TRIALS EACH)
+==========================================================================================
+H1 | gzip_csv_full              | med=3808.90 ms | ram=13.832 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H1 | npz_partitioned_stream     | med= 327.15 ms | ram= 1.231 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H1 | parquet_partitioned_stream | med= 285.57 ms | ram= 0.235 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H3 | gzip_csv_full              | med=3756.72 ms | ram=13.831 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H3 | sqlite_full_scan           | med= 780.20 ms | ram=34.150 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H3 | npz_partitioned_stream     | med= 102.75 ms | ram= 1.214 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H3 | parquet_partitioned_stream | med=  68.11 ms | ram= 0.107 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H4 | gzip_csv_full              | med=3577.14 ms | ram=11.528 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H4 | sqlite_indexed_stream      | med=3021.46 ms | ram= 5.269 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H4 | npz_partitioned_stream     | med= 176.13 ms | ram= 1.207 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+H4 | parquet_partitioned_stream | med= 765.04 ms | ram= 1.330 MB | diff_b=0.00e+00 | diff_se=0.00e+00
+
+COMPARISONS VS GZIP CSV FULL LOAD:
+  H1: NPZ 11.64x faster, 91.1% RAM cut | Parquet 13.34x faster, 98.3% RAM cut
+  H3: NPZ 36.56x faster, 91.22% RAM cut | Parquet 55.16x faster, 99.23% RAM cut
+  H4: NPZ 20.31x faster, 89.53% RAM cut | Parquet 4.68x faster, 88.46% RAM cut

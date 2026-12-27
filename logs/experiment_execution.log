@@ -1,0 +1,273 @@
+================================================================================================
+FULL 50-PIPELINE x 5-LAYER REPRODUCIBILITY STRESS-TEST EXECUTION LOG
+Timestamp (UTC): 2026-12-27T15:35:48.891780+00:00
+Environment: Python 3.12.16 | numpy 2.5.5 | pandas 3.1.2 | scipy 1.18.1 | pyarrow 27.0.0
+Host: Linux-6.18.65-x86_64-with-glibc2.39 (x86_64)
+================================================================================================
+
+--- LAYER L0 ---
+T01 | original_12 | H1      | Clean Control      | exit=0 | score=100 | ms=3993.10 | ram= 2.151MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T02 | original_12 | H1_BOOT | Incomplete Doc     | exit=1 | score=  0 | ms=   0.36 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\FinanceLab\\Dropbox\\fincap\\data\\SX5E_2
+T03 | original_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  36.04 | ram= 1.055MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | original_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.12 | ram= 0.005MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
+T05 | original_12 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.26 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/fincap-reproducibility-audit/data/
+T06 | original_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1207.88 | ram= 1.199MB | beta=+13.5106 se=0.4979 (dB=161.877%) | err=NONE
+T07 | original_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=  10.44 | ram= 0.749MB | NO OUTPUT | err=MemoryError: Naive O(N^2) Cartesian join requires 244.1 MB (exceeds 100 MB guard; extrapolates to >250 
+T08 | original_12 | H4      | Software / Version | exit=0 | score= 75 | ms= 241.48 | ram= 1.206MB | beta=-4.9818 se=0.4559 (dB=0.325%) | err=NONE
+T09 | original_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms= 105.82 | ram= 1.209MB | beta=+10.2351 se=2.6275 (dB=284.365%) | err=NONE
+T10 | original_12 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.16 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/Users/phd_student/Desktop/eurex_raw/SX5E_200912.csv
+T11 | original_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 161.21 | ram= 1.198MB | beta=+19.8449 se=8.9261 (dB=200.000%) | err=NONE
+T12 | original_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / #fincap FAQ #2 blocker: requires external licensed Bloomberg settlement file (bbg_sx
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=3296.99 | ram= 1.996MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=3797.12 | ram= 1.978MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=3500.31 | ram= 2.006MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=3358.27 | ram= 1.989MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=4070.35 | ram= 1.994MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.18 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw\\SX5E_200712.csv.gz'
+T19 | extended_38 | H2      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.21 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/fincap-reproducibility-audit/data/
+T20 | extended_38 | H3      | Incomplete Doc     | exit=1 | score=  0 | ms=   9.31 | ram= 0.753MB | NO OUTPUT | err=KeyError: 'ACCOUNT_ROLE'
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score= 75 | ms= 401.15 | ram= 1.201MB | beta=+1.9988 se=0.1294 (dB=0.000%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.35 | ram= 0.003MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '/home/antigravity/fincap-reproducibility-audit/data/
+T23 | extended_38 | H6      | Incomplete Doc     | exit=1 | score=  0 | ms=   0.12 | ram= 0.002MB | NO OUTPUT | err=FileNotFoundError: [Errno 2] No such file or directory: '../data/raw/SX5E_200712.csv.gz'
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score= 50 | ms= 316.35 | ram= 1.203MB | beta=+2.0000 se=0.1000 (dB=0.059%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=1 | score=  0 | ms=   0.05 | ram= 0.001MB | NO OUTPUT | err=AttributeError: module 'numpy' has no attribute 'float'.
+`np.float` was a deprecated alias for the builtin
+T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.45 | ram= 0.004MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
+T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms= 103.90 | ram= 1.208MB | beta=+5.1592 se=0.2151 (dB=0.000%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms= 235.20 | ram= 1.212MB | beta=-5.1572 se=0.4637 (dB=3.185%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 75 | ms= 375.95 | ram= 1.203MB | beta=+1.9988 se=0.1304 (dB=0.000%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.74 | ram= 0.013MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
+T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms= 319.42 | ram= 1.308MB | beta=+1.9986 se=0.1180 (dB=0.011%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=1 | score=  0 | ms=   8.20 | ram= 0.711MB | NO OUTPUT | err=TimeoutError: Nested-loop forward-price lookup requires 256,000,000 operations/year (exceeds 50M-op guar
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=   8.76 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Redundant Python dict materialization requires 219.7 MB (exceeds 100 MB guard)
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=   0.06 | ram= 0.001MB | NO OUTPUT | err=TimeoutError: Bootstrap I/O loop would re-parse 57,600,000 raw text rows across 300 draws (exceeds 5M-ro
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms=   8.43 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Naive buyer/seller cross-join requires 488.3 MB (exceeds 100 MB guard)
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=MemoryError: Repeated string-object DataFrame concatenation requires 105.5 MB (exceeds 100 MB guard)
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=  10.25 | ram= 0.707MB | NO OUTPUT | err=TimeoutError: Unindexed linear scan requires 84,384,000 operations/year (exceeds 50M-op guard)
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  36.11 | ram= 1.046MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.63 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after splitting on '; ' — got merged header token: ['AGGRESSOR_FLA
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=4002.66 | ram= 2.454MB | beta=+18.1818 se=0.0000 (dB=463.781%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms=1024.68 | ram= 1.077MB | beta=+1.3423 se=0.0000 (dB=49.593%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.04 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires proprietary Eurex limit-order-book depth snapshot (e
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.16 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires licensed Refinitiv/TAQ quote-revision feed (taq_sx5e
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 731.21 | ram= 1.238MB | beta=+1.4953 se=0.2646 (dB=25.191%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score= 25 | ms= 385.87 | ram= 1.209MB | beta=-3.5189 se=0.2303 (dB=29.448%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms= 211.94 | ram= 1.214MB | beta=+4.3981 se=0.1333 (dB=14.752%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 387.19 | ram= 1.203MB | beta=-4.4683 se=0.5846 (dB=10.598%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms= 174.89 | ram= 1.214MB | beta=-2.1440 se=0.0833 (dB=180.516%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 287.41 | ram= 1.211MB | beta=-15.0864 se=11.3399 (dB=23.978%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 340.27 | ram= 1.194MB | beta=-7.9558 se=25.0113 (dB=59.910%) | err=NONE
+Layer L0 summary: 6/50 exact (12.0%), mean score=28.50
+
+--- LAYER L1 ---
+T01 | original_12 | H1      | Clean Control      | exit=0 | score=100 | ms=5117.62 | ram= 1.950MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T02 | original_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=3734.06 | ram= 1.949MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T03 | original_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  36.89 | ram= 1.054MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | original_12 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.07 | ram= 0.004MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'append'
+T05 | original_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=3741.38 | ram= 1.963MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T06 | original_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1069.85 | ram= 1.190MB | beta=+13.5106 se=0.4979 (dB=161.877%) | err=NONE
+T07 | original_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=   8.62 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Naive O(N^2) Cartesian join requires 244.1 MB (exceeds 100 MB guard; extrapolates to >250 
+T08 | original_12 | H4      | Software / Version | exit=0 | score= 75 | ms= 227.56 | ram= 1.202MB | beta=-4.9818 se=0.4559 (dB=0.325%) | err=NONE
+T09 | original_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  96.85 | ram= 1.201MB | beta=+10.2351 se=2.6275 (dB=284.365%) | err=NONE
+T10 | original_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=3352.58 | ram= 1.977MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T11 | original_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 156.01 | ram= 1.209MB | beta=+19.8449 se=8.9261 (dB=200.000%) | err=NONE
+T12 | original_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / #fincap FAQ #2 blocker: requires external licensed Bloomberg settlement file (bbg_sx
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=3346.46 | ram= 1.980MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=3728.28 | ram= 1.964MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=3510.60 | ram= 1.995MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=3381.95 | ram= 1.977MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=4188.98 | ram= 1.980MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=3677.17 | ram= 1.949MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=3388.64 | ram= 1.979MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=3909.85 | ram= 1.962MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=4034.39 | ram= 1.949MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=3459.88 | ram= 1.976MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=4270.20 | ram= 1.979MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=3824.49 | ram= 1.949MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=1 | score=  0 | ms=   0.10 | ram= 0.001MB | NO OUTPUT | err=AttributeError: module 'numpy' has no attribute 'float'.
+`np.float` was a deprecated alias for the builtin
+T26 | extended_38 | H2      | Software / Version | exit=1 | score=  0 | ms=   1.35 | ram= 0.004MB | NO OUTPUT | err=AttributeError: 'DataFrame' object has no attribute 'iteritems'
+T27 | extended_38 | H3      | Software / Version | exit=0 | score= 75 | ms= 105.50 | ram= 1.210MB | beta=+5.1592 se=0.2151 (dB=0.000%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score= 75 | ms= 256.59 | ram= 1.209MB | beta=-5.1572 se=0.4637 (dB=3.185%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score= 75 | ms= 392.54 | ram= 1.197MB | beta=+1.9988 se=0.1304 (dB=0.000%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=1 | score=  0 | ms=   0.42 | ram= 0.002MB | NO OUTPUT | err=TypeError: NDFrame.fillna() got an unexpected keyword argument 'method'
+T31 | extended_38 | H1      | Software / Version | exit=0 | score= 75 | ms= 303.53 | ram= 1.308MB | beta=+1.9986 se=0.1180 (dB=0.011%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=1 | score=  0 | ms=   7.92 | ram= 0.711MB | NO OUTPUT | err=TimeoutError: Nested-loop forward-price lookup requires 256,000,000 operations/year (exceeds 50M-op guar
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=   8.42 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Redundant Python dict materialization requires 219.7 MB (exceeds 100 MB guard)
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=TimeoutError: Bootstrap I/O loop would re-parse 57,600,000 raw text rows across 300 draws (exceeds 5M-ro
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms=   8.03 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Naive buyer/seller cross-join requires 488.3 MB (exceeds 100 MB guard)
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=MemoryError: Repeated string-object DataFrame concatenation requires 105.5 MB (exceeds 100 MB guard)
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=   8.91 | ram= 0.711MB | NO OUTPUT | err=TimeoutError: Unindexed linear scan requires 84,384,000 operations/year (exceeds 50M-op guard)
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  40.73 | ram= 1.046MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.97 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after splitting on '; ' — got merged header token: ['AGGRESSOR_FLA
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=3617.01 | ram= 2.445MB | beta=+18.1818 se=0.0000 (dB=463.781%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms= 926.70 | ram= 1.074MB | beta=+1.3423 se=0.0000 (dB=49.593%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.03 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires proprietary Eurex limit-order-book depth snapshot (e
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.01 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires licensed Refinitiv/TAQ quote-revision feed (taq_sx5e
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 347.01 | ram= 1.246MB | beta=+1.4953 se=0.2646 (dB=25.191%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score= 25 | ms= 193.56 | ram= 1.200MB | beta=-3.5189 se=0.2303 (dB=29.448%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms=  99.49 | ram= 1.212MB | beta=+4.3981 se=0.1333 (dB=14.752%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 183.75 | ram= 1.210MB | beta=-4.4683 se=0.5846 (dB=10.598%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  90.53 | ram= 1.204MB | beta=-2.1440 se=0.0833 (dB=180.516%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 165.47 | ram= 1.208MB | beta=-15.0864 se=11.3399 (dB=23.978%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 189.42 | ram= 1.209MB | beta=-7.9558 se=25.0113 (dB=59.910%) | err=NONE
+Layer L1 summary: 16/50 exact (32.0%), mean score=46.00
+
+--- LAYER L2 ---
+T01 | original_12 | H1      | Clean Control      | exit=0 | score=100 | ms=3882.36 | ram= 1.951MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T02 | original_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=3818.25 | ram= 1.949MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T03 | original_12 | H2      | Data / Schema      | exit=1 | score=  0 | ms=  37.94 | ram= 1.054MB | NO OUTPUT | err=KeyError: 'BUY_SELL'
+T04 | original_12 | H2      | Software / Version | exit=0 | score=100 | ms=3397.06 | ram= 1.979MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T05 | original_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=3933.90 | ram= 1.962MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T06 | original_12 | H3      | Data / Schema      | exit=0 | score= 25 | ms=1114.70 | ram= 1.190MB | beta=+13.5106 se=0.4979 (dB=161.877%) | err=NONE
+T07 | original_12 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=   9.44 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Naive O(N^2) Cartesian join requires 244.1 MB (exceeds 100 MB guard; extrapolates to >250 
+T08 | original_12 | H4      | Software / Version | exit=0 | score=100 | ms=3901.53 | ram= 1.995MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T09 | original_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  99.31 | ram= 1.209MB | beta=+10.2351 se=2.6275 (dB=284.365%) | err=NONE
+T10 | original_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=3673.48 | ram= 1.977MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T11 | original_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 165.49 | ram= 1.208MB | beta=+19.8449 se=8.9261 (dB=200.000%) | err=NONE
+T12 | original_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / #fincap FAQ #2 blocker: requires external licensed Bloomberg settlement file (bbg_sx
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms=3413.59 | ram= 1.980MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=3784.22 | ram= 1.963MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms=3509.18 | ram= 1.995MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=3501.66 | ram= 1.977MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms=4113.46 | ram= 1.980MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=3656.08 | ram= 1.950MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms=3264.72 | ram= 1.980MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=3846.08 | ram= 1.963MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms=5617.94 | ram= 1.950MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=3659.44 | ram= 1.977MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms=4220.78 | ram= 1.980MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms=3686.27 | ram= 1.950MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=3966.91 | ram= 1.950MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms=3569.19 | ram= 1.979MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms=4600.84 | ram= 1.963MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms=4379.74 | ram= 1.995MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms=3862.76 | ram= 1.950MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms=4022.73 | ram= 1.979MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms=3750.24 | ram= 1.949MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=1 | score=  0 | ms=   8.12 | ram= 0.711MB | NO OUTPUT | err=TimeoutError: Nested-loop forward-price lookup requires 256,000,000 operations/year (exceeds 50M-op guar
+T33 | extended_38 | H3      | Compute / Memory   | exit=1 | score=  0 | ms=   7.71 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Redundant Python dict materialization requires 219.7 MB (exceeds 100 MB guard)
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=TimeoutError: Bootstrap I/O loop would re-parse 57,600,000 raw text rows across 300 draws (exceeds 5M-ro
+T35 | extended_38 | H6      | Compute / Memory   | exit=1 | score=  0 | ms=   7.69 | ram= 0.711MB | NO OUTPUT | err=MemoryError: Naive buyer/seller cross-join requires 488.3 MB (exceeds 100 MB guard)
+T36 | extended_38 | H1      | Compute / Memory   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=MemoryError: Repeated string-object DataFrame concatenation requires 105.5 MB (exceeds 100 MB guard)
+T37 | extended_38 | H4      | Compute / Memory   | exit=1 | score=  0 | ms=   8.96 | ram= 0.711MB | NO OUTPUT | err=TimeoutError: Unindexed linear scan requires 84,384,000 operations/year (exceeds 50M-op guard)
+T38 | extended_38 | H1      | Data / Schema      | exit=1 | score=  0 | ms=  35.75 | ram= 1.046MB | NO OUTPUT | err=KeyError: 'MATCH_PRICE'
+T39 | extended_38 | H2      | Data / Schema      | exit=1 | score=  0 | ms=   0.62 | ram= 0.294MB | NO OUTPUT | err=KeyError: "'ACCOUNT_ROLE' missing after splitting on '; ' — got merged header token: ['AGGRESSOR_FLA
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score= 25 | ms=3625.81 | ram= 2.444MB | beta=+18.1818 se=0.0000 (dB=463.781%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score= 25 | ms= 854.87 | ram= 1.074MB | beta=+1.3423 se=0.0000 (dB=49.593%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires proprietary Eurex limit-order-book depth snapshot (e
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.01 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires licensed Refinitiv/TAQ quote-revision feed (taq_sx5e
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 343.78 | ram= 1.254MB | beta=+1.4953 se=0.2646 (dB=25.191%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score= 25 | ms= 192.78 | ram= 1.202MB | beta=-3.5189 se=0.2303 (dB=29.448%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms= 110.79 | ram= 1.201MB | beta=+4.3981 se=0.1333 (dB=14.752%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 192.47 | ram= 1.228MB | beta=-4.4683 se=0.5846 (dB=10.598%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  81.04 | ram= 1.224MB | beta=-2.1440 se=0.0833 (dB=180.516%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 158.09 | ram= 1.195MB | beta=-15.0864 se=11.3399 (dB=23.978%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 155.67 | ram= 1.210MB | beta=-7.9558 se=25.0113 (dB=59.910%) | err=NONE
+Layer L2 summary: 25/50 exact (50.0%), mean score=56.50
+
+--- LAYER L3 ---
+T01 | original_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 291.78 | ram= 1.205MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T02 | original_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 401.66 | ram= 1.210MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T03 | original_12 | H2      | Data / Schema      | exit=0 | score=100 | ms= 170.55 | ram= 1.194MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T04 | original_12 | H2      | Software / Version | exit=0 | score=100 | ms= 169.32 | ram= 1.193MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T05 | original_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=  96.20 | ram= 1.213MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T06 | original_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=  96.59 | ram= 1.202MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T07 | original_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 169.54 | ram= 1.198MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T08 | original_12 | H4      | Software / Version | exit=0 | score=100 | ms= 168.12 | ram= 1.210MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T09 | original_12 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  95.90 | ram= 1.208MB | beta=+10.2351 se=2.6275 (dB=284.365%) | err=NONE
+T10 | original_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  80.20 | ram= 1.188MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T11 | original_12 | H6      | Coding Bug         | exit=0 | score= 50 | ms= 153.03 | ram= 1.208MB | beta=+19.8449 se=8.9261 (dB=200.000%) | err=NONE
+T12 | original_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / #fincap FAQ #2 blocker: requires external licensed Bloomberg settlement file (bbg_sx
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 168.74 | ram= 1.209MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms=  96.63 | ram= 1.194MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 169.69 | ram= 1.206MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  80.93 | ram= 1.210MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 160.18 | ram= 1.202MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 283.52 | ram= 1.209MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 205.81 | ram= 1.202MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=  99.30 | ram= 1.195MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 348.84 | ram= 1.206MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  82.48 | ram= 1.188MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 156.86 | ram= 1.210MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 287.27 | ram= 1.211MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 283.22 | ram= 1.210MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 171.01 | ram= 1.202MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms= 113.37 | ram= 1.201MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 171.61 | ram= 1.213MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 349.06 | ram= 1.205MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 154.26 | ram= 1.208MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 284.50 | ram= 1.205MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 169.14 | ram= 1.201MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms=  97.95 | ram= 1.213MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 350.07 | ram= 1.203MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 153.34 | ram= 1.210MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 286.18 | ram= 1.207MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 172.37 | ram= 1.214MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms= 280.89 | ram= 1.197MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 168.51 | ram= 1.209MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms= 170.95 | ram= 1.213MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score=100 | ms=  81.71 | ram= 1.202MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires proprietary Eurex limit-order-book depth snapshot (e
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.01 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires licensed Refinitiv/TAQ quote-revision feed (taq_sx5e
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score= 25 | ms= 342.47 | ram= 1.250MB | beta=+1.4953 se=0.2646 (dB=25.191%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score= 25 | ms= 176.09 | ram= 1.207MB | beta=-3.5189 se=0.2303 (dB=29.448%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score= 25 | ms= 100.95 | ram= 1.202MB | beta=+4.3981 se=0.1333 (dB=14.752%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score= 25 | ms= 172.05 | ram= 1.214MB | beta=-4.4683 se=0.5846 (dB=10.598%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score= 25 | ms=  86.45 | ram= 1.225MB | beta=-2.1440 se=0.0833 (dB=180.516%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 157.92 | ram= 1.208MB | beta=-15.0864 se=11.3399 (dB=23.978%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score= 25 | ms= 163.03 | ram= 1.202MB | beta=-7.9558 se=25.0113 (dB=59.910%) | err=NONE
+Layer L3 summary: 38/50 exact (76.0%), mean score=81.00
+
+--- LAYER L4 ---
+T01 | original_12 | H1      | Clean Control      | exit=0 | score=100 | ms= 296.42 | ram= 1.205MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T02 | original_12 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 367.39 | ram= 1.210MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T03 | original_12 | H2      | Data / Schema      | exit=0 | score=100 | ms= 175.91 | ram= 1.209MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T04 | original_12 | H2      | Software / Version | exit=0 | score=100 | ms= 169.14 | ram= 1.194MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T05 | original_12 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=  98.53 | ram= 1.203MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T06 | original_12 | H3      | Data / Schema      | exit=0 | score=100 | ms=  98.64 | ram= 1.208MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T07 | original_12 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 171.41 | ram= 1.194MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T08 | original_12 | H4      | Software / Version | exit=0 | score=100 | ms= 175.99 | ram= 1.192MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T09 | original_12 | H5      | Coding Bug         | exit=0 | score=100 | ms=  80.27 | ram= 1.203MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T10 | original_12 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  83.75 | ram= 1.208MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T11 | original_12 | H6      | Coding Bug         | exit=0 | score=100 | ms= 154.44 | ram= 1.209MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T12 | original_12 | H6      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / #fincap FAQ #2 blocker: requires external licensed Bloomberg settlement file (bbg_sx
+T13 | extended_38 | H2      | Clean Control      | exit=0 | score=100 | ms= 177.03 | ram= 1.194MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T14 | extended_38 | H3      | Clean Control      | exit=0 | score=100 | ms= 100.54 | ram= 1.212MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T15 | extended_38 | H4      | Clean Control      | exit=0 | score=100 | ms= 181.32 | ram= 1.202MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T16 | extended_38 | H5      | Clean Control      | exit=0 | score=100 | ms=  83.90 | ram= 1.188MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T17 | extended_38 | H6      | Clean Control      | exit=0 | score=100 | ms= 168.98 | ram= 1.210MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T18 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 295.26 | ram= 1.211MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T19 | extended_38 | H2      | Incomplete Doc     | exit=0 | score=100 | ms= 175.33 | ram= 1.197MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T20 | extended_38 | H3      | Incomplete Doc     | exit=0 | score=100 | ms=  99.42 | ram= 1.209MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T21 | extended_38 | H1_BOOT | Incomplete Doc     | exit=0 | score=100 | ms= 359.21 | ram= 1.197MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T22 | extended_38 | H5      | Incomplete Doc     | exit=0 | score=100 | ms=  81.25 | ram= 1.209MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T23 | extended_38 | H6      | Incomplete Doc     | exit=0 | score=100 | ms= 155.21 | ram= 1.208MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T24 | extended_38 | H1      | Incomplete Doc     | exit=0 | score=100 | ms= 285.81 | ram= 1.212MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T25 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 283.84 | ram= 1.205MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T26 | extended_38 | H2      | Software / Version | exit=0 | score=100 | ms= 167.70 | ram= 1.201MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T27 | extended_38 | H3      | Software / Version | exit=0 | score=100 | ms=  97.93 | ram= 1.212MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T28 | extended_38 | H4      | Software / Version | exit=0 | score=100 | ms= 171.30 | ram= 1.194MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T29 | extended_38 | H1_BOOT | Software / Version | exit=0 | score=100 | ms= 350.78 | ram= 1.206MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T30 | extended_38 | H6      | Software / Version | exit=0 | score=100 | ms= 158.42 | ram= 1.209MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T31 | extended_38 | H1      | Software / Version | exit=0 | score=100 | ms= 287.60 | ram= 1.209MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T32 | extended_38 | H2      | Compute / Memory   | exit=0 | score=100 | ms= 170.18 | ram= 1.202MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T33 | extended_38 | H3      | Compute / Memory   | exit=0 | score=100 | ms=  98.03 | ram= 1.195MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T34 | extended_38 | H1_BOOT | Compute / Memory   | exit=0 | score=100 | ms= 361.08 | ram= 1.206MB | beta=+1.9988 se=0.1397 (dB=0.000%) | err=NONE
+T35 | extended_38 | H6      | Compute / Memory   | exit=0 | score=100 | ms= 156.67 | ram= 1.199MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T36 | extended_38 | H1      | Compute / Memory   | exit=0 | score=100 | ms= 284.95 | ram= 1.208MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T37 | extended_38 | H4      | Compute / Memory   | exit=0 | score=100 | ms= 169.12 | ram= 1.188MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T38 | extended_38 | H1      | Data / Schema      | exit=0 | score=100 | ms= 282.46 | ram= 1.211MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T39 | extended_38 | H2      | Data / Schema      | exit=0 | score=100 | ms= 167.49 | ram= 1.202MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T40 | extended_38 | H4      | Data / Schema      | exit=0 | score=100 | ms= 169.41 | ram= 1.188MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T41 | extended_38 | H5      | Data / Schema      | exit=0 | score=100 | ms=  80.60 | ram= 1.198MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T42 | extended_38 | H3      | Data / Licensing   | exit=1 | score=  0 | ms=   0.02 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires proprietary Eurex limit-order-book depth snapshot (e
+T43 | extended_38 | H4      | Data / Licensing   | exit=1 | score=  0 | ms=   0.01 | ram= 0.001MB | NO OUTPUT | err=PermissionError: NDA / external-data blocker: requires licensed Refinitiv/TAQ quote-revision feed (taq_sx5e
+T44 | extended_38 | H1      | Coding Bug         | exit=0 | score=100 | ms= 286.21 | ram= 1.208MB | beta=+1.9988 se=0.1179 (dB=0.000%) | err=NONE
+T45 | extended_38 | H2      | Coding Bug         | exit=0 | score=100 | ms= 172.53 | ram= 1.188MB | beta=-4.9876 se=0.3265 (dB=0.000%) | err=NONE
+T46 | extended_38 | H3      | Coding Bug         | exit=0 | score=100 | ms= 100.62 | ram= 1.210MB | beta=+5.1592 se=0.2356 (dB=0.000%) | err=NONE
+T47 | extended_38 | H4      | Coding Bug         | exit=0 | score=100 | ms= 173.12 | ram= 1.208MB | beta=-4.9980 se=0.4940 (dB=0.000%) | err=NONE
+T48 | extended_38 | H5      | Coding Bug         | exit=0 | score=100 | ms=  84.17 | ram= 1.202MB | beta=+2.6629 se=0.1034 (dB=0.000%) | err=NONE
+T49 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 157.40 | ram= 1.201MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+T50 | extended_38 | H6      | Coding Bug         | exit=0 | score=100 | ms= 158.53 | ram= 1.213MB | beta=-19.8449 se=8.9261 (dB=0.000%) | err=NONE
+Layer L4 summary: 47/50 exact (94.0%), mean score=94.00
