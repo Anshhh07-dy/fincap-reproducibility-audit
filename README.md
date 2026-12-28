@@ -36,19 +36,60 @@ This repository houses **two distinct, complementary projects**—strictly separ
 
 ## Reproduction
 
+### 0. Setup & Preregistration Checksum
 ```bash
 pip install -r requirements.txt
-pytest -v                               # 65 automated tests (~22s)
-python3 src/audit_1008_statistics.py    # Project A arithmetic audit
+sha256sum -c preregistration/preregistration_hash.sha256
+```
+
+### 1. Project A — Arithmetic & Statistical Consistency Audit
+```bash
+python3 src/audit_1008_statistics.py    # 47 arithmetic checks -> results/statistical_audit_1008.json
+```
+
+### 2. Project B — 50-Scenario Exploratory Prototype (`192,000` rows)
+```bash
 python3 src/generate_synthetic_sx5e.py  # 192k synthetic rows (seed=20241101)
-python3 src/estimators.py               # Reference estimates
-python3 src/run_all_experiments.py      # 50 constructed scenarios x 5 layers
-python3 src/benchmark_storage.py        # 6 isolated randomized RSS trials/mode
-python3 src/generate_figures.py         # 4 publication-quality PNG figures
+python3 src/estimators.py               # Reference estimates (auto-builds SQLite if absent)
+python3 src/run_all_experiments.py      # 50 constructed scenarios x 5 layers (250 runs)
+python3 src/generate_figures.py         # 4 PNG figures (fig1-fig4)
+```
+*(Or run `python3 run_all.py` to execute Project A + Project B + the 192k storage benchmark + figures + `pytest` in one sequence. **`run_all.py` and the Docker CMD do NOT run the separate `confirmatory/` second exploratory pilot below.**)*
+
+### 3. Storage & Dual-Memory Benchmarks (Isolated Subprocesses)
+```bash
+python3 src/benchmark_storage.py        # Project B (192k rows): 6 isolated OS-RSS trials/mode
+python3 confirmatory/benchmark_1p2m.py  # Second pilot (1.2M rows): 5 isolated OS-RSS trials/mode
+```
+
+### 4. Second Exploratory Pilot (`confirmatory/`, `N = 120`, `1.2M` rows — NOT Confirmatory)
+```bash
+python3 confirmatory/generate_1p2m_dataset.py     # Draws a fresh CSPRNG seed (committed manifest uses 5030954172217701048)
+python3 confirmatory/run_confirmatory_120.py      # 120 scenarios x L0-L3 (480 runs, 300-draw bootstrap)
+python3 confirmatory/analyze_confirmatory.py      # Cochran's Q, Holm McNemar, Wilson CIs, reweighting
+python3 confirmatory/benchmark_1p2m.py            # 1.2M-row dual-memory benchmark (H-P5)
+python3 confirmatory/generate_confirmatory_figures.py  # cfig1 & cfig2
+```
+*Note: Re-running `generate_1p2m_dataset.py` draws a new `secrets.randbits(63)` seed, so exact row-level outputs match the committed `confirmatory/results/` files only when run against the dataset generated with seed `5030954172217701048` (raw/processed 1.2M binaries are gitignored).*
+
+### 5. Complete Automated Test Suite (`72/72` tests)
+```bash
+pytest -v                               # 72 automated tests across 5 modules (~32s)
+```
+Latest captured run log: `logs/pytest_v3_1_72tests.log`.
+
+### 6. Manuscript Rebuild
+```bash
 python3 src/generate_manuscript.py && python3 src/build_manuscript_pdf.py
 ```
 
-Or via Docker: `docker build -t fincap-repro-audit . && docker run --rm fincap-repro-audit`
+Or via Docker (runs the 7 core stages for Projects A & B, 192k benchmark, figures, and `pytest -q`—not `confirmatory/`):
+```bash
+docker build -t fincap-repro-audit . && docker run --rm fincap-repro-audit
+```
 
-## License & AI Assistance Disclosure
-MIT License (`LICENSE`). An AI coding assistant (Antigravity / Gemini) assisted in writing, testing, executing, and documenting the scripts and revised manuscript; see Section 4.3 of `manuscript/revised_manuscript.md`.
+## Authorship, Commit Provenance & AI Assistance Disclosure
+- **Repository owner & sole human author:** `Anshhh07-dy` (no independent human reviewers have verified Project A source tables or executed `L4-Blind` yet).
+- **Commit history note:** Earlier commits (`eda35d6`–`c448b1a`) were recorded under a placeholder local git identity (`Independent Audit Contributors <audit@reproducibility.local>`) and are unsigned. That label does **not** indicate multiple independent human contributors. Existing history is intentionally left unrewritten so commit hashes and the `prereg-v1.0` tag remain intact; the local `.git/config` override has been removed so subsequent commits use `Anshhh07-dy <205879868+Anshhh07-dy@users.noreply.github.com>`.
+- **AI assistance:** An AI coding assistant (Antigravity / Gemini) assisted in writing, testing, executing, and documenting the scripts and revised manuscript; see Section 4.3 of `manuscript/revised_manuscript.md`.
+- **License:** MIT License (`LICENSE`).

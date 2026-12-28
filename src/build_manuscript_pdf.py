@@ -16,7 +16,7 @@ CSS = """
     size: letter;
     margin: 0.72in 0.7in 0.75in 0.7in;
     @bottom-center {
-        content: "Independent Audit & 50-Pipeline Stress-Test of Pérignon et al. (2024)  ·  Page " counter(page) " of " counter(pages);
+        content: "Arithmetic Audit & Exploratory Reproducibility Prototype (v3.1)  ·  Page " counter(page) " of " counter(pages);
         font-family: "DejaVu Sans", sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -24,7 +24,7 @@ CSS = """
 }
 @page :first {
     @bottom-center {
-        content: "Revised Audit Manuscript (v2.0)  ·  Page " counter(page) " of " counter(pages);
+        content: "Revised Audit Manuscript (v3.1)  ·  Page " counter(page) " of " counter(pages);
     }
 }
 body {
@@ -152,7 +152,7 @@ def main() -> None:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Independent Audit and 50-Pipeline Stress-Test of Pérignon et al. (2024)</title>
+<title>Arithmetic Audit and Exploratory Reproducibility Prototype (v3.1)</title>
 <style>{CSS}</style>
 </head>
 <body>

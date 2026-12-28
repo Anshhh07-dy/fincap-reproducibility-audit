@@ -1,9 +1,9 @@
 # Where Workflow Engineering Stops: An Arithmetic Audit of Pérignon et al. (2024) and a Blind-Context Exploratory Benchmark
 
-**Version 3.2 (Second Exploratory Pilot Framing, Real Bootstrap, Deterministic Work Budget & Verified Citations — 72 Tests)**
+**Version 3.1 (Second Exploratory Pilot Framing, Real Bootstrap, Deterministic Work Budget, Provenance Note & Verified Citations — 72 Tests)**
 **Audit Date:** December 27, 2026 | **Environment:** Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, PyArrow 27.0.0
 
-> **Methodological Status Notice (Read First):** This document separates two distinct projects plus unexecuted preregistered work:
+> **Methodological Status Notice (Read First):** This document separates two distinct projects plus a non-confirmatory second exploratory pilot referencing `preregistration/PREREGISTRATION_v1.0.md` (without `L4-Blind`):
 >
 > - **Project A — Arithmetic & Statistical Consistency Audit (`docs/PROJECT_A_MATHEMATICAL_AUDIT.md`):** Evaluates internal arithmetic consistency of *published aggregate results* from Pérignon et al. (2024), *The Review of Financial Studies*, 37(11), 3558–3593. Because the raw 720M-record Deutsche Börse archive and 168 private team scripts are inaccessible, this is **not** a reconstruction from raw data. Independent verification items are listed in `docs/INDEPENDENT_VERIFICATION_PROTOCOL.md`.
 > - **Project B — Exploratory Reproducibility-Engineering Prototype (`docs/PROJECT_B_REPRODUCIBILITY_ENGINEERING.md`):** Runs **50 constructed scenarios** (`Set A`: 12 baseline constructed scenarios `T01`–`T12`—*not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`) through a **uniform `ExecutionContext` capability adapter** (`src/pipelines/remediation_engine.py`; no `resolved_at_layer` table lookup, though boolean layer flags still determine which engineered capability applies to each scenario class), with real OS-capped subprocesses (`RLIMIT_AS` + timeout) for resource-stress scenarios. **Status: Retrospective / Exploratory (NOT preregistered; NOT generalizable as empirical prevalence).**
@@ -21,14 +21,14 @@ In **Project B (blind-context pilot)**, removing predetermined dispatch reveals 
 
 ---
 
-## Major Redesign Log (v2.1 → v3.0 — Addressing Every Code-Review Finding)
+## Major Redesign Log (v2.1 → v3.1 — Addressing Code-Review Findings)
 
 1. **Removed table-lookup `resolved_at_layer` dispatch:** Deleted `resolved_at_layer` from `registry.py` and rewrote `implementations.py` to execute every scenario's real function through a uniform `ExecutionContext` (`src/pipelines/remediation_engine.py`), enforced by an automated anti-cheating pytest check. *(Caveat: boolean capability flags still encode which engineered adapter resolves each failure class; this is not an autonomous repair agent.)*
 2. **Removed 3 fabricated `L0–L2` offsets/fallbacks (`T06`, `T40`, `T41`):** Deleting artificial offsets lets `T06`, `T40`, and `T41` fail honestly with `ValueError` instead of emitting fake `Score 25` drift.
 3. **Replaced simulated resource exceptions with real OS-capped subprocesses:** `T07` and `T32`–`T37` execute actual naive workloads in isolated subprocesses with real `RLIMIT_AS` + timeouts (`src/pipelines/resource_worker.py`). `T07` at `L3` literally executes indexed partitioned SQLite streaming (`compute_h4_sqlite_indexed_stream()`, which auto-builds `sx5e_all.sqlite` on fresh clones via `ensure_sqlite_db()`).
 4. **Fixed specific defect implementations (`T45`, `T49`, `T50`):** Removed the artificial `+1.0` offset from `T45` (now pure `0.5×` half-spread, tracking *both* `%`-change and raw-level error!); aligned `T49` description & code literally to unweighted unit trade size (`TRADE_SIZE = 1`); aligned `T50` description & code literally to asymmetric buyer-leg-only truncation (`buyer_only=True`).
 5. **Upgraded storage benchmarks to 6 randomized isolated subprocesses per mode:** Measures **both** `tracemalloc` Python heap **and** real OS peak RSS (`resource.getrusage(RUSAGE_SELF).ru_maxrss`), reporting median, IQR, min/max, and **2,000-draw bootstrap 95% CIs**.
-6. **Hardened estimators + expanded pytest (`7 → 70` passing tests):** Added closed-form hand-derived tests, `statsmodels.api.OLS` cross-validation, `NaN`/`inf`/`n<3`/zero-mean/negative-mean/constant/permutation-invariance tests, malformed CSV corruption tests, `pandas 3.1.2 datetime64[ns]` regression tests, anti-cheating invariants, and confirmatory integrity tests.
+6. **Hardened estimators + expanded pytest (`7 → 72` passing tests):** Added closed-form hand-derived tests, `statsmodels.api.OLS` cross-validation, `NaN`/`inf`/`n<3`/zero-mean/negative-mean/constant/permutation-invariance tests, malformed CSV corruption tests, `pandas 3.1.2 datetime64[ns]` regression tests, anti-cheating invariants, deterministic `T37`/`T32` checks, and real-bootstrap integrity tests.
 7. **Clarified terminology & verified citations:** Renamed `"original_12"` → `"Baseline Scenario Set A (12 constructed scenarios, T01–T12)"`; framed Project A accurately as an **arithmetic and statistical consistency audit of published aggregate results**; corrected Pérignon et al. (2024) page range to **`3558–3593`** and `arXiv:2611.25184` attribution to **Gao & Xiao (2026)**.
 
 ---
@@ -72,7 +72,7 @@ Direct inspection of `https://fincap.academy/data_analysis.html` verifies: (a) p
 
 ## Project B: Blind-Context Exploratory Benchmark (50 Constructed Scenarios)
 
-**Important Caution Against Circularity & Overgeneralization:** This benchmark uses our own synthetic SX5E dataset (`192,000` rows, `~0.027%` of the 720M-row Eurex archive) and **50 constructed scenarios** (`Set A`: 12 baseline constructed scenarios `T01`–`T12`, *not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`). Its purpose is **software/reproducibility-engineering mechanism testing**, *not* estimating empirical reproducibility rates in published finance research. All estimators are independently cross-validated against `statsmodels.OLS` and hand-derived closed forms in `tests/test_estimators_independent.py` (`65/65` tests passing).
+**Important Caution Against Circularity & Overgeneralization:** This benchmark uses our own synthetic SX5E dataset (`192,000` rows, `~0.027%` of the 720M-row Eurex archive) and **50 constructed scenarios** (`Set A`: 12 baseline constructed scenarios `T01`–`T12`, *not* the private `#fincap` scripts; `Set B`: 38 extended scenarios `T13`–`T50`). Its purpose is **software/reproducibility-engineering mechanism testing**, *not* estimating empirical reproducibility rates in published finance research. All estimators are independently cross-validated against `statsmodels.OLS` and hand-derived closed forms in `tests/test_estimators_independent.py` (`72/72` tests passing across `tests/`).
 
 ### 2.1 Reference Estimates (Synthetic Dataset, `MASTER_SEED = 20241101`)
 
@@ -238,8 +238,8 @@ Each benchmark ran in **6 fresh isolated child subprocesses** in randomized orde
 ### 4.2 Second Exploratory Pilot (`N = 120`, `1.2M` Rows — Not Confirmatory)
 Results under `confirmatory/` are reported in [`confirmatory/CONFIRMATORY_REPORT.md`](../confirmatory/CONFIRMATORY_REPORT.md) (deviations `D1–D14` in [`preregistration/DEVIATIONS.md`](../preregistration/DEVIATIONS.md)). It is explicitly classified as a **second exploratory pilot, not confirmatory** (`L4-Blind: PENDING_HUMAN_REVIEW`, same-session fault/adapter authoring, capability flags). The fake `rng.uniform` SE perturbation at line 233 was replaced with a real 300-draw pairs bootstrap (`archive_v1_fake_se/` preserved for side-by-side comparison).
 
-### 4.3 AI Assistance Disclosure
-An AI coding assistant (**Antigravity / Gemini**) assisted in implementing the statistical audit script, synthetic data generator, estimators, `ExecutionContext`, OS-capped/work-budgeted subprocess worker, isolated RSS benchmarks, 72-test `pytest` suite, figures, and programmatically assembled Markdown/PDF manuscript. All numerical claims in Projects A and B come from deterministic code execution with preserved logs and tests. Human authors retain sole responsibility for verifying primary PDFs, statistical assumptions, and final scholarly claims.
+### 4.3 Authorship, Commit Provenance & AI Assistance Disclosure
+The sole human author/maintainer of this repository is `Anshhh07-dy`. Earlier commits (`eda35d6`–`c448b1a`) were recorded unsigned under a placeholder local git config (`Independent Audit Contributors <audit@reproducibility.local>`); that label does **not** represent multiple independent human contributors, and prior commit hashes are left unrewritten to preserve the `prereg-v1.0` tag. Subsequent commits use `Anshhh07-dy <205879868+Anshhh07-dy@users.noreply.github.com>`. An AI coding assistant (**Antigravity / Gemini**) assisted in implementing the statistical audit script, synthetic data generator, estimators, `ExecutionContext`, OS-capped/work-budgeted subprocess worker, isolated RSS benchmarks, 72-test `pytest` suite, figures, and programmatically assembled Markdown/PDF manuscript. All numerical claims in Projects A and B come from deterministic code execution with preserved logs and tests. The human author retains sole responsibility for verifying primary PDFs, statistical assumptions, and final scholarly claims.
 
 ---
 
