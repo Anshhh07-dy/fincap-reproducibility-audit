@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fincap-reproducibility-audit"
-version = "2.0.0"
-description = "Independent mathematical audit, 50-pipeline controlled stress-test, and revised manuscript for Pérignon et al. (2024)"
+version = "3.1.1"
+description = "Arithmetic audit of Pérignon et al. (2024), uniform-context 50-scenario exploratory prototype, and revised manuscript (v3.1.1 maintenance release)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -17,6 +17,8 @@ dependencies = [
     "pyarrow>=17.0",
     "matplotlib>=3.9",
     "reportlab>=4.2",
+    "markdown>=3.11",
+    "weasyprint>=70.0",
 ]
 
 [project.optional-dependencies]

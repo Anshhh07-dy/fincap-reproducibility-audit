@@ -16,7 +16,7 @@ CSS = """
     size: letter;
     margin: 0.72in 0.7in 0.75in 0.7in;
     @bottom-center {
-        content: "Arithmetic Audit & Exploratory Reproducibility Prototype (v3.1)  ·  Page " counter(page) " of " counter(pages);
+        content: "Arithmetic Audit & Uniform-Context Reproducibility Prototype (v3.1.1)  ·  Page " counter(page) " of " counter(pages);
         font-family: "DejaVu Sans", sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -24,13 +24,13 @@ CSS = """
 }
 @page :first {
     @bottom-center {
-        content: "Revised Audit Manuscript (v3.1)  ·  Page " counter(page) " of " counter(pages);
+        content: "Revised Audit Manuscript (v3.1.1)  ·  Page " counter(page) " of " counter(pages);
     }
 }
 body {
     font-family: "DejaVu Serif", Georgia, serif;
     font-size: 9.4pt;
-    line-height: 1.46;
+    line-height: 1.42;
     color: #1e293b;
 }
 h1 {
@@ -49,8 +49,8 @@ h2 {
     color: #1b365d;
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 3px;
-    margin-top: 18px;
-    margin-bottom: 7px;
+    margin-top: 14px;
+    margin-bottom: 6px;
     page-break-after: avoid;
 }
 h3 {
@@ -78,11 +78,10 @@ table {
     border-collapse: collapse;
     margin: 9px 0 11px 0;
     font-family: "DejaVu Sans", sans-serif;
-    font-size: 6.1pt;
+    font-size: 5.9pt;
     line-height: 1.24;
     page-break-inside: auto;
-    word-wrap: break-word;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 thead {
     display: table-header-group;
@@ -97,6 +96,13 @@ th {
     text-align: left;
     padding: 3.5px 3px;
     border: 0.4px solid #1b365d;
+    word-break: normal;
+}
+th code {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 5.6pt;
+    padding: 0 2px;
 }
 td {
     padding: 3px 3px;
@@ -152,7 +158,7 @@ def main() -> None:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Arithmetic Audit and Exploratory Reproducibility Prototype (v3.1)</title>
+<title>Arithmetic Audit and Uniform-Context Reproducibility Prototype (v3.1.1)</title>
 <style>{CSS}</style>
 </head>
 <body>

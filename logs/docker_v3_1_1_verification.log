@@ -1,0 +1,79 @@
+================================================================================
+CLEAN DOCKER VERIFICATION LOG (no-cache build from git archive of commit 4729e22)
+Note: Code/requirements/Dockerfile did not change between 4729e22 and v3.1.1
+(v3.1.1 commit updates docs, .dockerignore, pyproject.toml, PDF CSS, and manuscript).
+Image: fincap-repro-audit:v3.1.1-check (1.14GB, python:3.12-slim)
+Build context: git archive main (no .git, no local sx5e_all.sqlite, no caches)
+Default CMD exit code: 0
+In-container preregistration checksum: preregistration/PREREGISTRATION_v1.0.md: OK
+Environment-sensitivity note: Deterministic outputs (192k data, refs, 8/18/27/38/46)
+matched bit-for-bit. Container OS peak RSS baselines (~114.8 MB vs ~126-127 MB host)
+shifted Parquet OS RSS cuts vs gzip CSV (H1 14.0%, H3 17.91%, H4 9.94% vs host
+1.3%, 14.67%, -3.57%) while remaining far below tracemalloc cuts (82.9%-94.5%);
+.npz OS RSS cuts remained 27.95%-29.72% (+0.44 to +0.58 MB delta).
+================================================================================
+Header: DATETIME; EXPIRATION; BUY_SELL_ID; TRADE_SIZE; MATCH_PRICE; AGGRESSOR_FLAG;ACCOUNT_ROLE; EXEC_TYPE_ID
+Row 1:  2018-12-03 08:00:39.400; 201812; B; 5; 3185.1; Y; A; F
+Storage bytes: {
+  "raw_csv_gz": 1404280,
+  "sqlite_bytes": 17969152,
+  "npz_bytes": 752619,
+  "parquet_bytes": 1039515,
+  "npz_vs_raw_pct_change": -46.41,
+  "parquet_vs_raw_pct_change": -25.98,
+  "sqlite_vs_raw_pct_change": 1179.6
+}
+H1       | beta= +1.9988%/yr | SE= 0.1179 | t= +16.95 | mean_lvl=+0.7217
+H1_BOOT  | beta= +1.9988%/yr | SE= 0.1397 | t= +14.31 | mean_lvl=+0.7217
+H2       | beta= -4.9876%/yr | SE= 0.3265 | t= -15.28 | mean_lvl=+4.7917
+H3       | beta= +5.1592%/yr | SE= 0.2356 | t= +21.90 | mean_lvl=+0.4063
+H4       | beta= -4.9980%/yr | SE= 0.4940 | t= -10.12 | mean_lvl=+4.7356
+H5       | beta= +2.6629%/yr | SE= 0.1034 | t= +25.75 | mean_lvl=+0.4460
+H6       | beta=-19.8449%/yr | SE= 8.9261 | t=  -2.22 | mean_lvl=+0.2563
+
+=== SUMMARY: BASELINE SCENARIO SET A (12 CONSTRUCTED, T01-T12) ===
+L0:  1/12 exact | silent_pct= 3 | lvl_drift= 3 | crash= 8
+L1:  4/12 exact | silent_pct= 3 | lvl_drift= 3 | crash= 5
+L2:  6/12 exact | silent_pct= 2 | lvl_drift= 2 | crash= 4
+L3:  9/12 exact | silent_pct= 2 | lvl_drift= 2 | crash= 1
+L4: 11/12 exact | silent_pct= 0 | lvl_drift= 0 | crash= 1
+
+=== SUMMARY: EXTENDED SCENARIO SET B (38 CONSTRUCTED, T13-T50) ===
+L0:  7/38 exact | silent_pct=12 | lvl_drift= 9 | crash=19
+L1: 14/38 exact | silent_pct=10 | lvl_drift= 9 | crash=14
+L2: 21/38 exact | silent_pct= 6 | lvl_drift= 7 | crash=11
+L3: 29/38 exact | silent_pct= 7 | lvl_drift= 8 | crash= 2
+L4: 35/38 exact | silent_pct= 1 | lvl_drift= 1 | crash= 2
+
+=== SUMMARY: ALL 50 CONSTRUCTED SCENARIOS (T01-T50) ===
+L0:  8/50 exact | silent_pct=15 | lvl_drift=12 | crash=27
+L1: 18/50 exact | silent_pct=13 | lvl_drift=12 | crash=19
+L2: 27/50 exact | silent_pct= 8 | lvl_drift= 9 | crash=15
+L3: 38/50 exact | silent_pct= 9 | lvl_drift=10 | crash= 3
+L4: 46/50 exact | silent_pct= 1 | lvl_drift= 1 | crash= 3
+=========================================================================================================
+ISOLATED SUBPROCESS STORAGE & STREAMING BENCHMARK (6 RANDOMIZED TRIALS EACH, DUAL MEMORY)
+Note: 192,000 rows under warm OS page cache; do not extrapolate directly to 720M-row cold-disk archives.
+=========================================================================================================
+H1 | gzip_csv_full              | med=9595.40ms IQR=[9560.82, 9721.79] | py_heap=14.018MB | os_rss_peak=164.14MB (+49.36MB) | diff_b=0.00e+00
+H1 | npz_partitioned_stream     | med= 334.67ms IQR=[331.04, 347.64] | py_heap= 1.252MB | os_rss_peak=115.36MB (+ 0.58MB) | diff_b=0.00e+00
+H1 | parquet_partitioned_stream | med= 439.53ms IQR=[416.17, 512.86] | py_heap= 0.895MB | os_rss_peak=141.16MB (+26.39MB) | diff_b=0.00e+00
+H3 | gzip_csv_full              | med=9562.38ms IQR=[9386.39, 9668.95] | py_heap=14.017MB | os_rss_peak=163.83MB (+49.05MB) | diff_b=0.00e+00
+H3 | sqlite_full_scan           | med=1048.06ms IQR=[965.73, 1098.7] | py_heap=34.439MB | os_rss_peak=198.17MB (+83.37MB) | diff_b=0.00e+00
+H3 | npz_partitioned_stream     | med= 120.61ms IQR=[119.48, 124.48] | py_heap= 1.252MB | os_rss_peak=115.21MB (+ 0.44MB) | diff_b=0.00e+00
+H3 | parquet_partitioned_stream | med= 123.61ms IQR=[120.57, 126.79] | py_heap= 0.769MB | os_rss_peak=134.49MB (+19.71MB) | diff_b=0.00e+00
+H4 | gzip_csv_full              | med=8453.96ms IQR=[8368.24, 8484.95] | py_heap=11.714MB | os_rss_peak=160.04MB (+45.27MB) | diff_b=0.00e+00
+H4 | sqlite_indexed_stream      | med=3583.60ms IQR=[3564.53, 3709.35] | py_heap= 5.428MB | os_rss_peak=152.30MB (+37.53MB) | diff_b=0.00e+00
+H4 | npz_partitioned_stream     | med= 201.21ms IQR=[199.34, 204.81] | py_heap= 1.254MB | os_rss_peak=115.31MB (+ 0.53MB) | diff_b=0.00e+00
+H4 | parquet_partitioned_stream | med= 826.10ms IQR=[819.29, 833.81] | py_heap= 1.998MB | os_rss_peak=144.14MB (+29.37MB) | diff_b=0.00e+00
+
+COMPARISONS VS GZIP CSV FULL LOAD (2,000-DRAW BOOTSTRAP 95% CIs):
+  H1 NPZ: 28.67x [27.2, 30.39] | py_heap cut 91.07% | OS RSS cut 29.72% [29.13, 29.88]
+  H1 PQ : 21.83x [17.52, 24.19] | py_heap cut 93.61% | OS RSS cut 14.0% [13.41, 14.36]
+  H3 NPZ: 79.29x [75.16, 81.53] | py_heap cut 91.07% | OS RSS cut 29.68% [29.46, 29.97]
+  H3 PQ : 77.36x [63.82, 80.47] | py_heap cut 94.51% | OS RSS cut 17.91% [17.36, 18.07]
+  H4 NPZ: 42.02x [38.78, 43.05] | py_heap cut 89.29% | OS RSS cut 27.95% [27.29, 28.19]
+  H4 PQ : 10.23x [9.93, 10.43] | py_heap cut 82.94% | OS RSS cut 9.94% [9.47, 10.26]
+Generated 4 figures in /workspace/figures
+........................................................................ [100%]
+72 passed in 28.83s
